@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "review-request",
-  "source_revision": "82a3af3844fdc11690f7ccf47d2d7fc259246ee0",
+  "source_revision": "50aa30a441086ab07f8f3eaa508589727875a6e3",
   "source_sha256": {
     "data/graph_order_widths.csv": "04556ff46692c128335a293bb6bc4dac7d383ec7337441840ad4f69e85ce8cd4",
     "data/graph_order_widths.tex": "2c2f023e2880bb2ed4ea3d38a2ba9e3ccfc11448562267c303b0cbb701866b51",
@@ -32,7 +32,7 @@
     "formal/toolchain.json": "e00e1cda2fdb236ef20f15df340e626d0187f86c7ebc04457ef67ffd56a18c75",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "paper/macros.tex": "0893d6385b00440902df927cfffd2435109c9b83017cfcfdde6210d5ef9232e9",
-    "paper/main.tex": "ac33f23a8be6a7e0d39381153aa7e83ec74eff69118c156f31f5f1730ed8d430",
+    "paper/main.tex": "c03a10ff84944b9ebf760ee4e075a4a01034759199327041c9369b5f8a632093",
     "paper/references.bib": "d4a07333c72825860d89f021f64ebaa206aa8b81ce3f6931afd89daf535617f7",
     "paper/sections/01-scope.tex": "157dbb70a341c358e226b4e484c17f7d0ecca473532ddde7b34feae254f15780",
     "paper/sections/02-model.tex": "adc33e985862a2667afb84f23e9e6abcd447ee91297444ae5a6d78e4caf32a95",
@@ -41,9 +41,14 @@
     "paper/sections/05-restricted.tex": "d3a186dd4b6eb84cd4d9790bd8afa13703563bfe96e72bd4a12987f6b7d9a2c0",
     "paper/sections/05a-order-robust.tex": "73ec28493a204b2fe6006caaedab66db16cb9268e92bc4e7cc8d2cd9db5c181d",
     "paper/sections/05b-graph-signatures.tex": "7825499906ae333b94bdd5f02709161cc48868e94047b98f7d45293938702919",
+    "paper/sections/05c-grid-delta.tex": "03cb20cc9f0c2bcca589c4211c0aa8b15aba8e1812f7765b66f6bc8ed0e254f4",
     "paper/sections/06-research.tex": "52808837926adef58e94846e21ca5871419379d615b25f5560ece7a585c21caa",
-    "paper/sections/07-reproducibility.tex": "a8f58cfa58620c44c7fc20f9ce7f7e616fc461395dd3512c71300a5a34d4de2b",
-    "research/claims.json": "2f8b25a2374510aa382b360121523523099a31b47a13d8e3d3ed1eb75ddd031c",
+    "paper/sections/07-reproducibility.tex": "b5431a85459e714249ff78b005d4268cee3c3dec5a47868ccc4e1701a1741238",
+    "research/claims.json": "94be41c487423f629d61940b07e66d54ef40262cb595b6fc059427a9d400ff7f",
+    "research/exploratory/grid_delta/README.md": "f448fd9a4bd0492cdb8a56e4f6b3d1c7eb048a77c05ab0f794e330cb484975e1",
+    "research/exploratory/grid_delta/grid_delta.py": "828c23eb51f737e0fd71fbc3485aa1f775e168f8e413dd4d841792d1ce37c41b",
+    "research/exploratory/grid_delta/results.csv": "36fd2e020ed12976aaaa368075524674a5a610e33cf907e622a36c0bed7a24c0",
+    "research/exploratory/grid_delta/test_grid_delta.py": "2f70b4b9280ad24b1a57918b3c8f6bdf84efe3e9122e6b462ed05eab50c20700",
     "scripts/check_formal.py": "c7af2974137278a168feb0472479e4d03398058e69d440b8a7ca85e9fdfd946a",
     "scripts/setup_lean.py": "9d0b7f235e26dc3358ca60264e4b8221b0cd2f3bba5082f0cee74f80032904ac",
     "tests/test_formal_audit.py": "5fb84b3ee9239bba890ba9f66cff463e33dff2c93ece16e6a4c3b6b7cc197b38",
@@ -182,6 +187,26 @@
         "Do the declared domains remain 1 <= m <= 7 for E01 and the five named graphs with at most nine selectors for E02, with boundary layers counted?",
         "Does subset dynamic programming optimize maximum residual width over all orders, and do independent SAT/permutation oracles check implementation behavior rather than certify asymptotic theorems?",
         "Does the minimax helper validate only table shape and positive counts, leaving correctness of externally supplied widths to the caller? Are exact signature counts kept distinct from induced-matching lower bounds?"
+      ]
+    },
+    {
+      "id": "incremental-grid",
+      "title": "Explicit selector updates and finite controls",
+      "claim_ids": [
+        "L05",
+        "E03"
+      ],
+      "sources": [
+        "paper/sections/05c-grid-delta.tex",
+        "paper/sections/07-reproducibility.tex",
+        "research/exploratory/grid_delta/README.md",
+        "research/exploratory/grid_delta/grid_delta.py",
+        "research/exploratory/grid_delta/test_grid_delta.py",
+        "research/exploratory/grid_delta/results.csv"
+      ],
+      "questions": [
+        "Does the counter invariant use the old bit and exactly the incident edges? Are initialization, persistent memory, word division, and the explicit edit separately accounted for?",
+        "Do all three traces compare like-for-like edge checks, count cache setup, and avoid drawing a runtime or general SAT inference?"
       ]
     },
     {

@@ -7,7 +7,7 @@ No reviewer has been selected or contacted by preparing it.
 
 ## Exact technical snapshot
 
-Source revision: [`82a3af3844fdc11690f7ccf47d2d7fc259246ee0`](https://github.com/SugarFreeDoNoSo/sat-local-compression/tree/82a3af3844fdc11690f7ccf47d2d7fc259246ee0).
+Source revision: [`50aa30a441086ab07f8f3eaa508589727875a6e3`](https://github.com/SugarFreeDoNoSo/sat-local-compression/tree/50aa30a441086ab07f8f3eaa508589727875a6e3).
 Use the source revision, not a moving branch or latest Release, when recording findings.
 Rebuild the PDF from this pinned source using the commands below. No existing
 Release or PDF identity is inferred from the commit SHA by this packet.
@@ -26,7 +26,7 @@ approval of the whole manuscript. Read the foundations before dependent claims.
   independent review, a novelty claim, or a proof-assistant certificate.
 - Only **L02** and **P03** have separate Lean evidence. Their kernel-checked
   statements and manuscript correspondence must be assessed separately.
-  P04, L03/P05, L04, T01, and Q01 are not thereby formalized; neither is
+  P04, L03/P05, L04, L05, T01, and Q01 are not thereby formalized; neither is
   the surrounding formalization prose or the full SAT encoding infrastructure.
 - Q01 is open: SAT not in P/poly. No P versus NP separation is established.
 - The all-order grid bound concerns selector-input layered diagrams; those same
@@ -153,7 +153,24 @@ Questions:
 2. Does subset dynamic programming optimize maximum residual width over all orders, and do independent SAT/permutation oracles check implementation behavior rather than certify asymptotic theorems?
 3. Does the minimax helper validate only table shape and positive counts, leaving correctness of externally supplied widths to the caller? Are exact signature counts kept distinct from induced-matching lower bounds?
 
-### 7. Conditional literature and missing transfer (`conditional-literature`)
+### 7. Explicit selector updates and finite controls (`incremental-grid`)
+
+- **L05** — `expository-proved`; dependencies: none.
+- **E03** — `finite-experiment`; dependencies: L05.
+
+Read:
+- [`paper/sections/05c-grid-delta.tex`](../paper/sections/05c-grid-delta.tex)
+- [`paper/sections/07-reproducibility.tex`](../paper/sections/07-reproducibility.tex)
+- [`research/exploratory/grid_delta/README.md`](../research/exploratory/grid_delta/README.md)
+- [`research/exploratory/grid_delta/grid_delta.py`](../research/exploratory/grid_delta/grid_delta.py)
+- [`research/exploratory/grid_delta/test_grid_delta.py`](../research/exploratory/grid_delta/test_grid_delta.py)
+- [`research/exploratory/grid_delta/results.csv`](../research/exploratory/grid_delta/results.csv)
+
+Questions:
+1. Does the counter invariant use the old bit and exactly the incident edges? Are initialization, persistent memory, word division, and the explicit edit separately accounted for?
+2. Do all three traces compare like-for-like edge checks, count cache setup, and avoid drawing a runtime or general SAT inference?
+
+### 8. Conditional literature and missing transfer (`conditional-literature`)
 
 - **R01** — `conditional-literature`; dependencies: none.
 - **R02** — `conditional-literature`; dependencies: none.
@@ -176,19 +193,18 @@ Questions:
 
 ## Reproduce and return findings
 
-From a clean checkout of the pinned source revision:
+From a clean checkout of the revision containing this packet:
 
 ```sh
-git checkout --detach 82a3af3844fdc11690f7ccf47d2d7fc259246ee0
 python3 scripts/setup_lean.py
 make verify LAKE="$PWD/build/lean/lean-4.35.0-linux/bin/lake"
 ```
 
 The setup downloads the pinned approximately 595 MB Lean archive; the extracted
 toolchain needs approximately 3 GB. See [toolchain requirements](toolchain.md)
-and [formal trust/correspondence](../formal/README.md). The packet checker itself
-was added after this technical baseline: run `make check` on the packet branch
-to verify the fingerprints. Record both revisions if reviewing that branch.
+and [formal trust/correspondence](../formal/README.md). Record both the
+packet revision and the source revision above. The packet check verifies
+that the technical files at the packet revision still match those pins.
 
 Use the [review checklist](review-checklist.md). A return record should include:
 
