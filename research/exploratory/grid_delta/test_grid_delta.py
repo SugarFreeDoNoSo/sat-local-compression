@@ -1,0 +1,80 @@
+import itertools
+import random
+import unittest
+
+from grid_delta import CachedGrid, early_exit, run
+
+
+def oracle(bits, r):
+    coordinates = [divmod(i, r) for i, bit in enumerate(bits) if bit]
+    return sum(abs(a - c) + abs(b - d) == 1
+               for (a, b), (c, d) in itertools.combinations(coordinates, 2))
+
+
+class GridDeltaTests(unittest.TestCase):
+    def test_all_states_and_edits_on_small_grids(self):
+        for r in (1, 2, 3):
+            for bits in itertools.product((0, 1), repeat=r * r):
+                cache = CachedGrid(bits)
+                self.assertEqual(cache.bad, oracle(bits, r))
+                for i in range(r * r):
+                    after = list(bits)
+                    after[i] ^= 1
+                    expected = oracle(after, r)
+                    decision, checks = cache.flip(i)
+                    self.assertEqual(cache.bad, expected)
+                    self.assertEqual(decision, expected == 0)
+                    self.assertEqual(early_exit(after, r)[0], decision)
+                    self.assertLessEqual(checks, 4)
+                    cache.flip(i)
+                    self.assertEqual(cache.bad, oracle(bits, r))
+
+    def test_long_mixed_edit_trace(self):
+        rng = random.Random(70)
+        bits = bytearray(64)
+        cache = CachedGrid(bits)
+        for _ in range(1500):
+            i = rng.randrange(len(bits))
+            bits[i] ^= 1
+            cache.flip(i)
+            self.assertEqual(cache.bad, oracle(bits, 8))
+
+    def test_conflict_disappears_only_when_last_edge_is_removed(self):
+        cache = CachedGrid([1] * 4)
+        self.assertEqual(cache.bad, 4)
+        self.assertEqual(cache.flip(0), (False, 2))
+        self.assertEqual(cache.bad, 2)
+        self.assertEqual(cache.flip(3), (True, 2))
+
+    def test_input_ownership_and_invalid_edits(self):
+        bits = bytearray([0] * 4)
+        cache = CachedGrid(bits)
+        cache.flip(0)
+        self.assertEqual(bits, bytearray(4))
+        for i in (-1, 4, True, 1.0):
+            with self.assertRaises(ValueError):
+                cache.flip(i)
+        self.assertEqual(cache.flip(1), (False, 2))
+        for bad in ([], [0, 1], [0, 1, 2, 0], [0.0]):
+            with self.assertRaises(ValueError):
+                CachedGrid(bad)
+
+    def test_workload_accounting(self):
+        for name in ("independent", "boundary", "random"):
+            stats = run(8, 40, 20261130, name)
+            self.assertEqual(stats, run(8, 40, 20261130, name))
+            self.assertEqual(stats["scan_edges"], 40 * 112)
+            self.assertEqual(stats["cache_total_edges"],
+                             112 + stats["cache_update_edges"])
+            self.assertEqual(sum(stats[key] for key in
+                                 ("cache_wins", "early_wins", "ties")), 40)
+            self.assertLessEqual(stats["early_edges"], stats["scan_edges"])
+            if name == "independent":
+                self.assertEqual(stats["accepted"], 40)
+                self.assertEqual(stats["early_edges"], stats["scan_edges"])
+            elif name == "boundary":
+                self.assertEqual(stats["accepted"], 20)
+
+
+if __name__ == "__main__":
+    unittest.main()
