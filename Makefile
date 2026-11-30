@@ -9,6 +9,7 @@ check: test
 	$(PYTHON) experiments/matching_certificates.py --check
 test:
 	$(PYTHON) -m unittest discover -s tests -v
+	$(PYTHON) -m unittest discover -s research/exploratory/grid_delta -v
 experiments:
 	$(PYTHON) experiments/obdd_residuals.py
 	$(PYTHON) experiments/graph_order_widths.py

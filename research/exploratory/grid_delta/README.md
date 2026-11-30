@@ -1,9 +1,8 @@
 # Exploratory checkpoint: cached grid queries with explicit edits
 
 Baseline: SAT Local Compression at `2c220618fedfd1f5bfaf8889ad96325cf1de83be`.
-This is a separate W03 experiment, not part of the source-pinned manuscript or
-its review packet. It neither changes a registered claim nor constitutes
-independent human review.
+This W03 experiment is the source of the manuscript draft’s finite counts
+(E03). It does not constitute independent human review.
 
 ## Model and invariant
 

@@ -110,9 +110,9 @@ class ReviewPacketTests(unittest.TestCase):
                      "tests/test_review_packet.py", "docs/w06-publication-preparation.md"):
             self.assertNotIn(name, paths)
         covered = [claim for unit in self.packet["review_units"] for claim in unit["claim_ids"]]
-        self.assertEqual(len(covered), 17)
+        self.assertEqual(set(covered), {claim["id"] for claim in self.register["claims"]})
         self.assertEqual(len(covered), len(set(covered)))
-        self.assertIn("L04", covered)
+        self.assertTrue({"L04", "L05", "E03"}.issubset(covered))
 
     def test_missing_graph_signature_claim_coverage(self):
         self.packet["review_units"] = [unit for unit in self.packet["review_units"]
@@ -127,7 +127,7 @@ class ReviewPacketTests(unittest.TestCase):
             self.assertIn(f"separate Lean evidence for {claim_id}", line)
         line = next(line for line in document.splitlines() if line.startswith("- **L04**"))
         self.assertNotIn("Lean evidence", line)
-        self.assertIn("P04, L03/P05, L04, T01, and Q01 are not thereby formalized", document)
+        self.assertIn("P04, L03/P05, L04, L05, T01, and Q01 are not thereby formalized", document)
 
     def test_counting_direction_and_no_inferred_release_identity(self):
         document = render(self.packet, self.register)

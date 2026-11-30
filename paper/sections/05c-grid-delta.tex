@@ -1,0 +1,65 @@
+\subsection{Incremental queries with explicit flips}
+The same grid predicate admits a different access model. Fix an
+\(r\times r\) grid, \(r\geq 1\), with \(m=r^2\) selectors. The evaluator
+receives one initial selector vector. Each later request supplies the
+index of exactly one selector to flip; the evaluator keeps its state
+and reports the new value of \(g_G\). In particular, the requests are
+not independently supplied full vectors.
+
+\begin{lemma}[An exact incremental grid evaluator \claimid{L05}]
+\label{lem:grid-delta}
+In a word RAM with constant-time word division and enough bits per word
+to store a vertex index and an edge count, the evaluator can initialize in \(O(m)\) time and
+use \(O(m)\) bits of persistent state. Each supplied flip takes
+\(O(1)\) time and examines at most four incident edges.
+\end{lemma}
+\begin{proof}
+Store the bit vector and the count
+\(C(y)=\sum_{\{u,v\}\in E}y_uy_v\), computed by scanning the edges once.
+The answer is positive exactly when \(C(y)=0\). If vertex \(v\) flips
+from \(b=y_v\) to \(1-b\), the only changed summands are incident to
+\(v\), so the exact update is
+\[
+ C(y')=C(y)+(1-2b)\sum_{u:\{u,v\}\in E}y_u.
+\]
+There are at most four terms. A packed bit vector supports indexed
+bit reads and updates in constant time under this word-RAM
+convention; the count and grid dimensions require \(O(\log(m+1))\)
+additional bits. The grid's neighbors follow from the vertex's
+coordinates and require no stored adjacency list.
+\end{proof}
+
+This result charges the initial scan and assumes the edit index is given.
+For full snapshots, finding such an index incurs a separate cost. Retaining
+the selectors between requests is not a compressed description of \(T_n\);
+the model also does not impose the single-read restrictions of
+Proposition~\ref{prop:grid-orders}. Thus the update bound neither contradicts
+the layered width bound nor implies a lower bound for unrestricted SAT.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Trace & Positive & Full scan & Early exit & Cached \\
+\midrule
+Independent-set edits & 2,000 & 16,128,000 & 16,128,000 & 15,953 \\
+Alternating validity & 1,000 & 16,128,000 & 12,096,000 & 14,997 \\
+Uniform selectors and flips & 0 & 16,128,000 & 6,206 & 15,947 \\
+\bottomrule
+\end{tabular}
+\caption{Edge checks over 2,000 flips on a \(64\times64\) grid
+(\claimid{E03}). Cached counts include the initial scan.}
+\label{tab:grid-delta}
+\end{table}
+
+Table~\ref{tab:grid-delta} compares exact counts with full scanning
+and decisions with early-exit scanning. Both scan baselines check horizontal
+edges before vertical edges on the same materialized vector. The first trace
+toggles selectors on one side of the grid bipartition. The second toggles
+a selector next to a pinned selected vertex near the end of the horizontal
+scan, interspersed with edits on the other parity; this creates and removes a
+conflict. The third starts with uniformly random selectors and flips
+uniformly chosen indices. In that specific trace the early-exit scan saves
+checks by finding conflicts quickly. The counts do not measure latency,
+memory usage, or performance on general SAT instances.

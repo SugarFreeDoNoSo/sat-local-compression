@@ -4,8 +4,7 @@ tests, LaTeX sources, references, a claim register, and CI configuration.
 The experiment constructs the truth table of \(g_m\), enumerates every
 prefix and suffix in each selected order, and counts distinct residual
 truth tables. The published range is \(1\leq m\leq7\).
-All arithmetic is exact; there are no random seeds or statistical
-estimates.
+This unit-clause experiment uses exact arithmetic and no random seeds.
 
 Tests compare the incidence predicate with an independent exhaustive
 unit-clause SAT verifier, check the grouped and interleaved width
@@ -24,6 +23,15 @@ on selected functions of at most five bits. The graph predicate is also checked
 against a witness-enumerating SAT verifier for every simple graph on at most
 four vertices. These finite graphs include an odd grid; the data are not a
 proof of Proposition~\ref{prop:grid-orders}, which assumes an even side length.
+
+The incremental grid scripts are in
+\path{research/exploratory/grid_delta}. Its CSV covers 12 deterministic
+traces over four grid sizes, with 2,000 edits per trace and seed 20261130.
+Its Python implementation stores each selector in a byte, although
+Lemma~\ref{lem:grid-delta} only needs a packed bit vector.
+An independent oracle checks every single flip from every state on grids
+of sides one through three. This is finite implementation evidence;
+no Lean verification of Lemma~\ref{lem:grid-delta} is claimed.
 
 The command \texttt{make check} runs code and research-metadata checks;
 \texttt{make pdf} builds the paper with \texttt{latexmk};

@@ -143,6 +143,24 @@
       "statement": "For a finite simple graph and read set S, the exact residual width is the number of distinct unread-neighborhood unions of independent subsets of S, plus one if the induced read graph has an edge.",
       "scope": "Fixed graph-selector incidence SAT representation and deterministic layered fixed-order diagrams. Includes empty and full cuts and the graph on no vertices. Looplessness is essential to singleton-suffix separation. No novelty, formal verification, general-circuit lower bound, or conventional-SAT-encoding transfer is claimed.",
       "depends_on": ["L02"], "sources": []
+    },
+    {
+      "id": "L05",
+      "label": "lem:grid-delta",
+      "status": "expository-proved",
+      "statement": "For a fixed square grid, maintaining the number of selected edges gives an exact decision in O(1) time and at most four incident edge checks per explicitly supplied selector flip, after O(m) initialization and with O(m) persistent bits.",
+      "scope": "Stateful word RAM with constant-time word division, m selectors, and enough word bits for indices and counts; no full-snapshot, diagram-size, or general SAT claim.",
+      "depends_on": [],
+      "sources": []
+    },
+    {
+      "id": "E03",
+      "label": "tab:grid-delta",
+      "status": "finite-experiment",
+      "statement": "For three deterministic traces of 2,000 explicit edits on a 64 by 64 grid, compare exact cached edge-check counts including initialization with full and early-exit scans.",
+      "scope": "Finite counts only, chosen workloads and scan order, no timing or memory measurements.",
+      "depends_on": ["L05"],
+      "sources": []
     }
   ]
 }
