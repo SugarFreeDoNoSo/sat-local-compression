@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build L02, P03 and D01 with the pinned Lean toolchain and audit theorem axiom closures."""
+"""Build the declared statements with the pinned Lean toolchain and audit theorem axiom closures."""
 
 import argparse
 import json
@@ -65,6 +65,42 @@ THEOREMS.update(
         "online_invariant",
         "online_exact",
         "minimum_persistent_bits",
+    )
+)
+THEOREMS.update(
+    "Horizon." + name
+    for name in (
+        "append",
+        "cancel",
+        "local_pair",
+        "singleton",
+        "far_equivalence",
+        "lower_count",
+        "far_cons",
+        "encode_correct",
+        "start",
+        "step",
+        "invariant",
+        "stream_correct",
+        "untouched",
+        "cover_iff",
+        "row_eq",
+        "row_transition",
+        "row_lower",
+        "optional_count",
+        "volume_upper",
+        "volume_lower",
+        "median_window",
+        "representative_row",
+        "clockless_exact",
+    )
+)
+THEOREMS.update(
+    "Marginal." + name
+    for name in (
+        "modular",
+        "common_gain",
+        "marginal",
     )
 )
 
@@ -135,10 +171,12 @@ def main():
                  "--json", "AxiomAudit.lean"],
                 logs / "axioms.jsonl")
     found = parse_audit(audit)
-    report = {"claims": ["L02", "P03", "D01"], "lean": version, "theorem_axioms": found,
+    report = {"claims": ["L02", "P03", "D01"],
+              "partial_evidence": {"D02": "Horizon", "D03": "Marginal"},
+              "lean": version, "theorem_axioms": found,
               "allowed_axioms": sorted(ALLOWED_AXIOMS)}
     (logs / "verification.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(f"L02, P03 and D01 verified with Lean {pin['version']}: {len(found)} theorem axiom closures checked.")
+    print(f"Declared statements verified with Lean {pin['version']}: {len(found)} theorem axiom closures checked.")
     print(f"Evidence: {logs.relative_to(ROOT)}/verification.json")
 
 

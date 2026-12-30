@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Added D02 and D03 as research proposals, including the time-independent
+  row construction, distinct memory and separation thresholds, partial
+  Lean evidence, the integer verifier and a finite-height computation.
+  The full check on this research stack uses GNU C++17 on Linux.
+
 - Added the D01 proof under review, its explicit-flip contract, a Lean
   construction of the online evaluator and finite checks through six vertices.
 

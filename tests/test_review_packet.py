@@ -202,6 +202,10 @@ class ReviewPacketTests(unittest.TestCase):
         for claim_id in ("L02", "P03", "D01"):
             line = next(line for line in document.splitlines() if line.startswith(f"- **{claim_id}**"))
             self.assertIn(f"separate Lean evidence for {claim_id}", line)
+        for claim_id in ("D02", "D03"):
+            line = next(line for line in document.splitlines() if line.startswith(f"- **{claim_id}**"))
+            self.assertIn(f"partial Lean evidence for {claim_id}", line)
+            self.assertNotIn("separate Lean evidence", line)
         line = next(line for line in document.splitlines() if line.startswith("- **L04**"))
         self.assertNotIn("Lean evidence", line)
         self.assertIn("P04, L03/P05, L04, L05, T01, and Q01 are not thereby formalized", document)

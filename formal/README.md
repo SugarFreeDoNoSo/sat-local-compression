@@ -1,4 +1,4 @@
-# Lean evidence for L02, P03 and D01
+# Lean evidence and its scope
 
 This project formalizes both directions of manuscript Lemma L02
 (`lem:residual`) and the exact midpoint-width statement of Proposition P03
@@ -26,7 +26,7 @@ An existing matching toolchain can be used with `make formal LAKE=/path/to/lake`
 Both `lean-toolchain` files pin `leanprover/lean4:v4.35.0`; the verifier checks
 the actual compiler version and source commit before building. `make verify`
 also runs the research, manuscript, and LaTeX-log gates, and accepts the same
-`LAKE` variable. `make check` continues to need only Python.
+`LAKE` variable. The D02/D03 draft also uses GNU C++17 on Linux for its separate integer checks.
 `make clean` removes `build/`, including a toolchain installed there; rerun
 setup afterwards, or keep an external toolchain and pass its `LAKE` path.
 
@@ -187,3 +187,43 @@ formal definition uses mathematical functions and carries no RAM time bound.
 It does not cover input-dependent external storage, randomized answers, the
 L05 implementation, or a constant-time recoding. No T01, P04, grid width
 or general SAT lower bound follows. W01 still requires human review.
+
+## D02 and D03 have partial Lean evidence
+
+The report distinguishes fully targeted statements in `claims` from modules
+in `partial_evidence`. Both D02 and D03 are proofs in review. Their complete
+statements are **not** verified by Lean.
+
+* [Horizon.lean](ResidualWidths/Horizon.lean) uses the same graph and flip
+  primitives as D01. A `Network` exhaustively lists the neighbors, bounds
+  each degree by q and assumes no isolates. The proof uses max(2,q).
+  `Near` includes the empty list when measuring distance. `Agree` requires
+  equal final answers only on nonempty lists up to the horizon.
+* `cover_iff` identifies distance with the least number of vertices meeting
+  every originally occupied edge. `local_pair` gives the short separating
+  list on independent masks. `singleton` separates every near mask and
+  `far_equivalence` proves the common rejecting row. `stream_correct`
+  verifies the near-mask encoding with an absorbing rejection state.
+* `row_transition` recovers one answer and the next row. `row_lower` bounds
+  any exact saved state. `optional_count`, `volume_lower` and `volume_upper`
+  count images on any duplicate-free input list. For `median_window`, supply
+  the list of all masks exactly once, its positive half-size and the first
+  median witness. The proof charges one more class when there is an exterior
+  mask, including a tie at half the volume.
+* `representative_row` and `clockless_exact` recover the same upper bound
+  without a clock. `reuse` always stores a row in the full-budget image.
+  `reply` expresses the final output of a run. Its only test on the remaining
+  list specifies which emitted answer to read. At every step the physical
+  transducer emits r[v] and updates by `reuse`, independently of the horizon
+  remaining. The tables can be arbitrarily large, with no memory access or
+  time guarantee.
+* [Marginal.lean](ResidualWidths/Marginal.lean) states the bipartite marginal
+  inequality for four given optimum values. Use each vertex once on its
+  side. `CoverSize` defines a cover value as the occupied count minus the best
+  independent count. The proof compares a union and an intersection on each
+  side. The external existence and interpretation of those optima are part
+  of the mathematical correspondence.
+* The rectangle tilings, initial enumeration and median existence, conversion
+  of row counts to bits, concentration, strip comparison, certificate
+  arithmetic and C++/Python programs all require separate review. In
+  particular no numerical interval is certified by Lean.

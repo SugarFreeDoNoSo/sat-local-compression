@@ -1,0 +1,33 @@
+{
+  "truth_tables": 278,
+  "checked_outputs": 726336,
+  "different_next_rows": 5082,
+  "rectangles": [
+    {
+      "rows": 2,
+      "cols": 2,
+      "classes": [
+        12,
+        16
+      ]
+    },
+    {
+      "rows": 2,
+      "cols": 3,
+      "classes": [
+        23,
+        60,
+        64
+      ]
+    },
+    {
+      "rows": 3,
+      "cols": 2,
+      "classes": [
+        23,
+        60,
+        64
+      ]
+    }
+  ]
+}

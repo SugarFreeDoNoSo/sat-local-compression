@@ -52,3 +52,31 @@ set_option pp.fullNames true
 #print axioms Delta.online_invariant
 #print axioms Delta.online_exact
 #print axioms Delta.minimum_persistent_bits
+
+-- Partial D02 and D03 evidence. See formal/README.md for the limits.
+#print axioms Horizon.append
+#print axioms Horizon.cancel
+#print axioms Horizon.local_pair
+#print axioms Horizon.singleton
+#print axioms Horizon.far_equivalence
+#print axioms Horizon.lower_count
+#print axioms Horizon.far_cons
+#print axioms Horizon.encode_correct
+#print axioms Horizon.start
+#print axioms Horizon.step
+#print axioms Horizon.invariant
+#print axioms Horizon.stream_correct
+#print axioms Horizon.untouched
+#print axioms Horizon.cover_iff
+#print axioms Horizon.row_eq
+#print axioms Horizon.row_transition
+#print axioms Horizon.row_lower
+#print axioms Horizon.optional_count
+#print axioms Horizon.volume_upper
+#print axioms Horizon.volume_lower
+#print axioms Horizon.median_window
+#print axioms Horizon.representative_row
+#print axioms Horizon.clockless_exact
+#print axioms Marginal.modular
+#print axioms Marginal.common_gain
+#print axioms Marginal.marginal

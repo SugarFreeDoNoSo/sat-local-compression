@@ -7,7 +7,7 @@ No reviewer has been selected or contacted by preparing it.
 
 ## Exact technical snapshot
 
-Source revision: [`856ac0297c3bcff4d5e060b52f6ac7de2392429a`](https://github.com/SugarFreeDoNoSo/sat-local-compression/tree/856ac0297c3bcff4d5e060b52f6ac7de2392429a).
+Source revision: [`d305a2be341b84236c463aa5df5126554176329e`](https://github.com/SugarFreeDoNoSo/sat-local-compression/tree/d305a2be341b84236c463aa5df5126554176329e).
 Use the source revision, not a moving branch or latest Release, when recording findings.
 Rebuild the PDF from this pinned source using the commands below. No existing
 Release or PDF identity is inferred from the commit SHA by this packet.
@@ -31,6 +31,8 @@ approval of the whole manuscript. Read the foundations before dependent claims.
 - A proof-in-review is a proposal awaiting independent human review.
 - The claims **L02**, **P03** and **D01** have separate Lean evidence. Their kernel-checked
   statements and manuscript correspondence must be assessed separately.
+- D02 and D03 have partial Lean evidence only. No numerical certificate
+  or geometric tiling is verified by the Lean modules.
   P04, L03/P05, L04, L05, T01, and Q01 are not thereby formalized; neither is
   the surrounding formalization prose or the full SAT encoding infrastructure.
 - Q01 is open: SAT not in P/poly. No P versus NP separation is established.
@@ -228,6 +230,38 @@ Questions:
 2. Is every input-dependent persistent bit charged, and is the time of decoding kept separate from the state count?
 3. Do the Lean list partition, all-prefix invariant and lower bound match these hypotheses? Check the one-way XOR and influence citations separately.
 
+### 10. Full memory, pair separation and integer strip witnesses (`finite-horizons`)
+
+- **D02** — `proof-in-review`; partial Lean evidence for D02; dependencies: D01.
+- **D03** — `proof-in-review`; partial Lean evidence for D03; dependencies: D02.
+
+Read:
+- [`paper/sections/08-horizons.tex`](../paper/sections/08-horizons.tex)
+- [`formal/ResidualWidths/Horizon.lean`](../formal/ResidualWidths/Horizon.lean)
+- [`formal/ResidualWidths/Marginal.lean`](../formal/ResidualWidths/Marginal.lean)
+- [`formal/README.md`](../formal/README.md)
+- [`tests/test_horizon_packet.py`](../tests/test_horizon_packet.py)
+- [`docs/literature.md`](../docs/literature.md)
+- [`research/exploratory/grid_horizons/README.md`](../research/exploratory/grid_horizons/README.md)
+- [`research/exploratory/grid_horizons/replay.py`](../research/exploratory/grid_horizons/replay.py)
+- [`research/exploratory/grid_horizons/profiles.py`](../research/exploratory/grid_horizons/profiles.py)
+- [`research/exploratory/grid_horizons/clockless.py`](../research/exploratory/grid_horizons/clockless.py)
+- [`research/exploratory/grid_horizons/horizons.py`](../research/exploratory/grid_horizons/horizons.py)
+- [`research/exploratory/grid_horizons/column_bounds.py`](../research/exploratory/grid_horizons/column_bounds.py)
+- [`research/exploratory/grid_horizons/finite_strips.py`](../research/exploratory/grid_horizons/finite_strips.py)
+- [`research/exploratory/grid_horizons/sandwich.cpp`](../research/exploratory/grid_horizons/sandwich.cpp)
+- [`research/exploratory/grid_horizons/verify_certificate.cpp`](../research/exploratory/grid_horizons/verify_certificate.cpp)
+- [`research/exploratory/grid_horizons/negative_certificate.py`](../research/exploratory/grid_horizons/negative_certificate.py)
+- [`research/exploratory/grid_horizons/expected/verified.txt`](../research/exploratory/grid_horizons/expected/verified.txt)
+- [`research/exploratory/grid_horizons/expected/sandwich.txt`](../research/exploratory/grid_horizons/expected/sandwich.txt)
+- [`research/exploratory/grid_horizons/expected/finite-strips.json`](../research/exploratory/grid_horizons/expected/finite-strips.json)
+
+Questions:
+1. Does choosing any full-horizon representative preserve precisely the remaining behavior, including the first answer and the half-volume tie?
+2. Check both corner orientations and odd-area tilings. Are B and H kept distinct under the stated quantifiers?
+3. Derive the direction of both boundary inequalities, the two phases and the finite first and last columns independently.
+4. Recompute the numerical witnesses including integer overflow bounds. Which steps remain outside Lean and outside the executable checker?
+
 ## Reproduce and return findings
 
 From a clean checkout of the revision containing this packet:
@@ -237,6 +271,7 @@ python3 scripts/setup_lean.py
 make verify LAKE="$PWD/build/lean/lean-4.35.0-linux/bin/lake"
 ```
 
+GNU C++17 on Linux is needed for the D02/D03 certificate replay.
 The setup downloads the pinned approximately 595 MB Lean archive; the extracted
 toolchain needs approximately 3 GB. See [toolchain requirements](toolchain.md)
 and [formal trust/correspondence](../formal/README.md). Record both the

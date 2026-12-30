@@ -23,8 +23,10 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Record Python version
-        run: python3 --version
+      - name: Record Python and integer-checker toolchains
+        run: |
+          python3 --version
+          g++ --version
       - name: Check metadata, finite examples, and generated data
         run: make check
       - name: Check review source ancestry and committed blobs

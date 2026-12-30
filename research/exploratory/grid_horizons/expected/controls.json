@@ -1,0 +1,12 @@
+{
+  "accepted_control": true,
+  "mutants_rejected": [
+    "wrong interval",
+    "wrong potential at the zero state",
+    "not closed under transitions",
+    "duplicate key",
+    "missing zero state",
+    "truncated certificate",
+    "trailing field"
+  ]
+}

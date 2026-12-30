@@ -24,8 +24,13 @@ SOURCE_PATTERNS = (
     "formal/README.md", "experiments/*.py", "data/*.csv", "data/*.tex", "data/*.json",
     "tests/test_graph_orders.py", "tests/test_residuals.py",
     "tests/test_graph_signatures.py", "tests/test_matching_certificates.py",
-    "tests/test_formal_audit.py", "tests/test_xor_periods.py",
+    "tests/test_formal_audit.py", "tests/test_xor_periods.py", "tests/test_horizon_packet.py",
     "research/claims.json", "scripts/check_formal.py", "scripts/setup_lean.py",
+    "research/exploratory/grid_horizons/*.py",
+    "research/exploratory/grid_horizons/*.cpp",
+    "research/exploratory/grid_horizons/README.md",
+    "research/exploratory/grid_horizons/expected/*.json",
+    "research/exploratory/grid_horizons/expected/*.txt",
     "research/exploratory/grid_delta/*.py",
     "research/exploratory/grid_delta/results.csv",
     "research/exploratory/grid_delta/README.md",
@@ -166,6 +171,8 @@ def render(packet: dict, register: dict) -> str:
         "- A proof-in-review is a proposal awaiting independent human review.",
         "- The claims **L02**, **P03** and **D01** have separate Lean evidence. Their kernel-checked",
         "  statements and manuscript correspondence must be assessed separately.",
+        "- D02 and D03 have partial Lean evidence only. No numerical certificate",
+        "  or geometric tiling is verified by the Lean modules.",
         "  P04, L03/P05, L04, L05, T01, and Q01 are not thereby formalized; neither is",
         "  the surrounding formalization prose or the full SAT encoding infrastructure.",
         "- Q01 is open: SAT not in P/poly. No P versus NP separation is established.",
@@ -185,6 +192,8 @@ def render(packet: dict, register: dict) -> str:
             claim = claims[claim_id]
             dependencies = ", ".join(claim["depends_on"]) or "none"
             formal = f"; separate Lean evidence for {claim_id}" if claim.get("formal_evidence") else ""
+            if claim.get("partial_evidence"):
+                formal = f"; partial Lean evidence for {claim_id}"
             lines.append(f"- **{claim_id}** — `{claim['status']}`{formal}; dependencies: {dependencies}.")
         lines.extend(["", "Read:"])
         lines.extend(f"- [`{name}`](../{name})" for name in unit["sources"])
@@ -197,6 +206,7 @@ def render(packet: dict, register: dict) -> str:
         "```sh",
         "python3 scripts/setup_lean.py",
         'make verify LAKE="$PWD/build/lean/lean-4.35.0-linux/bin/lake"', "```", "",
+        "GNU C++17 on Linux is needed for the D02/D03 certificate replay.",
         "The setup downloads the pinned approximately 595 MB Lean archive; the extracted",
         "toolchain needs approximately 3 GB. See [toolchain requirements](toolchain.md)",
         "and [formal trust/correspondence](../formal/README.md). Record both the",

@@ -1,0 +1,296 @@
+\section{Research appendix on bounded explicit flips}
+\label{sec:horizons}
+
+This appendix contains proposals for review. It uses the exact flip
+interface of D01. Access to a fresh input, a snapshot difference oracle,
+random errors or a deadline for computing the update would change the
+problem. We assume arbitrary initial masks. A machine may depend on the
+graph and on a fixed cap \(h\), and may hardwire arbitrarily large tables
+independent of the initial mask.
+
+\subsection{Full memory can precede full separation}
+
+Let \(R_h(x)\) give the final answer to each nonempty word of at most
+\(h\) flips, with repetitions allowed. Set \(K_h=|\{R_h(x):x\in\bits^m\}|\)
+and \(K_0=1\). This is bounded state distinguishability in the sense of
+the experiments of Moore~\cite{Moore1956}, with no output at initialization.
+For an isolate-free graph with \(m\ge2\) define
+\[
+ B=\min\{h:K_h>2^{m-1}\},\qquad H=\min\{h:K_h=2^m\}.
+\]
+The rows refine as \(h\) grows. D01 guarantees both thresholds exist.
+Write \(\tau(x)\) for the minimum vertex cover size of the subgraph on
+occupied vertices. Define \(A_t=|\{x:\tau(x)\le t\}|\), its lower median
+\(\mu=\min\{t:A_t\ge2^{m-1}\}\) under uniform masks, and
+\(q=\max(2,\Delta(G))\) with \(\Delta\) the maximum degree.
+
+\begin{proposal}[Bounded behavior and two thresholds \claimid{D02}]
+\label{prop:horizons}
+For any fixed finite simple graph the minimum number of states for
+online answers through \(h\) is \(K_h\), even without a clock.
+For a graph without isolates and \(m\ge2\),
+\[
+ A_{h-q}+\mathbf 1_{\{A_{h-q}<2^m\}}\le K_h\le\min(2^m,A_h+1)
+ \quad(h\ge q),\qquad \mu\le B\le\mu+q.
+\]
+The upper bound on \(K_h\) also holds for \(h<q\).
+For an \(a\times b\) rectangular grid with \(a,b\ge2\) and \(m=ab\),
+\(H=\lceil m/2\rceil\).
+\end{proposal}
+
+\begin{proof}
+Equal initial states must have equal rows. Conversely, store a row and
+fix a representative mask of each row. On each index \(v\), emit the
+entry at the one-letter word \(v\), then store the full \(h\)-row of
+the representative with \(v\) flipped. The table never changes. To
+verify it, suppose \(t>0\) steps remain and the representative and
+true mask agree on their \(t\)-rows. They answer \(v\) alike and
+their updated masks agree on their \((t-1)\)-rows by prefixing \(v\).
+The next representative preserves this agreement because it has the
+same full \(h\)-row as the updated representative. This induction
+starts at \(t=h\). The case \(h=0\) needs only one state. Fixed-length
+storage therefore takes \(\lceil\log_2 K_h\rceil\) bits.
+
+Every successful edit list must touch an endpoint of every initially
+occupied edge, and deleting a minimum cover suffices. Thus \(\tau\)
+is the distance to independence when zero edits are allowed.
+All masks with \(\tau>h\) have the same rejecting row, giving the
+upper bound. To prove the lower bound, start with \(x\) at distance
+at most \(h-q\) and any \(y\ne x\). Delete a minimum cover of \(x\)
+in both masks by the same flips. If the second is invalid, stop.
+When this would use no edit, flip one vertex twice.
+
+Otherwise the new masks are different and both independent. Rename
+them \(x,y\) so \(x_v=0\) and \(y_v=1\) at a differing vertex.
+Choose a neighbor \(u\) of \(v\). Flip all occupied neighbors of
+\(u\) in \(x\), then flip \(u\), using the same list for \(y\).
+This preserves independence of \(x\) and creates edge \(uv\) in
+\(y\), since \(y_u=0\) and \(v\) was never changed. The length
+is at most \(\deg(u)\). Thus each near mask has its own row, and
+an exterior mask, if any, adds at least one more. For \(h<\mu\),
+\(A_h+1\le2^{m-1}\). At \(h=\mu+q\), even a tie at half the volume
+gives strictly more than \(2^{m-1}\) rows.
+
+On the grid choose any differing \(v\) and orient the original pair
+so \(x_v=0,y_v=1\). Switch off every one of \(x\) in the color of
+\(v\), and switch a neighbor \(u\) of \(v\) if \(y_u=0\).
+The first mask is independent, the second contains \(uv\). The
+list uses at most the size of the color of \(v\), since \(v\)
+is skipped. Replace an empty list by a double flip.
+
+For the reverse inequality take two masks differing only at corner
+\(v=(0,0)\), with its two neighbors off and all other positions on.
+A final difference requires that the accepting mask have \(v\) off
+and a neighbor on. After transposition we may take \(u=(0,1)\) on.
+Turning on \(u\) and turning off \((1,1)\) are necessary. If \(m\)
+is even, tile the rest outside the corner \(2\times2\) by dominoes.
+Use vertical pairs in the first two rows from column 2 onward, then
+horizontal pairs if \(b\) is even and pairs of rows otherwise.
+Each domino begins with both endpoints on. At least
+\(2+(m-4)/2\) edits are necessary.
+
+If \(m\) is odd both sides are odd and \((0,2)\) must also be off.
+Outside the corner square and this extra vertex, pair row 0 from
+column 3 horizontally, pair rows 1 and 2 vertically from column 2,
+pair the first two sites of row 2 and pair rows from row 3 onward.
+The lower bound is \(3+(m-5)/2\). All forced edits count distinct
+sites, so repeated flips cannot lower either bound.
+\end{proof}
+
+The distinguishing word in this argument may depend on the pair.
+For example, direct rows for \(2\times3\) give
+\(K_0,\ldots,K_3=1,23,60,64\), hence \(B=2\) and \(H=3\).
+The distinction is already present at \(2\times2\) with \(1,12,16\).
+In the first formula a table for horizon \(h\) need not work beyond \(h\).
+
+\subsection{Cover density and numerical witnesses}
+
+Write \(B_r,H_r\) for the preceding thresholds on an \(r\times r\)
+square, \(r\ge2\). Bits are independent and fair only for counting the input masks.
+Every input must still be answered exactly. Related work on maximum
+matchings in site-diluted bipartite lattices includes
+Bhola et al.~\cite{Bhola2022}. We make no claim that the following
+constants are new.
+
+\begin{proposal}[Strip bounds on full memory \claimid{D03}]
+\label{prop:strip-density}
+With \(X_r\) uniform, the proposed bounds are
+\[
+ \frac{1793586917}{8589934592}
+ \ \le\ \alpha=\lim_{r\to\infty}\frac{\mathbb E\tau(X_r)}{r^2}
+ =\lim_{r\to\infty}\frac{B_r}{r^2}
+ \ \le\ \frac{1794557874}{8589934592}.
+\]
+A separate finite-height calculation gives \(820\le B_{64}\le884\),
+whereas \(H_{64}=2048\). The numerical parts rely on the integer
+checks described below. The reduction and code await independent review.
+\end{proposal}
+
+\begin{proof}
+\emph{From mean to median.}
+A cover restricts to a cover inside each disjoint \(k\times k\)
+tile. Keeping \(\lfloor r/k\rfloor^2\) tiles shows that the lower
+limit of the mean density dominates every finite density, hence
+equals their supremum. Flipping one bit changes \(\tau\) by at
+most one. Write \(d_i\in\{0,1\}\) for the increase from forcing bit
+\(i\) to one instead of zero with all else fixed. The conditional
+expectation increments on revealing successive bits are
+\((X_i-1/2)\mathbb E[d_i\mid X_1,\ldots,X_{i-1}]\).
+They are orthogonal by conditional centering. Squaring and using
+the mean-square inequality gives the binary variance bound
+of Efron--Stein type~\cite{Steele1986}
+\[
+ \operatorname{Var}\tau\le\tfrac14\sum_i\mathbb E d_i^2
+ =\tfrac12\mathbb E\#\{i:X_i=1,\ d_i=1\}\le\mathbb E\tau .
+\]
+For the last step, a maximum matching on the occupied bipartite graph
+has size \(\tau\). Indeed, start from unmatched left vertices,
+following unmatched edges to the right and matched edges back.
+No unmatched right vertex is reached, since an augmenting path
+would enlarge the matching. Take all unreached left and reached
+right vertices. These meet every edge, each matched edge contributes
+exactly one vertex, and unmatched vertices contribute none.
+Deleting an unmatched occupied vertex preserves that matching.
+Only its \(2\tau\) endpoints can contribute to the displayed count.
+
+Any median is within one standard deviation of the mean. For a
+distance \(z>0\), center and sign the variable toward the median
+to obtain \(Y\). Then for \(t\ge0\),
+\(1/2\le\Pr(Y\ge z)\le(\operatorname{Var}\tau+t^2)/(z+t)^2\).
+Use \(t=\operatorname{Var}\tau/z\). D02 now gives the common
+density limit. In particular, if \(\ell\le\mathbb E\tau\le u\),
+\[
+ \lceil\ell-\sqrt u\rceil\le B_r\le\lfloor u+\sqrt u\rfloor+4.
+\]
+
+\emph{Comparing two boundaries.}
+For occupied bipartition classes \(A,C\), put
+\[
+ D(A,C)=|A|-\tau(A,C)=\max_{Z\subseteq A}(|Z|-|N(Z)\cap C|).
+\]
+Indeed an independent choice \(Z\) on the first side can be completed
+by \(C\setminus N(Z)\). Taking the union and intersection of two
+maximizers gives
+\[
+ D(A,C)+D(A',C')\le
+ D(A\cup A',C\cap C')+D(A\cap A',C\cup C').
+\]
+A vertex charged on the union belongs to both second-side sets
+and at least one neighborhood. A vertex charged on the intersection
+belongs to both neighborhoods and at least one second-side set.
+A double charge therefore already occurred twice. Apply this
+inequality to \((A\cup\{v\},C)\) and \((A',C')\) with
+\(A\subseteq A'\), \(C'\subseteq C\) and \(v\notin A'\).
+Adding \(v\) to the first side costs weakly less in cover size
+after adding other first-side sites or removing second-side sites.
+The same holds for a group by adding it in a fixed order.
+
+Use strips of positive even height \(n\), with \(k\ge2\) interior columns
+and a single exterior column at each end. A specified exterior
+color allows just the sites of that checkerboard color. A star
+allows none. All allowed sites are independently occupied with
+probability \(1/2\). Let \(P_k,Q_k,U_k\) denote expected cover
+per row for the color pairs \((0,0),(1,0),(0,*)\), respectively.
+Reversing row order exchanges colors. Reversing columns as well
+allows a one-sided exterior at either end.
+
+In a rectangle of width \(w\ge k+2\), reveal all color-zero sites
+first at cover cost zero. Add color-one sites by columns from left
+to right. For a current interior column retain the preceding \(k\)
+columns. Farther left, removing color zero gives a lower bound on
+the increment by the marginal comparison. Removing color one
+gives an upper bound. The only nonisolated exterior columns left
+are the immediate boundaries. On the right the exterior has color
+zero. At the current column this is the boundary before the update,
+and after it the next column becomes the boundary. The expected
+increment per row is bounded below by \(Q_{k+1}-Q_k\) and above
+by \(P_{k+1}-P_k\).
+
+After the first \(k+1\) columns the mean per row is \(U_{k+1}\).
+At the last column the right boundary disappears, giving a final
+increment between \(U_{k+1}-Q_k\) and \(U_{k+1}-P_k\).
+Consequently
+\[
+ C(Q)\le\mathbb E\tau\le C(P),\quad
+ C(R)=n\big[2U_{k+1}-R_k+(w-k-2)(R_{k+1}-R_k)\big].
+\]
+Each per-row strip value converges along even heights by tiling
+vertically with even-height blocks as in the square argument.
+Use the same symbols for these limits. Taking \(w=n\to\infty\)
+along even squares gives
+\(Q_{k+1}-Q_k\le\alpha\le P_{k+1}-P_k\).
+
+\emph{Checking the integer witnesses.}
+Each occupied exterior site is a leaf or is isolated. Some maximum
+independent set contains every such site, by replacing an interior
+neighbor with its exterior leaves. An interior site is now available
+when occupied and unblocked. Different sites depend on disjoint
+occupancy bits. A site facing \(j\) permitted exterior positions has
+availability \(2^{-(1+j)}\). Here \(j=0,1\) because the two boundary
+columns are distinct. With \(k=1\) both leaves can face the same site,
+giving \(1/8\) in that phase. The cover value equals the original interior
+occupancy minus the maximum available interior independent count.
+
+A state \(s\) stores, for each horizontally independent row mask \(p\),
+the loss \(c_s[p]\) when the last processed row must avoid \(p\).
+Start with all losses zero. Given the next availability mask \(b\),
+the gain and next losses are
+\[
+ M_s(b)=\max_{\substack{a\subseteq b\\a\ \mathrm{independent}}}
+       (|a|-c_s[a]),\qquad
+ c_{s'}[p]=M_s(b)-M_s(b\setminus p).
+\]
+Choosing \(a\) forbids exactly those columns on the preceding row.
+Each loss lies between zero and \(|p|\), since deleting conflicting
+sites suffices. Thus the state space is finite.
+
+Let \(Z=2^{32}\). For each phase \(j=0,1\), consecutive rows
+alternate their availability laws. The certificates give a closed set
+of states containing zero and two integer potentials \(V_j\) per
+boundary condition. For proposed numerators \(l,u\) the checks at
+each state use integer arithmetic to enforce
+\[
+ d_j(s)=\mathbb E_b[Z M_s(b)+V_{1-j}(s')-V_j(s)],\qquad
+ 0\le d_1(s)<1,\quad kZ-u\le d_0(s)\le kZ-l-1 .
+\]
+Indeed each extended row has \(4\cdot2^k\) equiprobable outcomes,
+using dummy exterior bits if necessary. Sum the conditional
+inequalities over pairs of rows. The potentials telescope and the
+bounded end terms vanish per row in the limit. Subtracting the mean
+independent gain from \(k/2\) bounds the cover per row by
+\([l,u]/(2Z)\). No convergence rate for value iteration is assumed.
+
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+Width & States & \(2ZP_k\) enclosure & \(2ZQ_k\) enclosure\\
+\midrule
+10 & 6,823 & \([18422794702,18422794705]\) & \([18424888348,18424888350]\)\\
+11 & 28,095 & \([20217352573,20217352576]\) & \([20218475267,20218475270]\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The lower numerator is \(20218475267-18424888350\), and the upper
+is \(20217352576-18422794702\). For the finite case iterate the
+same transfer for exactly 64 rows from zero loss, weighting each
+extended row equally and using denominator \((4\cdot2^k)^{64}\)
+at width \(k\). Substitution in \(C(Q),C(P)\) for \(k=7\),
+\(n=w=64\) gives the outward bounds
+\(848.655408\le\mathbb E\tau\le851.299717\).
+Using \(\sqrt{851.299717}<29.18\) in the median inequality gives
+the stated finite interval. D02 gives the separate value of \(H_{64}\).
+\end{proof}
+
+\paragraph{Scope of the checks.}
+Run \texttt{make horizons} on Linux with GNU C++17. The source and
+small outputs are in \path{research/exploratory/grid_horizons}.
+The independent checker enumerates legal submasks and exterior bits.
+At width 11 it checks 57,538,560 transitions and 168,570 potential
+inequalities. A second recurrence for finite heights is tested on
+small boards with the exterior sites present explicitly.
+Lean covers the row and distance arguments, the median window,
+and a marginal comparison given the optima. The tilings,
+probability arguments, numerical checks and their interpretation
+remain outside that formalization. No conclusion about SAT circuits,
+real-time updates or a fixed ordered read follows from these witnesses.
