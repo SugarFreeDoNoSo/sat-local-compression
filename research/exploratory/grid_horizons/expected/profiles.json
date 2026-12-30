@@ -1,0 +1,186 @@
+{
+  "rectangles": [
+    {
+      "rows": 2,
+      "cols": 2,
+      "horizon": 2,
+      "corner_distance": 2,
+      "classes_by_horizon": [
+        1,
+        12,
+        16
+      ],
+      "bits_by_horizon": [
+        0,
+        4,
+        4
+      ],
+      "all_unordered_pairs": 120
+    },
+    {
+      "rows": 2,
+      "cols": 3,
+      "horizon": 3,
+      "corner_distance": 3,
+      "classes_by_horizon": [
+        1,
+        23,
+        60,
+        64
+      ],
+      "bits_by_horizon": [
+        0,
+        5,
+        6,
+        6
+      ],
+      "all_unordered_pairs": 2016
+    },
+    {
+      "rows": 2,
+      "cols": 4,
+      "horizon": 4,
+      "corner_distance": 4,
+      "classes_by_horizon": [
+        1,
+        36,
+        172,
+        252,
+        256
+      ],
+      "bits_by_horizon": [
+        0,
+        6,
+        8,
+        8,
+        8
+      ],
+      "all_unordered_pairs": 32640
+    },
+    {
+      "rows": 2,
+      "cols": 5,
+      "horizon": 5,
+      "corner_distance": 5,
+      "classes_by_horizon": [
+        1,
+        61,
+        423,
+        883,
+        1020,
+        1024
+      ],
+      "bits_by_horizon": [
+        0,
+        6,
+        9,
+        10,
+        10,
+        10
+      ],
+      "all_unordered_pairs": 523776
+    },
+    {
+      "rows": 2,
+      "cols": 6,
+      "horizon": 6,
+      "corner_distance": 6,
+      "classes_by_horizon": [
+        1,
+        106,
+        959,
+        2753,
+        3880,
+        4092,
+        4096
+      ],
+      "bits_by_horizon": [
+        0,
+        7,
+        10,
+        12,
+        12,
+        12,
+        12
+      ],
+      "all_unordered_pairs": 8386560
+    },
+    {
+      "rows": 2,
+      "cols": 7,
+      "horizon": 7,
+      "corner_distance": 7,
+      "classes_by_horizon": [
+        1,
+        197,
+        2128,
+        7787,
+        13750,
+        16073,
+        16380,
+        16384
+      ],
+      "bits_by_horizon": [
+        0,
+        8,
+        12,
+        13,
+        14,
+        14,
+        14,
+        14
+      ],
+      "all_unordered_pairs": 134209536
+    },
+    {
+      "rows": 3,
+      "cols": 3,
+      "horizon": 5,
+      "corner_distance": 5,
+      "classes_by_horizon": [
+        1,
+        57,
+        268,
+        455,
+        508,
+        512
+      ],
+      "bits_by_horizon": [
+        0,
+        6,
+        9,
+        9,
+        9,
+        9
+      ],
+      "all_unordered_pairs": 130816
+    },
+    {
+      "rows": 3,
+      "cols": 4,
+      "horizon": 6,
+      "corner_distance": 6,
+      "classes_by_horizon": [
+        1,
+        121,
+        988,
+        2656,
+        3786,
+        4080,
+        4096
+      ],
+      "bits_by_horizon": [
+        0,
+        7,
+        10,
+        12,
+        12,
+        12,
+        12
+      ],
+      "all_unordered_pairs": 8386560
+    }
+  ],
+  "explicit_pair_tests": 691384,
+  "corner_tilings": 8192
+}

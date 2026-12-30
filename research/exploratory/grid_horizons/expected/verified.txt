@@ -1,0 +1,5 @@
+width=4 states=11 masks=16 transitions=176 one_step_checks=66 verified=true
+width=10 states=6823 masks=1024 transitions=6986752 one_step_checks=40938 verified=true
+width=11 states=28095 masks=2048 transitions=57538560 one_step_checks=168570 verified=true
+two_group_lower=1791978808 upper=1796166110 denominator=8589934592
+cover_density_lower=1793586917 upper=1794557874 denominator=8589934592
