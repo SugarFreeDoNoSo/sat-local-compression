@@ -1,6 +1,13 @@
 from array import array
+import csv
+import io
 import itertools
+from pathlib import Path
+import shutil
+import subprocess
 import random
+import sys
+import tempfile
 import unittest
 
 from grid_delta import CachedGrid, early_exit, run
@@ -105,6 +112,44 @@ class GridDeltaTests(unittest.TestCase):
                     self.assertEqual(grid.bad, initial)
                     checked += 1
         self.assertEqual(checked, 55296)
+
+    def test_cli_replay_matches_csv_and_manuscript(self):
+        folder = Path(__file__).resolve().parent
+        raw = subprocess.check_output([sys.executable, "grid_delta.py"], cwd=folder)
+        # csv on Windows may translate stdout line endings.
+        raw = raw.replace(b"\r\n", b"\n")
+        self.assertEqual(raw, (folder / "results.csv").read_bytes().replace(b"\r\n", b"\n"))
+        rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8"))))
+        labels = {"independent": "Independent-set edits",
+                  "boundary": "Alternating validity",
+                  "random": "Uniform selectors and flips"}
+        expected = [(r, s, 2000, 20261130) for r in (8, 16, 32, 64) for s in labels]
+        self.assertEqual([(int(row["side"]), row["scenario"], int(row["edits"]),
+                           int(row["seed"])) for row in rows], expected)
+        section = folder.parents[2] / "paper/sections/05c-grid-delta.tex"
+        table = section.read_text(encoding="utf-8").split(r"\midrule", 1)[1]
+        observed = table.split(r"\bottomrule", 1)[0].strip().splitlines()
+        fields = ("accepted", "scan_edges", "early_edges", "cache_total_edges")
+        projected = [" & ".join([labels[row["scenario"]]] +
+                                [format(int(row[key]), ",") for key in fields]) + r" \\"
+                     for row in rows if row["side"] == "64"]
+        self.assertEqual(observed, projected)
+
+    def test_write_refuses_modified_traces(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            script = Path(tmp) / "grid_delta.py"
+            target = script.with_name("results.csv")
+            shutil.copyfile(Path(__file__).with_name("grid_delta.py"), script)
+            target.write_bytes(b"unchanged")
+            for option in ("--seed", "--sides", "--edits"):
+                with self.subTest(option=option):
+                    proc = subprocess.run(
+                        [sys.executable, str(script), "--write", option, "1"],
+                        text=True, capture_output=True, cwd=tmp,
+                    )
+                    self.assertEqual(proc.returncode, 2)
+                    self.assertIn("--write requires the default workloads", proc.stderr)
+                    self.assertEqual(target.read_bytes(), b"unchanged")
 
     def test_run_arguments_and_degenerate_side(self):
         for r, edits in ((0, 2), (-2, 2), (1, -1), (True, 2)):
