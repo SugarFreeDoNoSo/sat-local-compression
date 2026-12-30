@@ -1,0 +1,67 @@
+\subsection{What must persist between explicit flips?}
+\label{sec:xor-memory}
+
+Fix a finite simple undirected graph \(G=(V,E)\) with \(m\) selectors.
+The graph is fixed side information. A deterministic evaluator starts with
+any mask \(x\), retains a state and then receives only vertex indices.
+Each index flips one bit and requires the exact new value of \(g_G\).
+No answer at initialization is assumed. All mutable information surviving
+a request counts, including any accessible copy of the input, pointers or
+data-dependent length. A budget of \(b\) bits permits at most \(2^b\)
+states. There is no time bound here.
+
+\begin{proposal}[Persistent state for graph selectors \claimid{D01}]
+\label{prop:xor-memory}
+If \(i\) vertices are isolated, the exact minimum is \(2^{m-i}\)
+states, equivalently \(m-i\) fixed-length bits. The lower bound already
+holds if a decoder receives an entire nonempty continuation of length
+at most \(\max(2,m)\) and answers only its last query. The upper bound
+supports arbitrary sequences online.
+\end{proposal}
+
+\begin{proof}
+Write \(P=\{p:\forall y,\ g_G(y)=g_G(y\oplus p)\}\). It contains zero
+and is closed under XOR. For \(p\in P\), evaluation at zero shows that
+\(p\) selects an independent set. If this set contains a nonisolated
+vertex \(v\), choose its neighbor \(u\). Then \(p_u=0\), and
+\(g_G(e_u)=1\) whereas \(g_G(p\oplus e_u)=0\), a contradiction.
+Conversely, isolated bits do not occur in any edge. Thus \(P\) consists
+exactly of masks supported on isolated vertices.
+
+Two initial masks \(x,x'\) which agree on the nonisolated vertices
+continue to agree there under any common list. Otherwise set
+\(p=x\oplus x'\). Choose \(y=0\) if \(p\) contains an edge and
+\(y=e_u\) as above if it is independent. Flip each set position of
+\(x\oplus y\) once in both masks. If this list is empty, flip any one
+index twice. A differing nonisolated bit guarantees such an index.
+The resulting masks \(y,y\oplus p\) have different answers, so the two
+initial states must differ. All \(2^{m-i}\) active assignments occur.
+Store just these bits, toggle the addressed bit when active and
+recompute the output from the stored mask. This also handles the empty
+graph and all edgeless graphs with a single state.
+\end{proof}
+
+For the square grid the minimum is \(m\) bits for \(r\ge2\) and zero
+for \(r=1\). This minimum alone supplies no constant-time guarantee.
+Lemma~\ref{lem:grid-delta} instead keeps a counter in addition to
+the selectors. A proposed \(m+1\)-bit constant-time recoding would
+need its own word operations, layout and access proof. Neither result
+measures ordered diagram width, advice for \(T_n\), or the cost of
+finding a change between complete snapshots.
+
+\paragraph{Prior results and evidence.}
+The distinct states above correspond to the rows of the XOR communication
+matrix. Montanaro and Osborne~\cite{MontanaroOsborne2009}, Proposition~1,
+identify deterministic one-way cost with the binary dimension of the
+Fourier support. For a monotone sign function, each singleton coefficient
+equals the influence of its coordinate by O'Donnell~\cite{ODonnell2014},
+Proposition~2.21. Reverse the output sign for a decreasing function.
+Each nonisolated vertex has positive influence by selecting only one of
+its neighbors. An isolated coordinate contributes no Fourier term.
+This gives the same dimension and explains why no novelty is claimed.
+
+The Lean statement \texttt{Delta.minimum\_persistent\_bits} covers
+the fixed-length contract and online construction. The finite check
+examines 33,868 labelled simple graphs through six vertices and
+2,131,019 graph--mask pairs. The correspondence between the formal
+model and applications remains subject to human review.

@@ -110,3 +110,23 @@ the print and digital book dates, and ECCC's original report from Revision 1.
 The source's actual article/revision record takes precedence over stale or
 incomplete machine-readable metadata. No unverified theorem-page locator or
 publication date is supplied for the undated Allender–van Melkebeek clarification.
+
+## D01 and one-way communication
+
+[Montanaro and Osborne, Proposition 1](https://arxiv.org/pdf/0909.3392#page=7)
+count distinct rows of the XOR communication matrix via the dimension over
+the binary field of the Fourier support. In the sign convention of
+[O'Donnell, Proposition 2.21](https://www.cs.cmu.edu/~odonnell/papers/Analysis-of-Boolean-Functions-by-Ryan-ODonnell.pdf#page=48),
+singleton coefficients of monotone functions equal their influences.
+Changing only the output sign preserves the support. Every relevant
+coordinate of a monotone predicate therefore contributes its basis vector.
+Independence from any remaining coordinate makes all coefficients involving
+it vanish, by pairing inputs differing in that coordinate.
+
+In the explicit-flip model the first party sends its initialized state.
+The second party can implement every XOR mask using flips, with a repeated
+index for the zero mask when a vertex exists. The graph proof additionally
+supplies an online realization and a concrete distinguishing continuation.
+The dimension argument requires monotonicity for the inference from
+relevance. Parity on two or more bits depends on every coordinate but has
+only two distinct rows. D01 is presented as a consequence under review.

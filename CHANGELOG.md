@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added the D01 proof under review, its explicit-flip contract, a Lean
+  construction of the online evaluator and finite checks through six vertices.
+
 - Fixed incorrect conflict counts, answers and index bounds when a grid
   selector occupies more than one byte. Added the twelve-format regression
   and aligned the graph and diagram input checks.

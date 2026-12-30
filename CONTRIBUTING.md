@@ -23,6 +23,8 @@ Definition changes require rechecking dependent claims.
   consequence; not an originality claim or a formal verification certificate.
 - **Conditional-literature:** an external result retaining its assumptions.
 - **Open:** an unproved conjecture or research target.
+- **Proof-in-review** records a proposed proof awaiting independent human review.
+  Use the `proposal` LaTeX environment and describe any formal coverage separately.
 - **Finite-experiment:** deterministic checks over a stated finite domain.
 
 A stronger status needs an explicit reason and review. CI checks metadata,

@@ -17,11 +17,12 @@ Independent mathematical review is pending.
 - [Literature notes](docs/literature.md).
 - [Gap-MCSP applicability audit](docs/w04-transfer-audit.md): exact promises,
   reduction direction, resource accounting, and the missing transfer.
-- [Lean formalizations of L02 and P03](formal/README.md): the residual-width
-  characterization and exact grouped-disjointness midpoint width `2^m`.
+- [Lean formalizations of L02, P03 and D01](formal/README.md): the residual-width
+  characterization, exact grouped-disjointness midpoint width `2^m` and
+  the minimum logical memory for explicit flips.
 - [Contribution rules](CONTRIBUTING.md) and [review checklist](docs/review-checklist.md).
 - [Independent-review request](docs/independent-review-packet.md): pinned source
-  snapshot, all 19 claims, scope-specific questions, and a findings-return guide.
+  snapshot, all 20 claims, scope-specific questions, and a findings-return guide.
   Preparation is not independent human review.
 - [Publication plan](PUBLICATION.md) and [citation metadata](CITATION.cff).
 - [Publication preparation](docs/w06-publication-preparation.md): contribution
@@ -60,6 +61,12 @@ the index to flip and checks at most four incident edges (L05).
 The three E03 workloads count examined edges, including cache setup.
 They supply no general latency comparison.
 
+[D01](paper/sections/05d-xor.tex) is a **proof under review**. Exact
+deterministic responses to arbitrary explicit flips on a fixed simple graph
+require one logical bit per nonisolated vertex when all state is charged.
+The upper bound may rescan. See the [formal contract](formal/README.md)
+and [antecedents](docs/literature.md). No priority claim is intended.
+
 ## Reproduce
 
 Requirements: Python 3.11 or later, Make, latexmk, pdfLaTeX, BibTeX, and the
@@ -88,7 +95,7 @@ make experiments # regenerate the committed finite tables
 ```
 
 GitHub Actions runs the research checks, checks the pinned Git source, verifies
-L02 and P03 in Lean, and compiles the manuscript on every pull request and on
+L02, P03 and D01 in Lean, and compiles the manuscript on every pull request and on
 pushes to `main` or `work/grid-delta-exploration`. Only a push or manual run on
 `main` can upload the PDF. After all three jobs succeed on `main`, it also publishes
 `main.pdf` in a [GitHub Release](https://github.com/SugarFreeDoNoSo/sat-local-compression/releases)
@@ -105,7 +112,7 @@ A successful local build is not evidence that remote CI has run.
 | research/ | Claim register and initial issue backlog |
 | docs/ | Research, review, literature, and toolchain notes |
 | experiments/ | Exact finite residual-function experiments |
-| formal/ | Pinned Lean proofs and manuscript correspondence for L02 and P03 |
+| formal/ | Pinned Lean proofs and manuscript correspondence for L02, P03 and D01 |
 | tests/ | Independent finite consistency checks |
 | data/ | Reproducible CSV and LaTeX table |
 | scripts/ | Metadata and build-log validation |
@@ -122,7 +129,7 @@ lower bounds. See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Authorship and publication
 
 Project author: Matías Donoso Quiroga. Initial drafting and code were assisted
-by OpenAI ChatGPT/Codex. L02 and P03 have Lean formalizations; independent human review
+by OpenAI ChatGPT/Codex. L02, P03 and D01 have Lean evidence. Independent human review
 is pending. No venue, affiliation, or DOI is claimed. Public hosting and
 scholarly submission are separate steps.
 

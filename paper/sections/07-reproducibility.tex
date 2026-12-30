@@ -37,7 +37,8 @@ no Lean verification of Lemma~\ref{lem:grid-delta} is claimed.
 The command \texttt{make check} runs code and research-metadata checks;
 \texttt{make pdf} builds the paper with \texttt{latexmk};
 \texttt{make formal} verifies Lemma~\ref{lem:residual} and
-Proposition~\ref{prop:grouped} in pinned Lean~4.35.0;
+Proposition~\ref{prop:grouped} and the state minimum
+\ref{prop:xor-memory} in pinned Lean~4.35.0;
 \texttt{make verify} performs all these checks and checks the LaTeX log.
 The README lists the toolchain.
 The formal project uses the bundled standard library without Mathlib.
@@ -49,7 +50,9 @@ finite reachable-state and fixed-length conventions to the manuscript.
 The grouped-disjointness formalization also proves the exact midpoint count
 \(2^m\) for every \(m\geq0\), including the empty-input case, and obtains
 the minimum-width characterization from the residual theorem. These
-formalizations cover L02 and P03, not the other claims.
+formalizations cover L02 and P03. The D01 proof separately
+checks a nonempty-list decoder and an online machine. It does not
+verify word-RAM running times, the Python implementation, or citations.
 Independent review must inspect the evaluator model, uniformity
 quantifiers, finite exceptions, and representation restrictions.
 Journal or preprint submission remains an author-controlled future step.
