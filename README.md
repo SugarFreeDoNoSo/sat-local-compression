@@ -21,7 +21,7 @@ Independent mathematical review is pending.
   characterization and exact grouped-disjointness midpoint width `2^m`.
 - [Contribution rules](CONTRIBUTING.md) and [review checklist](docs/review-checklist.md).
 - [Independent-review request](docs/independent-review-packet.md): pinned source
-  snapshot, all 17 claims, scope-specific questions, and a findings-return guide.
+  snapshot, all 19 claims, scope-specific questions, and a findings-return guide.
   Preparation is not independent human review.
 - [Publication plan](PUBLICATION.md) and [citation metadata](CITATION.cff).
 - [Publication preparation](docs/w06-publication-preparation.md): contribution
@@ -74,15 +74,17 @@ From the repository root:
 
 ```sh
 make check       # experiments, tests, claim/reference integrity
+python3 scripts/check_review_packet.py --verify-git  # requires the source commit in Git
 make pdf         # build/paper/main.pdf
 make formal LAKE="$PWD/build/lean/lean-4.35.0-linux/bin/lake"
 make verify LAKE="$PWD/build/lean/lean-4.35.0-linux/bin/lake" # all gates
 make experiments # regenerate the committed finite tables
 ```
 
-GitHub Actions runs research checks, verifies L02 and P03 in Lean, and builds a
-downloadable PDF artifact on pushes and pull requests. After all three jobs
-succeed on `main`, it also publishes
+GitHub Actions runs the research checks, checks the pinned Git source, verifies
+L02 and P03 in Lean, and compiles the manuscript on every pull request and on
+pushes to `main` or `work/grid-delta-exploration`. Only a push or manual run on
+`main` can upload the PDF. After all three jobs succeed on `main`, it also publishes
 `main.pdf` in a [GitHub Release](https://github.com/SugarFreeDoNoSo/sat-local-compression/releases)
 with a `manuscript-<commit SHA>` tag. Manual runs on `main` publish a Release
 as well; rerunning the same commit replaces its PDF asset. Release assets are
