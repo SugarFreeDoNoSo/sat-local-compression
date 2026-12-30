@@ -169,3 +169,23 @@ is cited as a theorem about this grid predicate. Review the packing, bounded
 set rewrite and RAM model independently. The lower bound here uses the
 number of accepting memories under one fixed flip and the D01 bijection.
 No priority claim is made.
+
+## Layer width, path counts and G01/G02
+
+David Bergman, Andre A. Cire, Willem-Jan van Hoeve and John N. Hooker,
+[Variable Ordering for the Application of BDDs to the Maximum Independent Set Problem](https://www.andrew.cmu.edu/user/vanhoeve/papers/VariableOrderingIS.pdf#page=8),
+[CPAIOR 2012, pp. 34–49](https://doi.org/10.1007/978-3-642-29828-8_3).
+Theorem 5 gives an order on any graph with layer width
+bounded by F_(j+1) at layer j. Check the removal of infeasible paths
+and the indexing of the first layer on pp. 4–5. Substitution of
+the shorter side for the layer number is not justified by that result.
+
+[Hayase, p. 6](https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/0950-1.pdf#page=6)
+is a closer precedent on the grid itself. His output complement
+leaves the number of residual functions unchanged. The optimizations
+in G01 and G02 differ. G01 asks for the smallest peak along an
+entire chain of prefix sets, while G02 gives a lower bound for
+each individual cut using the minority size. The live part of both
+uses the trace count of [Razgon, Definition 4 and Lemma 6](https://doi.org/10.4230/LIPIcs.IPEC.2021.25).
+The repository makes no priority claim. A search for exact
+width under other BDD conventions remains an independent review task.

@@ -32,7 +32,14 @@ class FormalAuditTests(unittest.TestCase):
         self.assertIn("Horizon.clockless_exact", THEOREMS)
         self.assertIn("Marginal.marginal", THEOREMS)
         self.assertIn("Probe.dyadic", THEOREMS)
-        for name in ("Delta", "Horizon", "Marginal", "Probe"):
+        self.assertIn("CutReview.graph_count", THEOREMS)
+        self.assertIn("FibWidth.sparse_count", THEOREMS)
+        self.assertIn("Square.core_bound", THEOREMS)
+        self.assertIn("CutProfile.from_anchor", THEOREMS)
+        self.assertIn("GridCut.all_cuts", THEOREMS)
+        self.assertIn("GridCut.with_reject", THEOREMS)
+        for name in ("Delta", "Horizon", "Marginal", "Probe",
+                     "CutReview", "FibWidth", "Square", "CutProfile", "GridCut"):
             module = Path(__file__).resolve().parents[1] / "formal" / "ResidualWidths" / f"{name}.lean"
             proofs = re.findall(r"^theorem (\w+)", module.read_text(), re.M)
             self.assertEqual({f"{name}.{theorem}" for theorem in proofs},
@@ -42,10 +49,11 @@ class FormalAuditTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         register = json.loads((root / "research/claims.json").read_text(encoding="utf-8"))
         partial = {c["id"]: c for c in register["claims"] if "partial_evidence" in c}
-        self.assertTrue({"D02", "D03", "S01"}.issubset(partial))
+        self.assertTrue({"D02", "D03", "S01", "L04", "G01", "G02"}.issubset(partial))
         for claim in partial.values():
             self.assertNotIn("formal_evidence", claim)
-            self.assertEqual(claim["status"], "proof-in-review")
+            expected = "expository-proved" if claim["id"] == "L04" else "proof-in-review"
+            self.assertEqual(claim["status"], expected)
             evidence = claim["partial_evidence"]
             self.assertTrue(evidence["scope"].strip())
             self.assertTrue(evidence["theorems"])

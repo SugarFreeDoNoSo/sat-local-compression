@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added G01/G02 as proposals for review, finite cut checks and two
+  independent width searches. Added partial Lean evidence for L04 and
+  the proposals, including G02 on the concrete grid in the graph model.
+
 - Recorded S01 as a proposal with a precise logical-bit contract,
   packed flips and witnesses, boundary and payload checks, and a partial
   Lean proof of the bit-probe divisibility bound.
