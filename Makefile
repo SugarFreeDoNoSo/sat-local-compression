@@ -1,6 +1,6 @@
 PYTHON ?= python3
 LAKE ?= lake
-.PHONY: check test experiments pdf formal verify clean horizons
+.PHONY: check test experiments pdf formal verify clean horizons packed
 check: test
 	$(PYTHON) scripts/check_research.py
 	$(PYTHON) scripts/check_review_packet.py
@@ -9,11 +9,15 @@ check: test
 	$(PYTHON) experiments/matching_certificates.py --check
 	$(PYTHON) experiments/xor_periods.py --check
 	$(MAKE) horizons
+	$(MAKE) packed
+packed:
+	$(PYTHON) research/exploratory/packed_state/replay.py --check
 horizons:
 	$(PYTHON) research/exploratory/grid_horizons/replay.py --check
 test:
 	$(PYTHON) -m unittest discover -s tests -v
 	$(PYTHON) -m unittest discover -s research/exploratory/grid_delta -v
+	$(PYTHON) -m unittest discover -s research/exploratory/packed_state -v
 experiments:
 	$(PYTHON) experiments/obdd_residuals.py
 	$(PYTHON) experiments/graph_order_widths.py
@@ -21,6 +25,7 @@ experiments:
 	$(PYTHON) research/exploratory/grid_delta/grid_delta.py --write
 	$(PYTHON) experiments/xor_periods.py
 	$(PYTHON) research/exploratory/grid_horizons/replay.py --write
+	$(PYTHON) research/exploratory/packed_state/replay.py --write
 pdf:
 	$(PYTHON) scripts/build_paper.py
 formal:

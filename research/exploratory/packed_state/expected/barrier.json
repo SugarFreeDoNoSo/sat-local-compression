@@ -1,0 +1,111 @@
+{
+  "cases": [
+    {
+      "cells": 1,
+      "moves": [
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        0
+      ],
+      "paired_states": 2,
+      "rewrites": 4,
+      "status_vectors": 2
+    },
+    {
+      "cells": 2,
+      "moves": [
+        0,
+        1,
+        8,
+        14,
+        8,
+        1,
+        0
+      ],
+      "paired_states": 4,
+      "rewrites": 32,
+      "status_vectors": 4
+    },
+    {
+      "cells": 3,
+      "moves": [
+        1,
+        12,
+        51,
+        80,
+        51,
+        12,
+        1
+      ],
+      "paired_states": 8,
+      "rewrites": 208,
+      "status_vectors": 8
+    },
+    {
+      "cells": 4,
+      "moves": [
+        8,
+        75,
+        264,
+        394,
+        264,
+        75,
+        8
+      ],
+      "paired_states": 17,
+      "rewrites": 1088,
+      "status_vectors": 16
+    },
+    {
+      "cells": 5,
+      "moves": [
+        43,
+        368,
+        1192,
+        1734,
+        1192,
+        368,
+        43
+      ],
+      "paired_states": 38,
+      "rewrites": 4940,
+      "status_vectors": 32
+    },
+    {
+      "cells": 6,
+      "moves": [
+        198,
+        1620,
+        5022,
+        7200,
+        5022,
+        1620,
+        198
+      ],
+      "paired_states": 90,
+      "rewrites": 20880,
+      "status_vectors": 64
+    },
+    {
+      "cells": 7,
+      "moves": [
+        850,
+        6744,
+        20318,
+        28848,
+        20318,
+        6744,
+        850
+      ],
+      "paired_states": 224,
+      "rewrites": 84672,
+      "status_vectors": 128
+    }
+  ],
+  "paired_states": 383,
+  "rewrites": 111824
+}
