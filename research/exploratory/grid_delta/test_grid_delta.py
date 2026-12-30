@@ -1,3 +1,4 @@
+from array import array
 import itertools
 import random
 import unittest
@@ -58,6 +59,52 @@ class GridDeltaTests(unittest.TestCase):
         for bad in ([], [0, 1], [0, 1, 2, 0], [0.0]):
             with self.assertRaises(ValueError):
                 CachedGrid(bad)
+
+    def test_multibyte_buffers_and_single_pass_iterables(self):
+        data = array("I", [1, 1, 1, 1])
+        for bits in (data, memoryview(data), iter(data)):
+            cache = CachedGrid(bits)
+            self.assertEqual((cache.r, len(cache._bits), cache.bad), (2, 4, 4))
+            self.assertEqual(cache.flip(0), (False, 2))
+            self.assertEqual(cache.bad, 2)
+            with self.assertRaises(ValueError):
+                cache.flip(4)
+        for value in (2, 256):
+            with self.assertRaises(ValueError):
+                CachedGrid(array("I", [value]))
+
+    def test_every_three_by_three_edit_across_storage_formats(self):
+        # Compare logical elements with a coordinate-pair oracle, independently
+        # of the implementation's neighbor iteration and byte order.
+        def variants(bits):
+            yield bits
+            yield bytearray(bits)
+            yield (bit for bit in bits)
+            for code in "BHIQ":
+                data = array(code, bits)
+                yield data
+                yield memoryview(data)
+            interleaved = array("I", (n for bit in bits for n in (bit, 9)))
+            yield memoryview(interleaved)[::2]
+
+        truth = {bits: oracle(bits, 3) for bits in itertools.product((0, 1), repeat=9)}
+        degrees = (2, 3, 2, 3, 4, 3, 2, 3, 2)
+        checked = 0
+        for bits, initial in truth.items():
+            for data in variants(bits):
+                grid = CachedGrid(data)
+                self.assertEqual(grid.bad, initial)
+                self.assertEqual(len(grid._bits), 9)
+                with self.assertRaises(ValueError):
+                    grid.flip(9)
+                for i, degree in enumerate(degrees):
+                    after = bits[:i] + (1 - bits[i],) + bits[i + 1:]
+                    self.assertEqual(grid.flip(i), (truth[after] == 0, degree))
+                    self.assertEqual(grid.bad, truth[after])
+                    self.assertEqual(grid.flip(i), (initial == 0, degree))
+                    self.assertEqual(grid.bad, initial)
+                    checked += 1
+        self.assertEqual(checked, 55296)
 
     def test_workload_accounting(self):
         for name in ("independent", "boundary", "random"):

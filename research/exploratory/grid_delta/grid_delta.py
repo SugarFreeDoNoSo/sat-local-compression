@@ -44,8 +44,11 @@ def early_exit(bits, r):
 class CachedGrid:
     """Retain the current selectors and the number of violated edges."""
     def __init__(self, bits):
-        self.r = side(bits)
-        self._bits = bytearray(bits)
+        # Snapshot the logical elements once. bytearray(buffer) would copy
+        # raw machine bytes, e.g. four bytes for each array('I') selector.
+        values = tuple(bits)
+        self.r = side(values)
+        self._bits = bytearray(values)
         self.bad, self.setup_checks = scan(self._bits, self.r)
 
     def flip(self, i):
