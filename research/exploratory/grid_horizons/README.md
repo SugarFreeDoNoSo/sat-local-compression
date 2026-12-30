@@ -33,10 +33,24 @@ random sampling, or third-party Python libraries are involved.
 | `clockless.py` | One fixed transition table per horizon, using first and last representatives for every Boolean truth table through three variables, plus three grids. A changed full-budget row after a step is permitted. |
 | `horizons.py` | Row refinement through area 16, cover distances by branching on edges, local decoding and marginal signs. Eighteen two-row strips retain their exterior vertices. |
 | `column_bounds.py` | Independent cover and matching recurrences on every mask of 2×8, 4×4 and 4×5. Pointwise checks of the color comparison precede the arithmetic on strip intervals. |
-| `finite_strips.py` | Exact finite-height integer transfers and rational bounds. Includes 33 direct exterior controls and 30 whole-board checks. |
+| `finite_strips.py` | Exact finite-height integer transfers and rational bounds. Includes 33 direct exterior controls at widths 2–8, 30 whole-board checks and a separate one-column control. |
 | `sandwich.cpp` | Reachable row-loss vectors via a subset maximum transform. Integer value iteration generates candidate potentials at scale 2^32. |
 | `verify_certificate.cpp` | Separate submask loops and explicit exterior bits. Checks the zero vector, key uniqueness, value ranges, closure and all one-step inequalities. |
 | `negative_certificate.py` | A positive control and seven corrupted width-four certificates, including wrong bounds and missing successors. |
+
+## Boundary convention
+
+The strip certificates require at least two interior columns. A permitted
+exterior position means an independent random bit, even if it turns out
+empty. A site is available when it is occupied and all of its permitted
+exterior neighbors are empty. The probability is 1/2 or 1/4 at certified
+widths. At width one the two neighbors can face the same site, giving 1/8.
+The finite replay includes this case as a separate negative control on the
+1/4 shortcut. With one interior column, height two and like-colored
+boundaries, the graph is a star on four sites. Its cover is one exactly
+when the center is occupied and at least one of three leaves is occupied,
+with probability (1/2)(1 − 1/8) = 7/16. The certified interval and
+the side-64 bounds do not use this degenerate width.
 
 ## Read the certificates
 
