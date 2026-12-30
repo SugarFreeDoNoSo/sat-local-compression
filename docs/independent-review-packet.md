@@ -7,7 +7,7 @@ No reviewer has been selected or contacted by preparing it.
 
 ## Exact technical snapshot
 
-Source revision: [`d305a2be341b84236c463aa5df5126554176329e`](https://github.com/SugarFreeDoNoSo/sat-local-compression/tree/d305a2be341b84236c463aa5df5126554176329e).
+Source revision: [`5f270a66ff1c01ebe439585fd9dc1496cdbe8cb8`](https://github.com/SugarFreeDoNoSo/sat-local-compression/tree/5f270a66ff1c01ebe439585fd9dc1496cdbe8cb8).
 Use the source revision, not a moving branch or latest Release, when recording findings.
 Rebuild the PDF from this pinned source using the commands below. No existing
 Release or PDF identity is inferred from the commit SHA by this packet.
@@ -31,8 +31,8 @@ approval of the whole manuscript. Read the foundations before dependent claims.
 - A proof-in-review is a proposal awaiting independent human review.
 - The claims **L02**, **P03** and **D01** have separate Lean evidence. Their kernel-checked
   statements and manuscript correspondence must be assessed separately.
-- D02 and D03 have partial Lean evidence only. No numerical certificate
-  or geometric tiling is verified by the Lean modules.
+- D02, D03 and S01 have partial Lean evidence only. No RAM model,
+  numerical certificate or geometric tiling is verified by the Lean modules.
   P04, L03/P05, L04, L05, T01, and Q01 are not thereby formalized; neither is
   the surrounding formalization prose or the full SAT encoding infrastructure.
 - Q01 is open: SAT not in P/poly. No P versus NP separation is established.
@@ -261,6 +261,31 @@ Questions:
 2. Check both corner orientations and odd-area tilings. Are B and H kept distinct under the stated quantifiers?
 3. Derive the direction of both boundary inequalities, the two phases and the finite first and last columns independently.
 4. Recompute the numerical witnesses including integer overflow bounds. Which steps remain outside Lean and outside the executable checker?
+
+### 11. Logical space and word access for exact updates (`packed-state`)
+
+- **S01** — `proof-in-review`; partial Lean evidence for S01; dependencies: D01, D02.
+
+Read:
+- [`paper/sections/09-packed.tex`](../paper/sections/09-packed.tex)
+- [`formal/ResidualWidths/Probe.lean`](../formal/ResidualWidths/Probe.lean)
+- [`formal/README.md`](../formal/README.md)
+- [`docs/literature.md`](../docs/literature.md)
+- [`research/exploratory/packed_state/README.md`](../research/exploratory/packed_state/README.md)
+- [`research/exploratory/packed_state/packed_grid.py`](../research/exploratory/packed_state/packed_grid.py)
+- [`research/exploratory/packed_state/packed_cases.py`](../research/exploratory/packed_state/packed_cases.py)
+- [`research/exploratory/packed_state/barrier.py`](../research/exploratory/packed_state/barrier.py)
+- [`research/exploratory/packed_state/probes.py`](../research/exploratory/packed_state/probes.py)
+- [`research/exploratory/packed_state/test_contract.py`](../research/exploratory/packed_state/test_contract.py)
+- [`research/exploratory/packed_state/replay.py`](../research/exploratory/packed_state/replay.py)
+- [`research/exploratory/packed_state/expected/packed.json`](../research/exploratory/packed_state/expected/packed.json)
+- [`research/exploratory/packed_state/expected/barrier.json`](../research/exploratory/packed_state/expected/barrier.json)
+- [`research/exploratory/packed_state/expected/probes.json`](../research/exploratory/packed_state/expected/probes.json)
+
+Questions:
+1. Does the bijection at exactly m bits justify a lower bound for adaptive reads with arbitrary writes and fixed input-independent advice?
+2. Does the barrier representation recover every payload at zero and nonzero barriers, including accidental right addresses and transitions involving three segments?
+3. Check worst-case word operations, scratch, padding and witness extraction separately from the finite Python simulator.
 
 ## Reproduce and return findings
 

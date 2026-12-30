@@ -80,3 +80,14 @@ set_option pp.fullNames true
 #print axioms Marginal.modular
 #print axioms Marginal.common_gain
 #print axioms Marginal.marginal
+
+-- Partial S01 evidence. Only the decision-tree probe bound is formalized.
+#print axioms Probe.run_ext
+#print axioms Probe.volume_ext
+#print axioms Probe.volume_perm
+#print axioms Probe.fixed_yes
+#print axioms Probe.fixed_no
+#print axioms Probe.constant
+#print axioms Probe.dyadic
+#print axioms Probe.volume_bound
+#print axioms Probe.odd_full

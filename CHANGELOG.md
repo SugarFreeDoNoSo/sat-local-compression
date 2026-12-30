@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Recorded S01 as a proposal with a precise logical-bit contract,
+  packed flips and witnesses, boundary and payload checks, and a partial
+  Lean proof of the bit-probe divisibility bound.
+
 - Added D02 and D03 as research proposals, including the time-independent
   row construction, distinct memory and separation thresholds, partial
   Lean evidence, the integer verifier and a finite-height computation.

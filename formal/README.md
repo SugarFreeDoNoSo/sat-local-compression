@@ -227,3 +227,18 @@ statements are **not** verified by Lean.
   of row counts to bits, concentration, strip comparison, certificate
   arithmetic and C++/Python programs all require separate review. In
   particular no numerical interval is certified by Lean.
+
+## S01 has partial Lean evidence
+
+[Probe.lean](ResidualWidths/Probe.lean) defines an ordinary binary
+decision tree on a duplicate-free list U of positions that may vary.
+For the intended application take U to list all m memory positions and
+the initially fixed list x to be empty. `dyadic` proves that if maximum
+depth is at most h, the accepted count is divisible by 2^(m−h), with
+natural subtraction. `volume_bound` and `odd_full` give its size and
+odd-count consequences. Adaptive reads and repeated positions are allowed.
+
+The conversion from a word-RAM update to probes, the bijection from D01
+or D02, the grid matching estimate, the packed realization and its time
+and space bounds are arguments in the manuscript. None of them is
+established by the decision-tree module. S01 remains a proof under review.

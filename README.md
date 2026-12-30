@@ -23,7 +23,7 @@ Independent mathematical review is pending.
   the minimum logical memory for explicit flips.
 - [Contribution rules](CONTRIBUTING.md) and [review checklist](docs/review-checklist.md).
 - [Independent-review request](docs/independent-review-packet.md): pinned source
-  snapshot, all 22 claims, scope-specific questions, and a findings-return guide.
+  snapshot, all 23 claims, scope-specific questions, and a findings-return guide.
   Preparation is not independent human review.
 - [Publication plan](PUBLICATION.md) and [citation metadata](CITATION.cff).
 - [Publication preparation](docs/w06-publication-preparation.md): contribution
@@ -74,6 +74,12 @@ memory from separation of every pair and presents proposed numerical
 bounds. See [the certificate protocol](research/exploratory/grid_horizons/README.md)
 and [partial formal coverage](formal/README.md).
 
+[S01](paper/sections/09-packed.tex) is a separate **proof under review**.
+It proposes m + 1 logical bits for constant-time flips after recoding,
+with a specified word RAM, an externally known side and no access to
+padding. See the [simulator contract](research/exploratory/packed_state/README.md).
+Only its decision-tree ingredient has Lean evidence.
+
 ## Reproduce
 
 Requirements include Python 3.11 or later, Make, GNU C++17 on Linux,
@@ -95,6 +101,7 @@ From the repository root:
 
 ```sh
 make check       # tests, metadata and experiments including full strip checks
+make packed      # S01 full packed-grid simulation and small probes
 make horizons    # just the D02/D03 replay, about 1 GiB RAM recommended
 python3 scripts/check_review_packet.py --verify-git  # requires the source commit in Git
 make pdf         # build/paper/main.pdf
@@ -104,7 +111,7 @@ make experiments # regenerate the committed finite tables
 ```
 
 GitHub Actions runs the research checks, checks the pinned Git source, verifies
-L02, P03, D01 and selected D02/D03 lemmas in Lean, and compiles the manuscript on every pull request and on
+L02, P03, D01 and selected D02/D03/S01 lemmas in Lean, and compiles the manuscript on every pull request and on
 pushes to `main` or `work/grid-delta-exploration`. Only a push or manual run on
 `main` can upload the PDF. After all three jobs succeed on `main`, it also publishes
 `main.pdf` in a [GitHub Release](https://github.com/SugarFreeDoNoSo/sat-local-compression/releases)

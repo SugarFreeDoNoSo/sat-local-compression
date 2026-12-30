@@ -1,0 +1,144 @@
+\section{Research appendix on the cost of one extra bit}
+\label{sec:packed}
+
+Use the explicit flips of D01 on a square of side \(r\ge2\),
+with \(m=r^2\). The machine is deterministic and has to answer
+after every flip for arbitrary starting masks. Put
+\(b=\lceil\log_2(m+1)\rceil\) and \(w=64b\).
+The side and word size are externally known. A word RAM has
+unit-cost random access, Boolean operations, shifts, integer
+arithmetic including division and remainder, and finding the first
+set bit of a nonzero word. A step probes a constant number of
+\(w\)-bit words. All mutable input-dependent information retained
+between calls is charged, including control data. Count logical
+packed bits, with inaccessible word padding. A constant number of
+scratch words is discarded after each call. There is no other copy
+of the mask. The recoding may move the selector bits.
+
+\begin{proposal}[Recoded constant-time updates \claimid{S01}]
+\label{prop:packed}
+Under this contract \(m+1\) persistent bits suffice for \(O(m)\)
+initialization and \(O(1)\) worst-case updates. A rejecting answer
+may also return an occupied edge in \(O(1)\) time. Every
+implementation with a uniform constant bound on the number of
+word probes needs at least \(m+1\) bits for all sufficiently large
+\(r\), even for decision alone.
+\end{proposal}
+
+\begin{proof}
+\emph{Why \(m\) bits are insufficient.}
+D01 forces an injective initial encoding. At exactly \(m\) bits it
+is a bijection, so every memory is possible. Fix the first flip.
+Since it permutes all masks, exactly \(I_r\) memories must accept,
+where \(I_r\) counts independent sets. A particular accepting
+execution reading \(t\) distinct original bits leaves a subcube
+of at least \(2^{m-t}\) accepting memories. Changing unread bits
+cannot alter the next address, branch or write, inductively.
+Overwritten bits need only be simulated from the previously read
+bits. Pairing consecutive sites along a serpentine traversal gives
+\[
+ 2^{m-t}\le I_r\le 3^{\lfloor m/2\rfloor}2^{m\bmod 2},
+ \qquad t\ge\lfloor m/2\rfloor\log_2(4/3).
+\]
+This takes \(\Omega(m/w)\) word probes. The argument still applies
+under a known finite horizon \(h\ge\lceil m/2\rceil\) by D02.
+
+For an additional depth check, a binary decision tree of worst-case
+depth \(t\le m\) accepts a multiple of \(2^{m-t}\) inputs. Sum the
+sizes of its disjoint accepting leaves, deleting repeated or fixed
+probes as needed. Thus some path reads at least \(m-\nu_2(I_r)\)
+bits, with \(\nu_2\) the exponent of two. For just one prescribed
+question this bound is attainable by placing the positive inputs
+first in lexicographic order of memory and comparing a prefix.
+That choice alone need not support any other flip.
+
+\emph{Local segments.}
+Write \(q=3b,\ L_0=6q,\ d=\lfloor r/L_0\rfloor\).
+When \(d=0\) use raw bits and scan. There are only finitely many
+such sides since \(r/\log r\to\infty\), so this contributes a
+fixed worst-case constant. Otherwise split each row into \(d\)
+segments of length \(L_0\), appending the remainder to the last.
+The segments in successive rows align. Number them from 1 to
+\(s=rd<2^b\). A cell stores one segment in its own interval of
+length \(L\in[L_0,2L_0)\). All cells together occupy \(m\) bits.
+
+Orient grid edges right and down. A segment is good when none of
+its outgoing edges is occupied at both ends, including edges to the
+next segment or row. Testing a segment needs the segment itself
+and its right and lower neighbors. Flipping one bit changes the
+contents or status of at most its own segment and those above and
+to the left.
+
+Divide the prefix into \(q\) six-bit groups. In a good segment
+none of the three disjoint consecutive pairs in a group equals
+\(11\). The 27 possible patterns under this weaker condition can
+be numbered from 0 to 26, taking five bits. Thus \(3b\) bits become
+available. Keep the tail unchanged. For constant-time conversion,
+store bit \(6j+t\) in prefix position \(tq+j\), giving six planes
+of \(q\) bits. For each of the 27 patterns intersect the planes
+or their masked complements to find all matching groups. Union
+these masks for each output bit of the code. Place the five planes
+after the \(3b\) free bits. Decoding reverses this constant list of
+operations. No input-sized lookup table is required.
+
+On the six original planes, horizontal conflicts are detected by
+intersecting consecutive planes and then intersecting plane 5
+with plane 0 shifted by one group, masking the last group. Test the
+tail with its preceding bit and the seam with the next cell.
+Vertical conflicts are intersections of aligned segment values.
+The first-set-bit operation and inverse position formula recover an
+edge from any nonempty intersection. Each cell has length below
+\(36b<w\) and touches at most two words, preserving neighboring
+bits on writes.
+
+\emph{A movable barrier.}
+Adapt Hagerup's matched cells~\cite{Hagerup2017}, Sections 3 and 4.1,
+building on work on initializable arrays~\cite{KatohGoto2017}.
+Put \(k\) equal to the number of good segments. Pair bad cells
+in positions \(1,\ldots,k\) bijectively with good cells in
+positions \(k+1,\ldots,s\). Their counts agree. Reserve the one
+external bit for the condition \(k=0\). A field has \(b\) bits.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Position and status & Contents of the cell\\
+\midrule
+Left good & Compact data, zero first field.\\
+Left bad & Right partner index, free second field, raw data after bit \(2b-1\).\\
+Right good & Back link, displaced \(2b\) raw bits of its partner, compact data.\\
+Right bad & Entire raw segment.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For \(k>0\) store \(k\) in the second field of cell 1, available
+regardless of its status. For \(k=0\) every cell is raw. A match
+requires mutual first fields on opposite sides. A raw right cell
+cannot introduce a spurious match because a left first field is
+zero or the address of its real partner. Hence each status and
+payload can be recovered with constantly many reads.
+
+Compute the new values and statuses before writing. Obtain \(k'\)
+from the at most three changed indicators. Collect the affected
+cells, cell 1 and the at most three cells crossing the barrier.
+Add their old partners, giving a set of at most 14 cells. Read all
+their contents into scratch space. Outside the set, no side,
+status or payload changes and all old pairs remain complete.
+The global balance then guarantees equal partner counts inside
+the set. Match them anew and write the collected cells, \(k'\)
+when positive and the external bit. All membership tests and
+pairings can use bounded lists and simple scans. Accept exactly
+when \(k'=s\). Otherwise cell \(k'+1\) is bad or points to a bad
+partner, yielding a witness as above. To initialize, start from
+the all-zero mask, with \(k=s\), and flip the selected sites in one
+input pass. In the raw regime simply copy the input.
+\end{proof}
+
+The one-bit distinction concerns logical persistent memory. Allocating
+whole machine words may erase it. The simulator stores only the packed
+bytes and passes the side separately. It gives no constant-latency
+claim for Python. Lean checks the binary decision-tree divisibility
+lemma. The RAM reduction, choice of word operations, invariant,
+time bound and correspondence to the simulator need human review.
+This construction differs from the fixed-position counter in L05.

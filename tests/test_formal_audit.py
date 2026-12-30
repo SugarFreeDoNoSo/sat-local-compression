@@ -31,11 +31,30 @@ class FormalAuditTests(unittest.TestCase):
         self.assertIn("Horizon.median_window", THEOREMS)
         self.assertIn("Horizon.clockless_exact", THEOREMS)
         self.assertIn("Marginal.marginal", THEOREMS)
-        for name in ("Delta", "Horizon", "Marginal"):
+        self.assertIn("Probe.dyadic", THEOREMS)
+        for name in ("Delta", "Horizon", "Marginal", "Probe"):
             module = Path(__file__).resolve().parents[1] / "formal" / "ResidualWidths" / f"{name}.lean"
             proofs = re.findall(r"^theorem (\w+)", module.read_text(), re.M)
             self.assertEqual({f"{name}.{theorem}" for theorem in proofs},
                              {t for t in THEOREMS if t.startswith(name + ".")})
+
+    def test_partial_claims_reference_real_audited_declarations(self):
+        root = Path(__file__).resolve().parents[1]
+        register = json.loads((root / "research/claims.json").read_text(encoding="utf-8"))
+        partial = {c["id"]: c for c in register["claims"] if "partial_evidence" in c}
+        self.assertTrue({"D02", "D03", "S01"}.issubset(partial))
+        for claim in partial.values():
+            self.assertNotIn("formal_evidence", claim)
+            self.assertEqual(claim["status"], "proof-in-review")
+            evidence = claim["partial_evidence"]
+            self.assertTrue(evidence["scope"].strip())
+            self.assertTrue(evidence["theorems"])
+            self.assertLessEqual(set(evidence["theorems"]), THEOREMS)
+            source = (root / evidence["source"]).read_text(encoding="utf-8")
+            for theorem in evidence["theorems"]:
+                namespace, name = theorem.rsplit(".", 1)
+                self.assertIn(f"namespace {namespace}\n", source)
+                self.assertIn(f"theorem {name} ", source)
 
     def test_missing_or_duplicate_declaration_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "Missing declarations"):
