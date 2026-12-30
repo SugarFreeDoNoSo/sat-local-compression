@@ -242,3 +242,67 @@ The conversion from a word-RAM update to probes, the bijection from D01
 or D02, the grid matching estimate, the packed realization and its time
 and space bounds are arguments in the manuscript. None of them is
 established by the decision-tree module. S01 remains a proof under review.
+
+## L04, G01 and G02 include partial Lean results
+
+The graph counting step in L04 now has formal support without a change
+to its expository status. The proposed peak and cut bounds G01 and G02
+remain under review.
+
+| File | Statement reached by the kernel | Boundary |
+| --- | --- | --- |
+| [CutReview.lean](ResidualWidths/CutReview.lean) | `graph_count` counts distinct independent suffix predicates via live forbidden sets plus one rejection exactly when the prefix has an edge. | Prefix and suffix have disjoint carriers. Supply every prefix mask. The ordered-word module below supplies the masks and relates the two carriers to the graph clauses. |
+| [FibWidth.lean](ResidualWidths/FibWidth.lean) | `sparse_count` gives the assignment count F_(n+2), and `lane_bound` attains it under ranked interactions. | The sparse family is constructed recursively. The caller supplies the correspondence to the chosen crossing endpoints. |
+| [Square.lean](ResidualWidths/Square.lean) | `compatibility_bound` removes the need to supply ranks when signals travel between adjacent indices with no reciprocal pair. `core_bound` proves the numerical inequality with l = k−2 and p = d−1. | The diagonal sequence is defined by recurrence. This is independent of proving that a geometric obstruction realizes that sequence. |
+| [CutProfile.lean](ResidualWidths/CutProfile.lean) | `minority_product` bounds the smaller color class by the mixed-line product. `anchor_crossing` and `no_reversal` orient the crossings. `compatible_live` and `private_live` extend the selected masks by zeros and bound the number of live signatures. | Abstract cut with explicit crossing and interaction hypotheses. |
+| [GridCut.lean](ResidualWidths/GridCut.lean) | `all_cuts` proves the G02 signature bound for every coloring of an open rectangle with 2 ≤ a ≤ b. `board_nodup`, `board_full` and `prefixes_full` discharge the enumeration hypotheses. `with_reject` includes the exact dead-state term for the residual predicates. | Coordinates have type `Fin a × Fin b`. No frontier regularity is assumed. The move to an ordered graph-selector diagram is proved below. |
+
+### From graph clauses to word diagrams
+
+The following statements extend the partial evidence for L04, G01 and G02.
+All proposals remain under review. The formal interpretation is a graph
+with a fixed negative binary clause on every edge. One input bit per vertex
+indicates whether its positive unit clause is present. The graph is external.
+A list free of duplicates and containing every vertex is a selector order.
+Words off its prescribed length are rejected. The state carrier can be
+infinite, as in L02. Only reachable states at each layer are counted.
+
+1. [OrderedCut.lean](ResidualWidths/OrderedCut.lean) defines `Formula`,
+   quantifying an assignment satisfying the negative clauses and selected
+   positive units. `read_assignment` proves the correspondence. At a split
+   A ++ B, `interpretation` separates internal and crossing edges.
+   `left_full` and `right_full` supply arbitrary masks, including the
+   unique mask of an empty side. `residual_iff` handles wrong-length suffixes.
+   `exact_ordered` then applies L04 to the actual word residuals.
+   `ordered_profile` applies G02 and L02 to every correct diagram at every
+   cut, including rejection when reachable. `attained` gives one canonical
+   diagram attaining **the residual count** at every cut. The G02 lower
+   bound need not equal that count.
+2. [FirstLine.lean](ResidualWidths/FirstLine.lean) locates the first prefix
+   completing a whole row or column. A completed line gives a rejecting
+   residual. If a row completes, at most one column can complete at that
+   step, leaving at least b−1 mixed columns. Otherwise all rows are mixed.
+   `lower` proves a peak of at least F_(min(a,b−1)+2) + 1. The sharper
+   `step_bound` also allows a full a crossings on squares when the two
+   directions do not finish together. `nonsquare` takes 2 ≤ a < b.
+3. [GridSweep.lean](ResidualWidths/GridSweep.lean) uses an explicit
+   column-major permutation. The last read site in each row is its only
+   possible source of an unread edge. If two consecutive such sites are
+   selected, they straddle the seam. The lower one can be omitted because
+   the upper one blocks the same unread site and cannot be omitted itself.
+   `visible` and `transfers` prove this rule. `code_sound` uses a single
+   rejection symbol or a sparse word of length a. `upper` supplies one
+   canonical diagram bounded at every layer. `sharp` combines the two
+   quantifiers of the minimax statement for **2 ≤ a < b**.
+4. [TwoSquare.lean](ResidualWidths/TwoSquare.lean) proves `sharp` for
+   **a = b = 2**. The three-state diagram reads opposite corners first.
+   The kernel checks its four-bit truth table by ordinary `decide`.
+   The matching lower bound uses `FirstLine.lower` for every order.
+
+For a square of side r ≥ 3 the unconditional formal bounds above are
+F_(r+1) + 1 through F_(r+2) + 1. The simultaneous-completion argument,
+forced diagonal and exterior attachments used to close this gap remain
+outside Lean. The finite searches are separate checks. Neither a parser
+for conventional CNF bitstrings nor a transfer to unrestricted SAT,
+general circuits, early-terminating diagrams or dynamic updates is part
+of these formal statements.

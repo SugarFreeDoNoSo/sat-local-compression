@@ -1,0 +1,4 @@
+side=2 all_cuts=16 mixed=2 dfs_checked=2 both_obstructed=2 no_dead=2 live_below_3=2 core_2=2
+side=3 all_cuts=512 mixed=102 dfs_checked=102 both_obstructed=20 no_dead=12 live_below_5=4 core_2=16 core_3=4
+side=4 all_cuts=65536 mixed=22874 dfs_checked=22874 both_obstructed=324 no_dead=236 live_below_8=4 core_2=288 core_3=32 core_4=4
+side=5 all_cuts=33554432 mixed=17633670 dfs_checked=17633670 both_obstructed=16996 no_dead=12270 live_below_13=4 core_2=16384 core_3=576 core_4=32 core_5=4

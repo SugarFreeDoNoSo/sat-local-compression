@@ -1,0 +1,62 @@
+{
+  "exhaustive": [
+    {
+      "side": 2,
+      "all_cuts": 16,
+      "all_mixed": 2,
+      "obstructed_both": 2,
+      "min_live_by_core_zero_if_compatible": {
+        "2": 2
+      },
+      "full_diagonals": 2,
+      "live_below_fibonacci": 2
+    },
+    {
+      "side": 3,
+      "all_cuts": 512,
+      "all_mixed": 102,
+      "obstructed_both": 20,
+      "min_live_by_core_zero_if_compatible": {
+        "2": 7,
+        "3": 4,
+        "0": 6
+      },
+      "full_diagonals": 4,
+      "live_below_fibonacci": 4
+    },
+    {
+      "side": 4,
+      "all_cuts": 65536,
+      "all_mixed": 22874,
+      "obstructed_both": 324,
+      "min_live_by_core_zero_if_compatible": {
+        "2": 17,
+        "3": 12,
+        "0": 10,
+        "4": 7
+      },
+      "full_diagonals": 4,
+      "live_below_fibonacci": 4
+    }
+  ],
+  "diagonal_direct_through": 18,
+  "inequality_pairs": 25122,
+  "synthetic_through": 12,
+  "synthetic": 6864,
+  "arm_masks_checked_through": 7,
+  "diagonal_counts": [
+    1,
+    1,
+    2,
+    4,
+    7,
+    12,
+    21,
+    37,
+    65,
+    114,
+    200,
+    351,
+    616
+  ]
+}

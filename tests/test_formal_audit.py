@@ -32,7 +32,19 @@ class FormalAuditTests(unittest.TestCase):
         self.assertIn("Horizon.clockless_exact", THEOREMS)
         self.assertIn("Marginal.marginal", THEOREMS)
         self.assertIn("Probe.dyadic", THEOREMS)
-        for name in ("Delta", "Horizon", "Marginal", "Probe"):
+        self.assertIn("CutReview.graph_count", THEOREMS)
+        self.assertIn("FibWidth.sparse_count", THEOREMS)
+        self.assertIn("Square.core_bound", THEOREMS)
+        self.assertIn("CutProfile.from_anchor", THEOREMS)
+        self.assertIn("GridCut.all_cuts", THEOREMS)
+        self.assertIn("GridCut.with_reject", THEOREMS)
+        for name in ("OrderedCut.read_assignment", "OrderedCut.exact_ordered",
+                     "OrderedCut.ordered_profile", "OrderedCut.attained", "FirstLine.nonsquare",
+                     "GridSweep.upper", "GridSweep.sharp", "TwoSquare.sharp"):
+            self.assertIn(name, THEOREMS)
+        for name in ("Delta", "Horizon", "Marginal", "Probe",
+                     "CutReview", "FibWidth", "Square", "CutProfile", "GridCut",
+                     "OrderedCut", "FirstLine", "GridSweep", "TwoSquare"):
             module = Path(__file__).resolve().parents[1] / "formal" / "ResidualWidths" / f"{name}.lean"
             proofs = re.findall(r"^theorem (\w+)", module.read_text(), re.M)
             self.assertEqual({f"{name}.{theorem}" for theorem in proofs},
@@ -42,10 +54,11 @@ class FormalAuditTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         register = json.loads((root / "research/claims.json").read_text(encoding="utf-8"))
         partial = {c["id"]: c for c in register["claims"] if "partial_evidence" in c}
-        self.assertTrue({"D02", "D03", "S01"}.issubset(partial))
+        self.assertTrue({"D02", "D03", "S01", "L04", "G01", "G02"}.issubset(partial))
         for claim in partial.values():
             self.assertNotIn("formal_evidence", claim)
-            self.assertEqual(claim["status"], "proof-in-review")
+            expected = "expository-proved" if claim["id"] == "L04" else "proof-in-review"
+            self.assertEqual(claim["status"], expected)
             evidence = claim["partial_evidence"]
             self.assertTrue(evidence["scope"].strip())
             self.assertTrue(evidence["theorems"])
@@ -55,6 +68,49 @@ class FormalAuditTests(unittest.TestCase):
                 namespace, name = theorem.rsplit(".", 1)
                 self.assertIn(f"namespace {namespace}\n", source)
                 self.assertIn(f"theorem {name} ", source)
+
+    def test_ordered_graph_evidence_is_audited_and_scoped(self):
+        root = Path(__file__).resolve().parents[1]
+        register = json.loads((root / "research/claims.json").read_text(encoding="utf-8"))
+        expected = {
+            "L04": {"OrderedCut"},
+            "G01": {"FirstLine", "GridSweep", "TwoSquare"},
+            "G02": {"OrderedCut"},
+        }
+        observed = {}
+        for claim in register["claims"]:
+            additions = claim.get("partial_evidence", {}).get("ordered_sources", [])
+            if not additions:
+                continue
+            case = claim["id"]
+            self.assertIn("L02", claim["depends_on"])
+            observed[case] = set()
+            for entry in additions:
+                path = root / entry["source"]
+                self.assertEqual(path.parent, root / "formal" / "ResidualWidths")
+                self.assertEqual(path.suffix, ".lean")
+                namespace = path.stem
+                self.assertNotIn(namespace, observed[case])
+                observed[case].add(namespace)
+                source = path.read_text(encoding="utf-8")
+                self.assertIn(f"namespace {namespace}\n", source)
+                self.assertTrue(entry["theorems"])
+                for theorem in entry["theorems"]:
+                    self.assertIn(theorem, THEOREMS)
+                    module, name = theorem.split(".")
+                    self.assertEqual(module, namespace)
+                    self.assertRegex(source, rf"(?m)^theorem {name}\b")
+        self.assertEqual(observed, expected)
+
+    def test_ordered_theorems_cannot_be_missing_or_untrusted(self):
+        names = {"OrderedCut.ordered_profile", "GridSweep.sharp", "TwoSquare.sharp"}
+        for name in names:
+            rest = [report(n) for n in names - {name}]
+            with self.subTest(name=name):
+                with self.assertRaisesRegex(ValueError, "Missing declarations"):
+                    parse_audit("\n".join(rest), names)
+                with self.assertRaisesRegex(ValueError, "forbidden axioms"):
+                    parse_audit("\n".join(rest + [report(name, ["sorryAx"])]), names)
 
     def test_missing_or_duplicate_declaration_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "Missing declarations"):

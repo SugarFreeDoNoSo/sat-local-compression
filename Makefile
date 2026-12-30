@@ -1,6 +1,6 @@
 PYTHON ?= python3
 LAKE ?= lake
-.PHONY: check test experiments pdf formal verify clean horizons packed
+.PHONY: check test experiments pdf formal verify clean horizons packed widths
 check: test
 	$(PYTHON) scripts/check_research.py
 	$(PYTHON) scripts/check_review_packet.py
@@ -10,6 +10,9 @@ check: test
 	$(PYTHON) experiments/xor_periods.py --check
 	$(MAKE) horizons
 	$(MAKE) packed
+	$(MAKE) widths
+widths:
+	$(PYTHON) research/exploratory/grid_width/replay.py --check
 packed:
 	$(PYTHON) research/exploratory/packed_state/replay.py --check
 horizons:
@@ -26,6 +29,7 @@ experiments:
 	$(PYTHON) experiments/xor_periods.py
 	$(PYTHON) research/exploratory/grid_horizons/replay.py --write
 	$(PYTHON) research/exploratory/packed_state/replay.py --write
+	$(PYTHON) research/exploratory/grid_width/replay.py --write
 pdf:
 	$(PYTHON) scripts/build_paper.py
 formal:

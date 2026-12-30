@@ -1,0 +1,286 @@
+\section{Research appendix on open-grid width}
+\label{sec:grid-width}
+Both statements here are proposals awaiting independent review.
+Let \(G=P_a\square P_b\), the open \(a\)-by-\(b\) grid with horizontal
+and vertical edges, \(2\le a\le b\). Use \(g_G\) and
+\(R_G(S)\) from Lemma~\ref{lem:graph-signatures}. Write
+\(L(S)=|\mathcal F_G(S)|\) for the live count. The device reads each
+selector once, in the same order on every input, with one layer per
+bit and a total transition function. We minimize the maximum number of
+reachable states in a layer, including a rejecting state whenever
+reachable. By Lemma~\ref{lem:residual}, this equals
+\[
+ W(a,b)=\min_{\pi}\max_{0\le j\le ab} R_G(\{\pi_1,\ldots,\pi_j\}).
+\]
+This is a peak over one chain of cuts. Optimizing each cut size
+independently could give incompatible sets. Neither the size of a
+reduced OBDD with skipped levels nor general circuit size is determined
+by this definition. In particular \(g_G\) has linear-size circuits.
+
+\paragraph{Precedents.}
+Hayase~\cite{Hayase1996}, Fig.~2 and Lemmas~3.1--3.4, uses path
+counts on the square mesh at a half-size prefix for the complemented
+output. Bergman et al.~\cite{BergmanCire2012}, Theorem~5, give a
+Fibonacci upper bound indexed by layer for a suitable independent-set
+BDD order on any graph, omitting infeasible paths. Razgon's traces
+describe the live signatures~\cite{Razgon2021}. The comparisons here
+depend on the shorter side and include an explicit dead-state convention.
+We claim no priority.
+
+\paragraph{A crossing criterion shared by both arguments.}
+Color the read sites black and the rest white, regardless of the bit
+values. A line is a row or a column. Call it mixed if it has both
+colors. In \(k\) mixed rows in their inherited order, choose a horizontal
+edge \(u_iv_i\) per row, with \(u_i\) black and \(v_i\) white.
+Require that no two physically adjacent chosen rows use the same
+boundary with opposite orientations. Then
+\(L(S)\ge F_{k+2}\), where \(F_0=0,F_1=1\) and
+\(F_{n+2}=F_{n+1}+F_n\).
+
+Indeed, draw \(i\to j\) when \(i\ne j\) and \(u_j\) is adjacent to
+\(v_i\). Arrows join consecutive indices. A reciprocal pair would
+exchange the columns of the two endpoints, the forbidden reversal.
+Thus a subgraph of a path has been oriented acyclically. Select only
+the \(u_i\) of a subset of indices with no consecutive pair. This gives
+an independent set. For two different patterns take the last differing
+index \(i\) in a topological order. If the pattern omitting \(u_i\)
+also blocked \(v_i\), it would select a later \(u_j\) common to both.
+One pattern would then select two consecutive indices. The resulting
+signatures are therefore distinct. The pattern counts have initial
+values \(1,2\) and the Fibonacci recurrence by separating words
+beginning with \(0\) or \(10\). Transposition gives the column version.
+
+A monochromatic column provides compatible choices in all mixed rows.
+From that column move to a nearest opposite color in each such row,
+using the last edge. On either side of the column the direction at any
+fixed boundary is determined by the common starting color. This also
+works on a subinterval of rows or columns.
+
+\begin{proposal}[A lower bound at every cut \claimid{G02}]
+\label{prop:grid-profile}
+For \(t=\min(|S|,ab-|S|)\), put \(k=\min(a,\lceil\sqrt t\rceil)\).
+For every read set, including both endpoints of a chain,
+\[
+ L(S)\ \ge\ \min\{ F_{k+2},\,2^{\lceil b/2\rceil}\}.
+\]
+The dead-state term in Lemma~\ref{lem:graph-signatures} is additional.
+\end{proposal}
+\begin{proof}
+Let \(h,w\) count mixed rows and columns. If a monochromatic row and
+column exist, all monochromatic lines have the same color by intersection.
+The other color is confined to the \(h\)-by-\(w\) product of the mixed
+lines. Thus \(t\le hw\), so \(\max(h,w)\ge k\). Use the crossing
+criterion in the larger family with a perpendicular monochromatic line.
+If just one direction has a monochromatic line, all perpendicular
+lines are mixed and there are at least \(a\) of them. Use that family
+even if it is the smaller one.
+
+If all lines are mixed, take a vertical crossing in every other column
+starting with the first. The black endpoints are independent, and each
+white endpoint sees only its own partner among them. All
+\(2^{\lceil b/2\rceil}\) subsets give different signatures.
+\end{proof}
+
+\begin{proposal}[Minimum peak on an open rectangle \claimid{G01}]
+\label{prop:grid-peak}
+With the conventions above, the proposed exact values are
+\[
+ W(2,2)=3,\qquad W(a,b)=F_{a+2}+1\quad\text{otherwise}.
+\]
+\end{proposal}
+\begin{proof}
+\textit{Sweep upper bound.}
+Read columns of length \(a\) from top to bottom, left to right. After
+\(j<a\) positions of the current column, only its first \(j\) sites
+and the last \(a-j\) sites of the previous column can affect the
+unread signature. Use zeros for missing columns. Concatenate these two
+fragments. Neither has consecutive ones in a live prefix. If both
+sites at the join are selected, remove the first one of the older
+fragment. Its only unread neighbor, at position \(j+1\) of the
+current column, is already blocked by the selected site at position
+\(j\). The signature is unchanged. Thus all live signatures have
+representatives among the \(F_{a+2}\) words with no consecutive ones.
+After the first column these signatures are distinguished by the
+second column and rejection is possible. The sweep has peak
+\(F_{a+2}+1\).
+
+\paragraph{First completion.}
+Take any order and stop when a line first becomes entirely black.
+If just one line is completed, at least \(a\) perpendicular lines are
+mixed. Use the completed line as the common starting color. If two
+lines finish simultaneously, they meet at the last site \(x\) read.
+When \(a<b\) the longer line still has \(b-1\ge a\) mixed
+perpendicular lines. In either case the completed line supplies an
+edge, so the width is at least \(F_{a+2}+1\).
+
+For the \(2\)-by-\(2\) square a completed line gives rejection and
+some crossing still exists at first completion, giving at least
+two live signatures. Reading opposite corners first attains three.
+After two reads there are just the empty and the common nonempty
+signature, and after three reads one bit remains.
+
+Now assume simultaneous completion in a square of side \(r\ge3\).
+Immediately \emph{before} reading \(x\), every row and column is
+mixed. None has been completed, and the two lines through \(x\)
+supply a black site to every other line. We analyze any such fully
+mixed cut, then check the dead state and exceptional cases.
+
+\paragraph{Two incompatible families.}
+If the crossing criterion works in either direction it gives
+\(F_{r+2}\) live signatures. Otherwise choose an inclusion-minimal
+interval \(I\) of rows with no compatible sequence of crossings.
+Each option in a row excludes at most one option in the next row.
+Every nonempty proper prefix of \(I\) has exactly one reachable
+final option. It has at least one by minimality. If it had two,
+a compatible sequence on the remaining suffix could be joined to
+one of them. Consequently the first row has just one transition
+and the last has just one, excluded by the preceding reachable option.
+Every interior row has exactly two. More would leave two reachable.
+With only one it would be reachable and the suffix beginning there
+would already be incompatible.
+
+Thus all horizontal transitions of \(I\) pair up. Each consecutive
+row pair has an opposing pair of transitions at a boundary \(c_i\),
+forming a two-by-two checkerboard. An interior row uses one option
+in the preceding pair and its other option in the following pair.
+Similarly a minimal column interval \(J\) has paired transitions at
+row boundaries \(d_j\).
+
+\paragraph{Why no transition is lost in the intersection.}
+Every column varies within \(I\), since a constant one would give
+compatible choices there. Every row varies within \(J\) as well.
+Restrict \(I\) to columns in \(J\). Losing a boundary \(c_i\)
+removes its whole pair and splits the chain. No resulting block can
+be a singleton, as each row retains a transition. In every block
+the endpoints have one option and successive vetoes force the
+interior choices until the last fails. Hence each block is itself
+incompatible, so every column of \(J\) must vary in each block.
+This contradicts the single transition in the first column of \(J\)
+if there are two or more blocks. No \(c_i\) is lost and, by
+transposition, no \(d_j\) is lost.
+
+\paragraph{The forced square.}
+In \(I\times J\) the horizontal and vertical transition counts are
+\(2(|I|-1)\) and \(2(|J|-1)\). The row checkerboards use two
+distinct vertical transitions per row boundary and the column
+checkerboards give the reverse inequality. Hence
+\(|I|=|J|=k\ge2\) with equality in both counts. Successive rows
+differ only by exchanging the unequal pair at \(c_i\).
+Each column boundary occurs as a \(c_i\), since its checkerboard
+requires both vertical changes of some row boundary. The \(c_i\)
+are therefore a permutation of the \(k-1\) boundaries.
+
+The first row's sole transition is at an end. Exchanging an interior
+pair would create three transitions in the next row. Reflect the
+columns if needed. One exceptional site starts at the left and moves
+one step right per row, as it cannot reuse a boundary. Hence this
+square is a diagonal or its complement. In its rows and columns
+the colors continue constantly from the corresponding edge to the
+exterior of the board. The four corner regions outside both intervals
+are unrestricted.
+
+\paragraph{Counting diagonal signatures.}
+Let \(D_k\) be the live count restricted to that square. If the white
+sites form the diagonal, each relevant black site covers a consecutive
+pair of diagonal positions. The superdiagonal sites are independent
+and realize every union of pairs. The resulting words are exactly
+those whose runs of ones have length at least two. Conversely, if
+the black sites form the diagonal, they are independent, and the
+incidence between points and pairs is transposed, up to duplicates
+and irrelevant positions. Duplicating a coordinate with the same
+neighborhood leaves the count unchanged. For any bipartite relation
+on \(A,B\) the two sides have equal numbers of neighborhood unions.
+Indeed \(Y=B\setminus N(X)\) gives \(X'=A\setminus N(Y)\supseteq X\)
+and \(B\setminus N(X')=Y\). The two complement maps are inverse on
+their images. This proves the count for either color.
+
+Splitting by the last run of ones gives
+\(D_n=D_{n-1}+1+\sum_{j=0}^{n-3}D_j\) for \(n\ge2\).
+The first term ends in zero, one word is all ones, and the rest
+have a zero immediately before the last run. Subtraction gives
+\[
+ D_0=D_1=1,\quad D_2=2,\quad D_3=4,\qquad
+ D_{n+4}=D_{n+3}+D_{n+2}+D_n .
+\]
+In particular \(D_{n+2}\ge D_{n+1}+D_n\) for every \(n\ge0\).
+
+\paragraph{Four extensions when \(k<r\).}
+Put \(d=r-k>0\). There are \(p,q\) exterior rows above and below
+the square and \(s,t\) exterior columns on its left and right, with
+\(p+q=s+t=d\). In the top rows use crossings between the square's
+first two columns, in the bottom rows its last two. In the left and
+right columns use the first two and last two rows, respectively.
+Each group has parallel crossings of identical orientation. Choose
+any subset of its black endpoints with no consecutive indices.
+
+Different groups have no mutual adjacencies. Each white marker is
+blocked among these endpoints only by its own partner. Its possible
+neighbor in the square has the same color as the marker, so cannot
+be selected. Thus different exterior patterns remain distinguishable
+after interior selections. There are
+\(F_{p+2}F_{q+2}F_{s+2}F_{t+2}\ge F_{d+2}^2\) patterns, since
+splitting a path into two parts removes a constraint.
+
+For the empty pattern retain the entire square. For a pattern with
+a single active group, drop the adjacent row or column and the
+corresponding column or row at the same diagonal end. This leaves
+a square of side \(k-1\) at distance at least two from every
+selected exterior site. At least two such patterns exist, one for
+each axis. For all remaining patterns retain the inner square of
+side \(k-2\), possibly empty. In every case the retained positions
+keep their independence and signatures when other black sites are
+set to zero. Counting just two of the single-group improvements gives
+\[
+ L(S)\ge D_k+2D_{k-1}+A_dD_{k-2}\ge F_{k+d+2},
+ \qquad A_d=F_{d+2}^2-3.
+\]
+For the last inequality at \(k=2,3\) the expressions are \(4+A_d\)
+and \(8+A_d\). Their values at \(d=1,2\) are \(5,10\) and \(9,14\),
+respectively. Induct on \(d\) using
+\(A_{d+2}-A_{d+1}-A_d=2F_{d+3}F_{d+2}+3\ge8\).
+Then induct on \(k\) using the displayed inequality for \(D_n\)
+and \(A_d\ge0\).
+
+\paragraph{Returning to the order.}
+For \(r\ge4\) the line through \(x\) with \(r-1\) black sites already
+contains an edge. For \(r=3\), if no black edge exists then \(x\)
+must be central and exactly its four neighbors are black. The empty
+set, the four singletons and the set of all four yield six distinct
+signatures, enough even without rejection.
+
+If the forced square has \(k=r\), the cut before \(x\) has a white
+diagonal, since a line has \(r-1>1\) black sites. Move one read
+earlier in the same order. Every line remains mixed, since it had
+\(r-1\ge2\) black sites. At least one of the two end rows keeps a
+black edge. The black count \(r(r-1)-1\) excludes both a full
+diagonal and its complement. The preceding compatible or smaller
+square argument now applies with a rejecting state. This finishes
+the proposed lower bound.
+\end{proof}
+
+\paragraph{Evidence and remaining review.}
+The two finite searches in \nolinkurl{research/exploratory/grid_width}
+agree on their common square sizes. For the threshold search the last
+row gives the first empty layer at the proposed peak minus one for
+\(r\ge3\). At \(r=2\) the search at three succeeds and full subset
+optimization supplies the smaller-threshold check.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Side & 2 & 3 & 4 & 5 & 6 & 7 \\
+Peak & 3 & 6 & 9 & 14 & 22 & 35 \\
+First empty layer & -- & 4 & 7 & 11 & 15 & 21 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The finite checks cover \(190288\) cuts on eleven rectangles in the
+full subset search. They cannot establish the formula for unbounded
+sides. Lean connects the fixed graph clauses to ordered words and
+checks G02 at every cut. It verifies the sweep and both bounds for
+\(2\le a<b\), and a three-state diagram with a matching lower bound
+for \(a=b=2\). For \(r\ge3\) the formal lower bound on squares is
+\(F_{r+1}+1\), improved to \(F_{r+2}+1\) at a single-line first
+completion. The numerical extension inequality is checked, but the
+simultaneous-completion obstruction and its geometric realization
+remain outside Lean. Human review is pending throughout. No statement
+here bounds unrestricted SAT evaluation.

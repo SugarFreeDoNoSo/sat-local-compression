@@ -140,10 +140,40 @@
       "sources": []
     },
     {
-      "id": "L04", "label": "lem:graph-signatures", "status": "expository-proved",
+      "id": "L04",
+      "label": "lem:graph-signatures",
+      "status": "expository-proved",
       "statement": "For a finite simple graph and read set S, the exact residual width is the number of distinct unread-neighborhood unions of independent subsets of S, plus one if the induced read graph has an edge.",
-      "scope": "Fixed graph-selector incidence SAT representation and deterministic layered fixed-order diagrams. Includes empty and full cuts and the graph on no vertices. Looplessness is essential to singleton-suffix separation. No novelty, formal verification, general-circuit lower bound, or conventional-SAT-encoding transfer is claimed.",
-      "depends_on": ["L02"], "sources": ["Razgon2021"]
+      "scope": "Fixed graph-selector incidence SAT representation and deterministic layered fixed-order diagrams. Includes empty and full cuts and the graph on no vertices. Looplessness is essential to singleton-suffix separation. No novelty, general-circuit lower bound, or conventional-SAT-encoding transfer is claimed.",
+      "depends_on": [
+        "L02"
+      ],
+      "sources": [
+        "Razgon2021"
+      ],
+      "partial_evidence": {
+        "assistant": "Lean 4.35.0",
+        "source": "formal/ResidualWidths/CutReview.lean",
+        "theorems": [
+          "CutReview.signature_iff",
+          "CutReview.graph_count"
+        ],
+        "scope": "The exact count includes a reachable dead predicate. The ordered extension covers fixed graph clauses and ordered selector words. No parser for conventional SAT encodings is assumed.",
+        "ordered_sources": [
+          {
+            "source": "formal/ResidualWidths/OrderedCut.lean",
+            "theorems": [
+              "OrderedCut.clause_iff",
+              "OrderedCut.selector_semantics",
+              "OrderedCut.read_assignment",
+              "OrderedCut.interpretation",
+              "OrderedCut.residual_iff",
+              "OrderedCut.word_count",
+              "OrderedCut.exact_ordered"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "L05",
@@ -252,6 +282,96 @@
           "Probe.odd_full"
         ],
         "scope": "Only the decision-tree arithmetic. The RAM argument, grid packing, proof of the invariant and simulator are outside the verified scope."
+      }
+    },
+    {
+      "id": "G01",
+      "label": "prop:grid-peak",
+      "status": "proof-in-review",
+      "statement": "On the open a by b grid with 2 <= a <= b, the proposed minimum over selector orders of the peak reachable layered width is F_(a+2) + 1 except at 2 by 2 where it is three.",
+      "scope": "Exact deterministic total diagrams, fixed common selector order, one bit per layer. F_0 = 0, F_1 = 1. A rejecting residual counts whenever reachable. No claim of novelty, reduced OBDD size, general circuits or unrestricted SAT. The full geometric proof awaits review.",
+      "depends_on": [
+        "L02",
+        "L04"
+      ],
+      "sources": [
+        "Hayase1996",
+        "Razgon2021",
+        "BergmanCire2012"
+      ],
+      "partial_evidence": {
+        "assistant": "Lean 4.35.0",
+        "source": "formal/ResidualWidths/Square.lean",
+        "theorems": [
+          "Square.compatibility_bound",
+          "Square.core_bound"
+        ],
+        "scope": "Lean checks the numerical core inequality, column sweep, the exact peak for 2 <= a < b and the two-by-two exception. For larger squares the simultaneous-completion lower bound and the forced diagonal with its geometric extensions remain manuscript arguments.",
+        "ordered_sources": [
+          {
+            "source": "formal/ResidualWidths/FirstLine.lean",
+            "theorems": [
+              "FirstLine.step_bound",
+              "FirstLine.lower",
+              "FirstLine.nonsquare"
+            ]
+          },
+          {
+            "source": "formal/ResidualWidths/GridSweep.lean",
+            "theorems": [
+              "GridSweep.visible",
+              "GridSweep.code_sound",
+              "GridSweep.sizes",
+              "GridSweep.upper",
+              "GridSweep.sharp"
+            ]
+          },
+          {
+            "source": "formal/ResidualWidths/TwoSquare.lean",
+            "theorems": [
+              "TwoSquare.closed",
+              "TwoSquare.correct",
+              "TwoSquare.size",
+              "TwoSquare.sharp"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "G02",
+      "label": "prop:grid-profile",
+      "status": "proof-in-review",
+      "statement": "On every cut of an open a by b grid with 2 <= a <= b, let t be the smaller color count and k = min(a,ceil(sqrt(t))). The proposed lower bound on live signatures is min(F_(k+2),2^ceil(b/2)).",
+      "scope": "Black sites are read and white sites are unread, independently of the input values. This is a per-cut lower bound, including empty and full cuts, with the L04 dead-state term additional. No minimax conclusion or general SAT transfer.",
+      "depends_on": [
+        "L02",
+        "L04"
+      ],
+      "sources": [
+        "Razgon2021",
+        "Hayase1996"
+      ],
+      "partial_evidence": {
+        "assistant": "Lean 4.35.0",
+        "source": "formal/ResidualWidths/GridCut.lean",
+        "theorems": [
+          "GridCut.grid_profile",
+          "GridCut.all_cuts",
+          "GridCut.with_reject"
+        ],
+        "scope": "Every coloring of the concrete open grid, including cell and assignment enumerations, and the bound for every reachable layer on ordered selector words. This concerns a fixed graph and selector encoding. It gives no lower bound on arbitrary SAT evaluation.",
+        "ordered_sources": [
+          {
+            "source": "formal/ResidualWidths/OrderedCut.lean",
+            "theorems": [
+              "OrderedCut.count_at",
+              "OrderedCut.dominates",
+              "OrderedCut.ordered_profile",
+              "OrderedCut.attained"
+            ]
+          }
+        ]
       }
     }
   ]

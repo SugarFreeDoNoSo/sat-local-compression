@@ -7,7 +7,7 @@ No reviewer has been selected or contacted by preparing it.
 
 ## Exact technical snapshot
 
-Source revision: [`5f270a66ff1c01ebe439585fd9dc1496cdbe8cb8`](https://github.com/SugarFreeDoNoSo/sat-local-compression/tree/5f270a66ff1c01ebe439585fd9dc1496cdbe8cb8).
+Source revision: [`82f6ff55f0da4315a942ca5f4e7e7aa0d3d2eb7d`](https://github.com/SugarFreeDoNoSo/sat-local-compression/tree/82f6ff55f0da4315a942ca5f4e7e7aa0d3d2eb7d).
 Use the source revision, not a moving branch or latest Release, when recording findings.
 Rebuild the PDF from this pinned source using the commands below. No existing
 Release or PDF identity is inferred from the commit SHA by this packet.
@@ -31,9 +31,12 @@ approval of the whole manuscript. Read the foundations before dependent claims.
 - A proof-in-review is a proposal awaiting independent human review.
 - The claims **L02**, **P03** and **D01** have separate Lean evidence. Their kernel-checked
   statements and manuscript correspondence must be assessed separately.
-- D02, D03 and S01 have partial Lean evidence only. No RAM model,
-  numerical certificate or geometric tiling is verified by the Lean modules.
-  P04, L03/P05, L04, L05, T01, and Q01 are not thereby formalized; neither is
+- L04, D02, D03, S01, G01 and G02 have partial Lean evidence only.
+  The fixed graph clauses and word model are linked in Lean. G01 covers
+  non-square rectangles and two by two there. The remaining square case,
+  general SAT encodings, RAM construction, numerical certificates and
+  geometric tilings are outside the verified scope.
+  P04, L03/P05, L05, T01, and Q01 are not thereby formalized; neither is
   the surrounding formalization prose or the full SAT encoding infrastructure.
 - Q01 is open: SAT not in P/poly. No P versus NP separation is established.
 - The all-order grid bound concerns selector-input layered diagrams; those same
@@ -131,7 +134,7 @@ Questions:
 
 ### 5. Exact graph residual signatures in the fixed selector representation (`graph-signatures`)
 
-- **L04** — `expository-proved`; dependencies: L02.
+- **L04** — `expository-proved`; partial Lean evidence for L04; dependencies: L02.
 
 Read:
 - [`paper/sections/05b-graph-signatures.tex`](../paper/sections/05b-graph-signatures.tex)
@@ -139,6 +142,7 @@ Read:
 - [`experiments/graph_order_widths.py`](../experiments/graph_order_widths.py)
 - [`tests/test_graph_signatures.py`](../tests/test_graph_signatures.py)
 - [`docs/wave-07-graph-signatures.md`](../docs/wave-07-graph-signatures.md)
+- [`formal/ResidualWidths/OrderedCut.lean`](../formal/ResidualWidths/OrderedCut.lean)
 
 Questions:
 1. Do independent read prefixes produce exactly their unread-neighborhood unions, and does the empty unread assignment separate every live residual from the single dead residual?
@@ -146,6 +150,7 @@ Questions:
 3. Are the empty cut, full cut, edgeless graph and zero-vertex graph handled? Does the implementation distinguish live mask zero from None, reject invalid graphs, and avoid duplicate-neighborhood overcounting?
 4. Does the separate truth-table oracle validate all reported finite cases and optimal orders without substituting for the proof? Are O(3^m) subset visits, integer bit costs and the ten-selector cap stated without a polynomial-time SAT or general-circuit claim?
 5. Is the live portion correctly attributed to Razgon, Definition 4 and Lemma 6, with the dead residual accounted for separately?
+6. Does the ordered proof handle off-length words and both empty sides? Check that Formula models a fixed binary graph clause per edge and the selected positive units, with no bit-level CNF parser.
 
 ### 6. Exact finite experiments, not asymptotic proofs (`finite-experiments`)
 
@@ -286,6 +291,44 @@ Questions:
 1. Does the bijection at exactly m bits justify a lower bound for adaptive reads with arbitrary writes and fixed input-independent advice?
 2. Does the barrier representation recover every payload at zero and nonzero barriers, including accidental right addresses and transitions involving three segments?
 3. Check worst-case word operations, scratch, padding and witness extraction separately from the finite Python simulator.
+
+### 12. Open-grid cut and peak width under review (`grid-width`)
+
+- **G01** — `proof-in-review`; partial Lean evidence for G01; dependencies: L02, L04.
+- **G02** — `proof-in-review`; partial Lean evidence for G02; dependencies: L02, L04.
+
+Read:
+- [`paper/sections/10-grid-width.tex`](../paper/sections/10-grid-width.tex)
+- [`docs/literature.md`](../docs/literature.md)
+- [`formal/README.md`](../formal/README.md)
+- [`formal/ResidualWidths/CutReview.lean`](../formal/ResidualWidths/CutReview.lean)
+- [`formal/ResidualWidths/FibWidth.lean`](../formal/ResidualWidths/FibWidth.lean)
+- [`formal/ResidualWidths/Square.lean`](../formal/ResidualWidths/Square.lean)
+- [`formal/ResidualWidths/CutProfile.lean`](../formal/ResidualWidths/CutProfile.lean)
+- [`formal/ResidualWidths/GridCut.lean`](../formal/ResidualWidths/GridCut.lean)
+- [`formal/ResidualWidths/OrderedCut.lean`](../formal/ResidualWidths/OrderedCut.lean)
+- [`formal/ResidualWidths/FirstLine.lean`](../formal/ResidualWidths/FirstLine.lean)
+- [`formal/ResidualWidths/GridSweep.lean`](../formal/ResidualWidths/GridSweep.lean)
+- [`formal/ResidualWidths/TwoSquare.lean`](../formal/ResidualWidths/TwoSquare.lean)
+- [`research/exploratory/grid_width/grid_widths.py`](../research/exploratory/grid_width/grid_widths.py)
+- [`research/exploratory/grid_width/rigidity.py`](../research/exploratory/grid_width/rigidity.py)
+- [`research/exploratory/grid_width/square_threshold.cpp`](../research/exploratory/grid_width/square_threshold.cpp)
+- [`research/exploratory/grid_width/mixed_square.cpp`](../research/exploratory/grid_width/mixed_square.cpp)
+- [`research/exploratory/grid_width/expected/grid-widths.json`](../research/exploratory/grid_width/expected/grid-widths.json)
+- [`research/exploratory/grid_width/expected/rigidity.json`](../research/exploratory/grid_width/expected/rigidity.json)
+- [`research/exploratory/grid_width/expected/mixed.txt`](../research/exploratory/grid_width/expected/mixed.txt)
+- [`research/exploratory/grid_width/expected/threshold.txt`](../research/exploratory/grid_width/expected/threshold.txt)
+- [`research/exploratory/grid_width/expected/threshold7.txt`](../research/exploratory/grid_width/expected/threshold7.txt)
+- [`research/exploratory/grid_width/replay.py`](../research/exploratory/grid_width/replay.py)
+- [`research/exploratory/grid_width/README.md`](../research/exploratory/grid_width/README.md)
+- [`tests/test_width_packet.py`](../tests/test_width_packet.py)
+
+Questions:
+1. Does the common-color construction choose the correct perpendicular family on a long rectangle? Check all mixed and empty cuts separately.
+2. Check the minimal incompatible intervals in both directions, the restriction to their intersection, and the implication that their paired transitions force a diagonal.
+3. Do exterior markers survive all retained interior choices, including side two and zero-length extensions? Check the extra read backward at a full diagonal and the side-three dead-state exception.
+4. Does the word proof give the G02 bound on every layer, while simultaneous attainment concerns the actual residual count? Check duplicate-free full orders and reachable rejection. Audit priority under other diagram conventions.
+5. Audit the seam code for the sweep and the three-state exception. Check both quantifiers in GridSweep.sharp, the strict side inequality and the exact hypothesis excluding simultaneous completion in FirstLine.step_bound.
 
 ## Reproduce and return findings
 

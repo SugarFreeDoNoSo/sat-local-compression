@@ -80,6 +80,16 @@ with a specified word RAM, an externally known side and no access to
 padding. See the [simulator contract](research/exploratory/packed_state/README.md).
 Only its decision-tree ingredient has Lean evidence.
 
+[G01 and G02](paper/sections/10-grid-width.tex) are **proofs under review**
+on fixed-order layered width for open grids. The proposed minimum
+peak is F_(a+2) + 1 for shorter side a ≥ 2, except at 2 by 2 where
+it is three. The [finite checks](research/exploratory/grid_width/README.md)
+reach square side seven. Lean connects the fixed graph clauses to ordered
+selector words, proves the profile bound at all cuts, and checks the peak
+for non-square rectangles and the 2-by-2 exception. The remaining lower
+bound for simultaneous first completion in larger squares is a manuscript
+argument. See the [formal scope](formal/README.md). Human review is pending.
+
 ## Reproduce
 
 Requirements include Python 3.11 or later, Make, GNU C++17 on Linux,
@@ -101,6 +111,7 @@ From the repository root:
 
 ```sh
 make check       # tests, metadata and experiments including full strip checks
+make widths      # G01/G02 finite cuts and threshold searches
 make packed      # S01 full packed-grid simulation and small probes
 make horizons    # just the D02/D03 replay, about 1 GiB RAM recommended
 python3 scripts/check_review_packet.py --verify-git  # requires the source commit in Git
@@ -111,7 +122,8 @@ make experiments # regenerate the committed finite tables
 ```
 
 GitHub Actions runs the research checks, checks the pinned Git source, verifies
-L02, P03, D01 and selected D02/D03/S01 lemmas in Lean, and compiles the manuscript on every pull request and on
+L02, P03, D01 and selected L04/D02/D03/S01/G01/G02 lemmas in Lean,
+and compiles the manuscript on every pull request and on
 pushes to `main` or `work/grid-delta-exploration`. Only a push or manual run on
 `main` can upload the PDF. After all three jobs succeed on `main`, it also publishes
 `main.pdf` in a [GitHub Release](https://github.com/SugarFreeDoNoSo/sat-local-compression/releases)
@@ -128,7 +140,7 @@ A successful local build is not evidence that remote CI has run.
 | research/ | Claim register and initial issue backlog |
 | docs/ | Research, review, literature, and toolchain notes |
 | experiments/ | Exact finite residual-function experiments |
-| formal/ | Pinned Lean proofs and manuscript correspondence for L02, P03 and D01 |
+| formal/ | Pinned Lean proofs and manuscript correspondence for L02, P03, D01 and partial results |
 | tests/ | Independent finite consistency checks |
 | data/ | Reproducible CSV and LaTeX table |
 | scripts/ | Metadata and build-log validation |
