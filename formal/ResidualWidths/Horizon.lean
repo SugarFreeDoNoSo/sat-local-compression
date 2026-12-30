@@ -349,4 +349,50 @@ theorem median_window (N : Network G q) (xs : List (Mask V)) (nd : xs.Nodup)
   · have lo := volume_lower N (Nat.le_refl (mu + max 2 q)) xs nd
     split at lo <;> omega
 
+
+/- A single transition table works without a free clock. At each step,
+pick any representative of the current full-budget row, emit the one-flip
+answer and store the full-budget row of the updated representative.
+The remaining-budget row is preserved by induction, though the input
+may have changed to a different representative of a coarser class. -/
+open Classical in
+noncomputable def representative (G : Graph V) (cap : Nat) (r : List V → Prop) : Mask V :=
+  if p : ∃ x, row G cap x = r then Classical.choose p else fun _ => false
+
+theorem representative_row (G : Graph V) (cap : Nat) (x : Mask V) :
+    row G cap (representative G cap (row G cap x)) = row G cap x := by
+  unfold representative
+  split
+  · rename_i p
+    exact Classical.choose_spec p
+  · rename_i bad
+    exact (bad ⟨x,rfl⟩).elim
+
+noncomputable def reuse (G : Graph V) (cap : Nat) (r : List V → Prop) (v : V) : List V → Prop :=
+  row G cap (Delta.flip (representative G cap r) v)
+
+noncomputable def reply (G : Graph V) (cap : Nat) : (List V → Prop) → List V → Prop
+  | _, [] => False
+  | r, v :: vs => if vs = [] then r [v] else reply G cap (reuse G cap r v) vs
+
+/-- The output at a step depends on the old row and current index. The step
+itself always restores a row in the original image, with a fixed cap. -/
+theorem clockless_exact (G : Graph V) (cap : Nat) :
+    Exact G (⟨row G cap, reply G cap⟩ : Device V (List V → Prop)) cap := by
+  intro x f
+  change f ≠ [] → f.length ≤ cap → (reply G cap (row G cap x) f ↔ Indep G (advance x f))
+  induction f generalizing x with
+  | nil => simp
+  | cons v vs ih =>
+    intro _ small
+    rw [reply]
+    split
+    · rename_i last
+      subst vs
+      exact ⟨fun hs => hs.2.2,fun yes => ⟨by simp,small,yes⟩⟩
+    · rename_i ne
+      have agree := (row_eq.mp (representative_row G cap x)) (v::vs) (by simp) small
+      have sub : vs.length ≤ cap := by simp at small; omega
+      exact (ih (Delta.flip (representative G cap (row G cap x)) v) ne sub).trans agree
+
 end Horizon

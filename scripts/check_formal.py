@@ -91,6 +91,8 @@ THEOREMS.update(
         "volume_upper",
         "volume_lower",
         "median_window",
+        "representative_row",
+        "clockless_exact",
     )
 )
 THEOREMS.update(

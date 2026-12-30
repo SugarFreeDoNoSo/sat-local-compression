@@ -210,6 +210,13 @@ statements are **not** verified by Lean.
   the list of all masks exactly once, its positive half-size and the first
   median witness. The proof charges one more class when there is an exterior
   mask, including a tie at half the volume.
+* `representative_row` and `clockless_exact` recover the same upper bound
+  without a clock. `reuse` always stores a row in the full-budget image.
+  `reply` expresses the final output of a run. Its only test on the remaining
+  list specifies which emitted answer to read. At every step the physical
+  transducer emits r[v] and updates by `reuse`, independently of the horizon
+  remaining. The tables can be arbitrarily large, with no memory access or
+  time guarantee.
 * [Marginal.lean](ResidualWidths/Marginal.lean) states the bipartite marginal
   inequality for four given optimum values. Use each vertex once on its
   side. `CoverSize` defines a cover value as the occupied count minus the best

@@ -29,6 +29,7 @@ class FormalAuditTests(unittest.TestCase):
         self.assertIn("ResidualWidths.grouped_width_characterization", THEOREMS)
         self.assertIn("Delta.minimum_persistent_bits", THEOREMS)
         self.assertIn("Horizon.median_window", THEOREMS)
+        self.assertIn("Horizon.clockless_exact", THEOREMS)
         self.assertIn("Marginal.marginal", THEOREMS)
         for name in ("Delta", "Horizon", "Marginal"):
             module = Path(__file__).resolve().parents[1] / "formal" / "ResidualWidths" / f"{name}.lean"

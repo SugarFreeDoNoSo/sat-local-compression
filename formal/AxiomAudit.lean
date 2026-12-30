@@ -75,6 +75,8 @@ set_option pp.fullNames true
 #print axioms Horizon.volume_upper
 #print axioms Horizon.volume_lower
 #print axioms Horizon.median_window
+#print axioms Horizon.representative_row
+#print axioms Horizon.clockless_exact
 #print axioms Marginal.modular
 #print axioms Marginal.common_gain
 #print axioms Marginal.marginal
