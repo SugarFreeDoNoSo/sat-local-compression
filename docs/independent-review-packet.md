@@ -15,6 +15,10 @@ Release or PDF identity is inferred from the commit SHA by this packet.
 `make check` rejects changed, missing, or newly discovered technical source files
 and missing/duplicate claim coverage. It does not authenticate Git history,
 verify a reviewer identity, check cited literature, or validate a mathematical proof.
+In a Git checkout with full history, run
+`python3 scripts/check_review_packet.py --verify-git` to check the pinned
+commit's ancestry and compare its scoped blobs and HEAD with the manifest.
+This also checks the working files. It does not validate author signatures.
 
 The review request includes every current registered claim, but independent review
 may be scoped to one unit. Record exclusions explicitly; a partial review is not

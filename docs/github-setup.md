@@ -22,12 +22,11 @@ python3 scripts/seed_issues.py
 gh run list --repo SugarFreeDoNoSo/sat-local-compression
 ```
 
-For each workflow run:
-
-1. Check both research and manuscript jobs.
-2. Download and inspect the manuscript artifact.
-3. Keep theorem changes on focused branches with pull requests.
-4. Consider requiring the two CI checks through a main-branch rule.
+On pull requests and pushes to `work/grid-delta-exploration`, review all three
+checks, including the full-history review pin check, the TeX log and the Lean
+axiom audit. Inspect a local build of the PDF. Only a push or manual run on
+`main` uploads the manuscript artifact and runs the gated Release job.
+Keep mathematical changes on focused branches with independent review pending.
 
 The initial backlog has six issues. Publication on a preprint service or
 submission to a journal is outside this repository bootstrap.

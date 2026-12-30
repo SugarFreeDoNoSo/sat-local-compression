@@ -2,16 +2,93 @@
 
 import copy
 from contextlib import redirect_stderr, redirect_stdout
+import hashlib
 import io
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
 
 from scripts import check_review_packet as checker
 from scripts.check_review_packet import ROOT, MANIFEST, DOCUMENT, render, validate
+
+
+@unittest.skipUnless(shutil.which("git"), "history checks require Git")
+class GitSourceTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.git("init", "-q", "-b", "test")
+        self.source = self.root / "paper" / "main.tex"
+        self.source.parent.mkdir()
+        self.source.write_bytes(b"original\n")
+        self.packet = {
+            "source_revision": self.commit(),
+            "source_sha256": {"paper/main.tex": hashlib.sha256(b"original\n").hexdigest()},
+        }
+
+    def git(self, *args):
+        return subprocess.check_output(
+            ["git", "-C", str(self.root), "-c", "user.name=Fixture",
+             "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false",
+             "-c", "core.autocrlf=false", *args],
+        ).decode().strip()
+
+    def commit(self):
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", "Fixture")
+        return self.git("rev-parse", "HEAD")
+
+    def test_accepts_unrelated_files_and_review_only_commit(self):
+        (self.root / "notes").write_bytes(b"unscoped")
+        self.commit()
+        checker.verify_git(self.root, self.packet)
+
+    def test_rejects_wrong_or_missing_revision(self):
+        self.packet["source_revision"] = "0" * 40
+        with self.assertRaisesRegex(ValueError, "Cannot verify Git"):
+            checker.verify_git(self.root, self.packet)
+        self.packet["source_revision"] = self.git("rev-parse", "HEAD^{tree}")
+        with self.assertRaisesRegex(ValueError, "does not identify a commit"):
+            checker.verify_git(self.root, self.packet)
+
+    def test_rejects_matching_blobs_on_an_unrelated_branch(self):
+        self.git("switch", "--quiet", "--orphan", "unrelated")
+        self.source.parent.mkdir(exist_ok=True)
+        self.source.write_bytes(b"original\n")
+        (self.root / "other").write_bytes(b"second root")
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "Cannot verify Git"):
+            checker.verify_git(self.root, self.packet)
+
+    def test_rejects_changed_blob_in_source_or_head(self):
+        self.source.write_bytes(b"other\n")
+        other = self.commit()
+        self.source.write_bytes(b"original\n")
+        with self.assertRaisesRegex(ValueError, "Source mismatch at HEAD"):
+            checker.verify_git(self.root, self.packet)
+        self.commit()
+        self.packet["source_revision"] = other
+        with self.assertRaisesRegex(ValueError, "Source mismatch at " + other):
+            checker.verify_git(self.root, self.packet)
+
+    def test_scoped_paths_are_checked_in_both_trees(self):
+        extra = self.root / "paper" / "extra.tex"
+        extra.write_bytes(b"extra")
+        self.packet["source_revision"] = self.commit()
+        extra.unlink()
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "Unpinned technical source"):
+            checker.verify_git(self.root, self.packet)
+        self.packet["source_revision"] = self.git("rev-parse", "HEAD")
+        self.source.unlink()
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "Missing technical source at HEAD"):
+            checker.verify_git(self.root, self.packet)
 
 
 class ReviewPacketTests(unittest.TestCase):

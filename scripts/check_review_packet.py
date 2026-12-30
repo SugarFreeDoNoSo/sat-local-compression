@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import argparse
+from fnmatch import fnmatchcase
 import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 
@@ -43,6 +45,55 @@ def snapshot_paths(root: Path) -> set[str]:
 def require(condition: bool, message: str) -> None:
     if not condition:
         raise ValueError(message)
+
+
+def verify_git(root: Path, packet: dict) -> None:
+    """Check the pinned source and HEAD against the same reviewed file set."""
+    revision = packet["source_revision"]
+    require(re.fullmatch(r"[0-9a-f]{40}", revision) is not None,
+            "Source revision must be a full commit SHA")
+
+    def git(*args: str) -> bytes:
+        result = subprocess.run(
+            ["git", "--no-replace-objects", "-C", str(root), *args],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        require(result.returncode == 0,
+                f"Cannot verify Git history for {revision}. Fetch the full branch history.")
+        return result.stdout
+
+    def covered(name: str) -> bool:
+        # Path.glob here uses single-component wildcards, never recursive **.
+        parts = name.split("/")
+        for pattern in SOURCE_PATTERNS:
+            segments = pattern.split("/")
+            if len(parts) == len(segments) and all(
+                fnmatchcase(part, segment) for part, segment in zip(parts, segments)
+            ):
+                return True
+        return False
+
+    require(git("cat-file", "-t", revision).strip() == b"commit",
+            "Source revision does not identify a commit")
+    git("merge-base", "--is-ancestor", revision, "HEAD")
+    hashes = packet["source_sha256"]
+    for ref in (revision, "HEAD"):
+        found = set()
+        for record in git("ls-tree", "-rz", ref).split(b"\0"):
+            if not record:
+                continue
+            header, raw_name = record.split(b"\t", 1)
+            name = raw_name.decode("utf-8", errors="surrogateescape")
+            if not covered(name):
+                continue
+            mode, kind, oid = header.split()
+            require(kind == b"blob" and mode in {b"100644", b"100755"},
+                    f"Expected a regular file at {ref} in {name}")
+            require(name in hashes, f"Unpinned technical source at {ref} in {name}")
+            actual = hashlib.sha256(git("cat-file", "blob", oid.decode("ascii"))).hexdigest()
+            require(actual == hashes[name], f"Source mismatch at {ref} in {name}")
+            found.add(name)
+        require(found == set(hashes), f"Missing technical source at {ref}")
 
 
 def validate(root: Path, packet: dict, register: dict) -> None:
@@ -99,7 +150,11 @@ def render(packet: dict, register: dict) -> str:
         "[The manifest](../research/review-packet.json) pins the technical files by SHA256.",
         "`make check` rejects changed, missing, or newly discovered technical source files",
         "and missing/duplicate claim coverage. It does not authenticate Git history,",
-        "verify a reviewer identity, check cited literature, or validate a mathematical proof.", "",
+        "verify a reviewer identity, check cited literature, or validate a mathematical proof.",
+        "In a Git checkout with full history, run",
+        "`python3 scripts/check_review_packet.py --verify-git` to check the pinned",
+        "commit's ancestry and compare its scoped blobs and HEAD with the manifest.",
+        "This also checks the working files. It does not validate author signatures.", "",
         "The review request includes every current registered claim, but independent review",
         "may be scoped to one unit. Record exclusions explicitly; a partial review is not",
         "approval of the whole manuscript. Read the foundations before dependent claims.", "",
@@ -172,11 +227,15 @@ def render(packet: dict, register: dict) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="regenerate the review document, not hashes")
+    parser.add_argument("--verify-git", action="store_true",
+                        help="also check committed sources and ancestry using full Git history")
     args = parser.parse_args(argv)
     try:
         packet = json.loads((ROOT / MANIFEST).read_text(encoding="utf-8"))
         register = json.loads((ROOT / "research/claims.json").read_text(encoding="utf-8"))
         validate(ROOT, packet, register)
+        if args.verify_git:
+            verify_git(ROOT, packet)
         expected = render(packet, register)
         if args.write:
             (ROOT / DOCUMENT).write_text(expected, encoding="utf-8")
@@ -188,6 +247,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print(f"Review request verified: {len(register['claims'])} claims, "
           f"{len(packet['source_sha256'])} source fingerprints.")
+    if args.verify_git:
+        print(f"Verified Git ancestry and blobs for {packet['source_revision']} and HEAD.")
     print("This checks handoff consistency, not proof correctness or independent human review.")
     return 0
 
