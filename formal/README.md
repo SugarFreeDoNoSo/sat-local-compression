@@ -242,3 +242,21 @@ The conversion from a word-RAM update to probes, the bijection from D01
 or D02, the grid matching estimate, the packed realization and its time
 and space bounds are arguments in the manuscript. None of them is
 established by the decision-tree module. S01 remains a proof under review.
+
+## L04, G01 and G02 include partial Lean results
+
+The graph counting step in L04 now has formal support without a change
+to its expository status. The proposed peak and cut bounds G01 and G02
+remain under review.
+
+| File | Statement reached by the kernel | Boundary |
+| --- | --- | --- |
+| [CutReview.lean](ResidualWidths/CutReview.lean) | `graph_count` counts distinct independent suffix predicates via live forbidden sets plus one rejection exactly when the prefix has an edge. | Prefix and suffix have disjoint carriers. Supply every prefix mask. Identifying these with the ordered word model of L02 and the SAT selector family is a manuscript step. |
+| [FibWidth.lean](ResidualWidths/FibWidth.lean) | `sparse_count` gives the assignment count F_(n+2), and `lane_bound` attains it under ranked interactions. | The sparse family is constructed recursively. The caller supplies the correspondence to the chosen crossing endpoints. |
+| [Square.lean](ResidualWidths/Square.lean) | `compatibility_bound` removes the need to supply ranks when signals travel between adjacent indices with no reciprocal pair. `core_bound` proves the numerical inequality with l = k−2 and p = d−1. | The diagonal sequence is defined by recurrence. This is independent of proving that a geometric obstruction realizes that sequence. |
+| [CutProfile.lean](ResidualWidths/CutProfile.lean) | `minority_product` bounds the smaller color class by the mixed-line product. `anchor_crossing` and `no_reversal` orient the crossings. `compatible_live` and `private_live` extend the selected masks by zeros and bound the number of live signatures. | Abstract cut with explicit crossing and interaction hypotheses. |
+| [GridCut.lean](ResidualWidths/GridCut.lean) | `all_cuts` proves the G02 signature bound for every coloring of an open rectangle with 2 ≤ a ≤ b. `board_nodup`, `board_full` and `prefixes_full` discharge the enumeration hypotheses. `with_reject` includes the exact dead-state term for the residual predicates. | Coordinates have type `Fin a × Fin b`. No frontier regularity is assumed. Transport to the ordered word diagram and SAT-Local encoding remains a manuscript step. |
+
+The sweep argument, simultaneous first completion, forced diagonal,
+exterior attachments, and complete theorem about the minimax width are
+not Lean-verified. Finite enumerations are reproducibility checks only.

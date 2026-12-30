@@ -4,3 +4,8 @@ import ResidualWidths.Delta
 import ResidualWidths.Horizon
 import ResidualWidths.Marginal
 import ResidualWidths.Probe
+import ResidualWidths.CutReview
+import ResidualWidths.FibWidth
+import ResidualWidths.Square
+import ResidualWidths.CutProfile
+import ResidualWidths.GridCut

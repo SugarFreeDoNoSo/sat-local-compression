@@ -117,6 +117,88 @@ THEOREMS.update(
         "odd_full",
     )
 )
+THEOREMS.update(
+    "CutReview." + name
+    for name in (
+        "live",
+        "singleton",
+        "equal_live",
+        "signature_iff",
+        "signature_count",
+        "ranked_injection",
+        "ranked_width",
+        "count_options",
+        "dead_iff",
+        "graph_count",
+    )
+)
+THEOREMS.update(
+    "FibWidth." + name
+    for name in (
+        "length_sparse",
+        "sparse_nodup",
+        "sparse_ok",
+        "sparse_valid",
+        "sparse_count",
+        "lane_bound",
+    )
+)
+THEOREMS.update(
+    "Square." + name
+    for name in (
+        "walk_succ",
+        "walk_bounds",
+        "orientation",
+        "compatibility_bound",
+        "diag_step",
+        "fib_base",
+        "arm_step",
+        "small_cores",
+        "core_bound",
+    )
+)
+THEOREMS.update(
+    "CutProfile." + name
+    for name in (
+        "minority_product",
+        "enough_lines",
+        "interval_change",
+        "anchor_crossing",
+        "no_reversal",
+        "from_anchor",
+        "private_markers",
+        "extension",
+        "extend_count",
+        "compatible_live",
+        "private_live",
+    )
+)
+THEOREMS.update(
+    "GridCut." + name
+    for name in (
+        "touch_swap",
+        "mem_rows",
+        "ordered",
+        "different",
+        "lane_adj",
+        "step_exists",
+        "step_adj",
+        "crossed_rows",
+        "alternating_rows",
+        "rows_short",
+        "full_rows",
+        "fib_monotone",
+        "root_bounds",
+        "pure",
+        "profile",
+        "grid_profile",
+        "board_full",
+        "board_nodup",
+        "prefixes_full",
+        "all_cuts",
+        "with_reject",
+    )
+)
 
 
 def parse_audit(output, expected=THEOREMS):
@@ -186,7 +268,8 @@ def main():
                 logs / "axioms.jsonl")
     found = parse_audit(audit)
     report = {"claims": ["L02", "P03", "D01"],
-              "partial_evidence": {"D02": "Horizon", "D03": "Marginal", "S01": "Probe"},
+              "partial_evidence": {"D02": "Horizon", "D03": "Marginal", "S01": "Probe",
+                                   "L04": "CutReview", "G01": "Square", "G02": "GridCut"},
               "lean": version, "theorem_axioms": found,
               "allowed_axioms": sorted(ALLOWED_AXIOMS)}
     (logs / "verification.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
