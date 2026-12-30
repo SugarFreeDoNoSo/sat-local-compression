@@ -103,6 +103,20 @@ THEOREMS.update(
         "marginal",
     )
 )
+THEOREMS.update(
+    "Probe." + name
+    for name in (
+        "run_ext",
+        "volume_ext",
+        "volume_perm",
+        "fixed_yes",
+        "fixed_no",
+        "constant",
+        "dyadic",
+        "volume_bound",
+        "odd_full",
+    )
+)
 
 
 def parse_audit(output, expected=THEOREMS):
@@ -172,7 +186,7 @@ def main():
                 logs / "axioms.jsonl")
     found = parse_audit(audit)
     report = {"claims": ["L02", "P03", "D01"],
-              "partial_evidence": {"D02": "Horizon", "D03": "Marginal"},
+              "partial_evidence": {"D02": "Horizon", "D03": "Marginal", "S01": "Probe"},
               "lean": version, "theorem_axioms": found,
               "allowed_axioms": sorted(ALLOWED_AXIOMS)}
     (logs / "verification.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

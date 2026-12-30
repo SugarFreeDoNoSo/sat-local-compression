@@ -31,7 +31,8 @@ class FormalAuditTests(unittest.TestCase):
         self.assertIn("Horizon.median_window", THEOREMS)
         self.assertIn("Horizon.clockless_exact", THEOREMS)
         self.assertIn("Marginal.marginal", THEOREMS)
-        for name in ("Delta", "Horizon", "Marginal"):
+        self.assertIn("Probe.dyadic", THEOREMS)
+        for name in ("Delta", "Horizon", "Marginal", "Probe"):
             module = Path(__file__).resolve().parents[1] / "formal" / "ResidualWidths" / f"{name}.lean"
             proofs = re.findall(r"^theorem (\w+)", module.read_text(), re.M)
             self.assertEqual({f"{name}.{theorem}" for theorem in proofs},

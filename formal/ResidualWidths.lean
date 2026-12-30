@@ -3,3 +3,4 @@ import ResidualWidths.Disjointness
 import ResidualWidths.Delta
 import ResidualWidths.Horizon
 import ResidualWidths.Marginal
+import ResidualWidths.Probe
