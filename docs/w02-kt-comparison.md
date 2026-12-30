@@ -95,6 +95,12 @@ oracle z of length at most |y|+c_M, with runtime at most
 `c_M T log(T+2)`. The same compiled z is used for **all** queries; there is no
 per-query description choice. The `+2` and a larger constant cover small T.
 The linear improvement for two-work-tape M is not needed below.
+The displayed quantifiers in the author PDF place the existential compiled
+oracle after the input. We explicitly assume the usual fixed-program
+implementation in which the compiled oracle is independent of the input.
+The weaker pointwise quantifier order alone would not justify a common
+description. A fixed program header followed by the same data and a charged
+interpreter also suffices for the polynomial-family comparison.
 
 ## 3. Local U to KT: a charged wrapper and its bound
 

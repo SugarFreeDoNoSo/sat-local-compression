@@ -14,6 +14,7 @@ experiments:
 	$(PYTHON) experiments/obdd_residuals.py
 	$(PYTHON) experiments/graph_order_widths.py
 	$(PYTHON) experiments/matching_certificates.py
+	$(PYTHON) research/exploratory/grid_delta/grid_delta.py --write
 pdf:
 	$(PYTHON) scripts/build_paper.py
 formal:

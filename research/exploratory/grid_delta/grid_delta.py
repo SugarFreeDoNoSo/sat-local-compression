@@ -1,7 +1,9 @@
 """Measure grid checks on a stream of explicit one-bit edits."""
 import argparse
 import csv
+import io
 from math import isqrt
+from pathlib import Path
 import random
 import sys
 
@@ -44,8 +46,11 @@ def early_exit(bits, r):
 class CachedGrid:
     """Retain the current selectors and the number of violated edges."""
     def __init__(self, bits):
-        self.r = side(bits)
-        self._bits = bytearray(bits)
+        # Snapshot the logical elements once. bytearray(buffer) would copy
+        # raw machine bytes, e.g. four bytes for each array('I') selector.
+        values = tuple(bits)
+        self.r = side(values)
+        self._bits = bytearray(values)
         self.bad, self.setup_checks = scan(self._bits, self.r)
 
     def flip(self, i):
@@ -70,6 +75,8 @@ class CachedGrid:
 
 
 def run(r, edits, seed, scenario):
+    if type(r) is not int or r < 1 or type(edits) is not int or edits < 0:
+        raise ValueError("expected a positive side and a nonnegative edit count")
     rng = random.Random(seed)
     if scenario == "random":
         bits = bytearray(rng.randrange(2) for _ in range(r * r))
@@ -98,7 +105,8 @@ def run(r, edits, seed, scenario):
         expected_bad, full_checks = scan(bits, r)
         early_ok, early_checks = early_exit(bits, r)
         cached_ok, update_checks = cache.flip(i)
-        if cache.bad != expected_bad or cached_ok != early_ok:
+        if (cache.bad != expected_bad or cached_ok != (expected_bad == 0)
+                or cached_ok != early_ok):
             raise RuntimeError("cache or decision baseline disagrees")
         full += full_checks
         early += early_checks
@@ -120,14 +128,22 @@ def main():
     parser.add_argument("--sides", nargs="+", type=int, default=[8, 16, 32, 64])
     parser.add_argument("--edits", type=int, default=2000)
     parser.add_argument("--seed", type=int, default=20261130)
+    parser.add_argument("--write", action="store_true",
+                        help="regenerate the committed CSV from the default workloads")
     args = parser.parse_args()
+    if args.write and any(getattr(args, name) != parser.get_default(name)
+                          for name in ("sides", "edits", "seed")):
+        parser.error("--write requires the default workloads")
     if any(not 1 <= r <= 128 for r in args.sides) or not 1 <= args.edits <= 10000:
         parser.error("sides must be 1–128 and edits must be 1–10000")
     rows = [run(r, args.edits, args.seed, scenario) for r in args.sides
             for scenario in ("independent", "boundary", "random")]
-    writer = csv.DictWriter(sys.stdout, fieldnames=rows[0], lineterminator="\n")
+    output = io.StringIO() if args.write else sys.stdout
+    writer = csv.DictWriter(output, fieldnames=rows[0], lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
+    if args.write:
+        Path(__file__).with_name('results.csv').write_bytes(output.getvalue().encode('utf-8'))
 
 
 if __name__ == "__main__":

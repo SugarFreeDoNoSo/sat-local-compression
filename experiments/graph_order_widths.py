@@ -28,7 +28,7 @@ MAX_INPUTS = 10
 
 
 def _check_num_inputs(num_inputs: int) -> None:
-    if not isinstance(num_inputs, int) or not 0 <= num_inputs <= MAX_INPUTS:
+    if type(num_inputs) is not int or not 0 <= num_inputs <= MAX_INPUTS:
         raise ValueError(f"num_inputs must be an integer from 0 to {MAX_INPUTS}.")
 
 
@@ -40,8 +40,8 @@ def graph_predicate(
     normalized = []
     for u, v in edges:
         if (
-            not isinstance(u, int)
-            or not isinstance(v, int)
+            type(u) is not int
+            or type(v) is not int
             or not (0 <= u < num_inputs and 0 <= v < num_inputs)
             or u == v
         ):
@@ -52,7 +52,9 @@ def graph_predicate(
     fixed_edges = tuple(sorted(normalized))
 
     def evaluate(bits: tuple[int, ...]) -> int:
-        if len(bits) != num_inputs or any(bit not in (0, 1) for bit in bits):
+        if len(bits) != num_inputs or any(
+            type(bit) not in (int, bool) or bit not in (0, 1) for bit in bits
+        ):
             raise ValueError("A Boolean assignment of the graph's size is required.")
         return int(all(not (bits[u] and bits[v]) for u, v in fixed_edges))
 
@@ -74,7 +76,7 @@ def residual_widths_by_subset(
     for assignment in range(1 << num_inputs):
         bits = tuple((assignment >> v) & 1 for v in range(num_inputs))
         output = function(bits)
-        if output not in (0, 1):
+        if type(output) not in (int, bool) or output not in (0, 1):
             raise ValueError("The function must return a Boolean value.")
         truth.append(int(output))
 
@@ -153,7 +155,7 @@ def optimal_order_from_subset_widths(
 
 def grid_edges(rows: int, columns: int) -> tuple[tuple[int, int], ...]:
     """Use row-major vertex indices for a rectangular nearest-neighbor grid."""
-    if not isinstance(rows, int) or not isinstance(columns, int) or rows < 1 or columns < 1:
+    if type(rows) is not int or type(columns) is not int or rows < 1 or columns < 1:
         raise ValueError("Grid dimensions must be positive.")
     edges = []
     for row in range(rows):

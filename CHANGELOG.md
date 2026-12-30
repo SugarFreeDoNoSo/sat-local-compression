@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Fixed incorrect conflict counts, answers and index bounds when a grid
+  selector occupies more than one byte. Added the twelve-format regression
+  and aligned the graph and diagram input checks.
+- Added an E03 CLI replay against all twelve CSV rows and the printed
+  side-64 table. The published counts and the 19 claim IDs are unchanged.
+  Explained the L05 word model, the boundary trace and prior results.
+- Check review ancestry and committed sources in CI. The research branch
+  builds and validates the PDF without uploading it or publishing a Release.
+  Independent mathematical review remains pending.
+
 - Refreshed the review request after gated integration of PR20/21/22: 17 claims,
   seven review units, 48 source fingerprints, and precise L02/P03 formal scope.
   Historical preparation evidence is retained separately from the accepted baseline.

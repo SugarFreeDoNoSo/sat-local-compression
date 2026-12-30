@@ -1,7 +1,10 @@
 \subsection{Exact residual signatures for the graph family}
 The same graph-selector representation also permits an exact description of
-every residual, rather than only a lower bound. The following is an elementary
-expository observation; no novelty or general-circuit consequence is claimed.
+every residual. After discarding isolated vertices, whose bits are irrelevant,
+and complementing the other input bits, the live signatures are
+exactly Razgon's traces~\cite{Razgon2021}, Definition~4 and Lemma~6.
+Here the layered convention also counts an identically false residual
+whenever a prefix is inconsistent.
 
 \begin{lemma}[Graph residual signatures \claimid{L04}]
 \label{lem:graph-signatures}

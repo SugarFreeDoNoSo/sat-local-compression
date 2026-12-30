@@ -76,7 +76,7 @@ class GraphOrderTests(unittest.TestCase):
         self.assertEqual(parity.subset_widths[-1], 2)
 
     def test_invalid_dimension_graph_or_output_is_rejected(self):
-        for num_inputs in (-1, 11, 1.5):
+        for num_inputs in (-1, 11, 1.5, True):
             with self.assertRaises(ValueError):
                 optimal_order(lambda bits: 0, num_inputs)
         for edges in (((0, 0),), ((0, 2),), ((0, 1), (1, 0)), ((0.5, 1),)):
@@ -88,6 +88,14 @@ class GraphOrderTests(unittest.TestCase):
             graph_predicate(2, ((0, 1),))((0,))
         with self.assertRaises(ValueError):
             grid_edges(0, 2)
+        with self.assertRaises(ValueError):
+            grid_edges(True, 2)
+        with self.assertRaises(ValueError):
+            graph_predicate(2, [(False, 1)])
+        with self.assertRaises(ValueError):
+            graph_predicate(1, [])((1.0,))
+        with self.assertRaises(ValueError):
+            optimal_order(lambda bits: 1.0, 1)
 
 
 if __name__ == "__main__":

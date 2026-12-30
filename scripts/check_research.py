@@ -4,6 +4,9 @@ from pathlib import Path
 import json
 import re
 
+if not __debug__:
+    raise SystemExit("Research checks require Python assertions. Disable -O and PYTHONOPTIMIZE.")
+
 ROOT = Path(__file__).resolve().parents[1]
 register = json.loads((ROOT / "research/claims.json").read_text(encoding="utf-8"))
 claims = register["claims"]

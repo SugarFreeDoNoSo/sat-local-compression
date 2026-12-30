@@ -4,12 +4,18 @@ The same grid predicate admits a different access model. Fix an
 receives one initial selector vector. Each later request supplies the
 index of exactly one selector to flip; the evaluator keeps its state
 and reports the new value of \(g_G\). In particular, the requests are
-not independently supplied full vectors.
+not independently supplied full vectors. Maintaining a count of unsatisfied
+clauses under variable flips is standard in local search
+\cite{Fukunaga2004}, Sections~2--3. Here each affected clause corresponds
+to an incident edge and the flip is supplied by the caller.
 
 \begin{lemma}[An exact incremental grid evaluator \claimid{L05}]
 \label{lem:grid-delta}
-In a word RAM with constant-time word division and enough bits per word
-to store a vertex index and an edge count, the evaluator can initialize in \(O(m)\) time and
+Consider a word RAM with \(w=\Theta(\log(m+2))\) bits per word,
+enough to address the packed array and hold an index and an edge
+count in individual words. Word division, shifts, Boolean operations
+and indexed loads and stores cost constant time.
+The evaluator can initialize in \(O(m)\) time and
 use \(O(m)\) bits of persistent state. Each supplied flip takes
 \(O(1)\) time and examines at most four incident edges.
 \end{lemma}
@@ -58,8 +64,10 @@ and decisions with early-exit scanning. Both scan baselines check horizontal
 edges before vertical edges on the same materialized vector. The first trace
 toggles selectors on one side of the grid bipartition. The second toggles
 a selector next to a pinned selected vertex near the end of the horizontal
-scan, interspersed with edits on the other parity; this creates and removes a
-conflict. The third starts with uniformly random selectors and flips
+scan. The other edits use the even parity. The answers repeat
+false, false, true, true. Multiple conflicts can coexist during a
+negative step. The third starts with uniformly random selectors and flips
 uniformly chosen indices. In that specific trace the early-exit scan saves
-checks by finding conflicts quickly. The counts do not measure latency,
+checks by finding conflicts quickly. Successive queries share a vector and need not be independent.
+The counts do not measure latency,
 memory usage, or performance on general SAT instances.

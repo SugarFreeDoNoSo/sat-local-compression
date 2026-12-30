@@ -1,6 +1,7 @@
 \section{A local-description model}
 \subsection{Inputs, tables, and evaluators}
-Fix a conventional explicit binary encoding of Boolean formulas.
+Fix an explicit binary formula encoding with polynomial-time parsing
+and a polynomial-time check of an assignment of polynomial length.
 Let \(\SAT(x)=1\) if \(x\) is a valid encoding of a satisfiable formula,
 and let \(\SAT(x)=0\) otherwise. For \(n\geq1\), the string
 \[
@@ -17,6 +18,10 @@ be encoded with constant program overhead and simulated with polynomial
 overhead in its time and input lengths. All interpretation and access costs
 are charged; \(U\) has no SAT oracle or uncharged computational primitive.
 The simulation polynomial may depend on the simulated algorithm.
+The program header and auxiliary data specify a single description
+before the query is chosen. Each invocation begins with fresh work
+tapes. The input heads start at the left and move by at most one
+cell per transition.
 
 \begin{definition}[Local description length]\label{def:local}
 For a total time bound \(t:\mathbb N\to\mathbb N\), set
@@ -57,9 +62,9 @@ for every \(n\), if no query-time bound is imposed.
 \begin{proof}
 A fixed procedure, supplied with \(n\), enumerates \(\bits^n\), rejects
 malformed encodings, decides each remaining SAT instance by exhaustive
-search, and writes the resulting table. A shortest self-delimiting
-program for \(n\), followed by a fixed interpreter for this procedure,
-proves the first inequality. The usual self-delimiting encoding of
+search, and writes the resulting table. A fixed prefix-free machine first
+simulates a self-delimiting program for \(n\), then executes that
+procedure. Optimality adds a constant to the program length. The usual self-delimiting encoding of
 an integer gives the asymptotic bound.
 For local access, a fixed exhaustive-search SAT program takes \(x\)
 directly as input. Its code does not depend on \(n\).

@@ -63,6 +63,35 @@ small fixed beta. See the [applicability audit](w04-transfer-audit.md) for the
 promise, resource contract, and explicit missing reduction. No transfer is
 established.
 
+## Additional primary sources for P05 and L05
+
+Kazuyoshi Hayase, [On Relationship Between a Monotone Function and the Set of its Prime Implicants in OBDD Size](https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/0950-1.pdf#page=6),
+RIMS Kokyuroku 950 (1996), pp. 1–7. Figure 2 and Lemmas 3.1–3.4
+on p. 6 already consider the complement of the independent-set
+predicate on the open square mesh, an arbitrary half-size prefix,
+and Fibonacci counts from disjoint paths. Complementing the final
+answer is a bijection of residuals. The argument there gives the same
+asymptotic scale in the side length as P05. Its constants come from
+a different extraction argument. That passage does not assert an exact
+minimum of the maximum layered width.
+
+Alex Fukunaga, [Efficient Implementations of SAT Local Search](https://www.satisfiability.org/SAT04/programme/106.pdf),
+SAT 2004, Sections 2 and 3, discusses maintaining the unsatisfied
+clauses and updating clauses containing the flipped variable.
+In L05 the workload supplies an index. The predicate being maintained
+is a fixed conjunction of negative binary clauses of degree at most four.
+This argument does not include the cost of choosing a search move.
+
+## Additional graph reference for L04
+
+Igor Razgon, [Classification of OBDD Size for Monotone 2-CNFs](https://doi.org/10.4230/LIPIcs.IPEC.2021.25),
+IPEC 2021, Definition 4 and Lemma 6, identifies the live residuals by
+unions of neighborhoods of independent sets. Discard irrelevant isolated
+vertices before using the paper's graph convention. Complement all remaining selectors
+when moving from his positive clauses to our negative ones. Add the single
+dead state for inconsistent prefixes under the layered convention.
+Definition 8 removes edges within the unread side for upper induced matchings.
+
 ## W06 metadata check — October 23, 2026
 
 The [publication preparation dossier](w06-publication-preparation.md) records
