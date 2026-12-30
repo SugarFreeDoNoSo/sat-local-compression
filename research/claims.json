@@ -92,7 +92,7 @@
     {
       "id": "R03", "status": "conditional-literature",
       "statement": "The specified conditional time-bounded chain rule characterizes P = NP under an additional hardness hypothesis.",
-      "scope": "Kabanets-Kolokolova revision 1; NP-hardness assumption is retained.",
+      "scope": "Kabanets-Kolokolova revision 1, Definition 3.2 and Theorem 7.6. NP-hardness for every large c and every polynomial tau. The polynomial time slack may depend on D.",
       "depends_on": [], "sources": ["KabanetsKolokolova2026"]
     },
     {
@@ -124,7 +124,8 @@
         "L03"
       ],
       "sources": [
-        "BovaSlivovsky2017"
+        "BovaSlivovsky2017",
+        "Hayase1996"
       ]
     },
     {
@@ -142,16 +143,16 @@
       "id": "L04", "label": "lem:graph-signatures", "status": "expository-proved",
       "statement": "For a finite simple graph and read set S, the exact residual width is the number of distinct unread-neighborhood unions of independent subsets of S, plus one if the induced read graph has an edge.",
       "scope": "Fixed graph-selector incidence SAT representation and deterministic layered fixed-order diagrams. Includes empty and full cuts and the graph on no vertices. Looplessness is essential to singleton-suffix separation. No novelty, formal verification, general-circuit lower bound, or conventional-SAT-encoding transfer is claimed.",
-      "depends_on": ["L02"], "sources": []
+      "depends_on": ["L02"], "sources": ["Razgon2021"]
     },
     {
       "id": "L05",
       "label": "lem:grid-delta",
       "status": "expository-proved",
       "statement": "For a fixed square grid, maintaining the number of selected edges gives an exact decision in O(1) time and at most four incident edge checks per explicitly supplied selector flip, after O(m) initialization and with O(m) persistent bits.",
-      "scope": "Stateful word RAM with constant-time word division, m selectors, and enough word bits for indices and counts; no full-snapshot, diagram-size, or general SAT claim.",
+      "scope": "Stateful word RAM with constant-time word operations including division, m selectors, and Theta(log(m+2)) word bits sufficient for indices and counts; no full-snapshot, diagram-size, or general SAT claim.",
       "depends_on": [],
-      "sources": []
+      "sources": ["Fukunaga2004"]
     },
     {
       "id": "E03",

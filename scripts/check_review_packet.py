@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "research/review-packet.json"
 DOCUMENT = "docs/independent-review-packet.md"
 SOURCE_PATTERNS = (
+    "Makefile", "scripts/check_research.py", "scripts/build_paper.py",
+    "scripts/check_tex_log.py", "tests/test_metadata_mode.py",
     "paper/*.tex", "paper/sections/*.tex", "paper/*.bib",
     "formal/*.lean", "formal/ResidualWidths/*.lean", "formal/*.toml",
     "formal/*.json", "formal/lean-toolchain", "lean-toolchain",

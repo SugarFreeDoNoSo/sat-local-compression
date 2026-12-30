@@ -4,7 +4,10 @@ must retain their models, time scales, promises, and hypotheses.
 
 Chapman and Williams \cite{ChapmanWilliams2015} characterize
 \(\NP\nsubseteq\Ppoly\) through natural properties designed against
-SAT-solving circuits with specified checking behavior.
+SAT-solving circuits. In their Theorem~1.1 a solver may miss positive
+instances, but every formula it accepts must be satisfiable. The property
+accepts the SAT slice at every length. Its usefulness requirement
+excludes the specified solvers at infinitely many lengths.
 This concerns a specialized class of solvers, not arbitrary
 properties separating SAT from arbitrary circuits. It is a
 literature direction, not a lower-bound method supplied here.
@@ -28,10 +31,17 @@ reduction.
 
 Kabanets and Kolokolova \cite{KabanetsKolokolova2026} characterize
 specified chain rules for time-bounded Kolmogorov complexity.
-The March 13, 2026 revision states a direct equivalence between a
-conditional chain rule with sublinear error and \(\PP=\NP\),
-\emph{assuming} NP-hardness of the stated
-\(\mathsf{GapMcK}^{t}\mathsf P\) problem.
+In the March 13, 2026 revision, Theorem~7.6 assumes NP-hardness of
+\(\mathsf{Gap}_{\tau,n/c}\mathsf{McK}^{t}\mathsf P\) for every large
+constant \(c>1\) and every polynomial \(\tau\), with the promise of
+Definition~3.2. Here \(n\) denotes the output string length and
+the proof allows randomized polynomial-time reductions.
+Under this assumption, \(\PP=\NP\) is equivalent to
+their conditional chain rule. For each \(D>1\) some polynomial \(p\)
+works for all numbers \(\ell\) of strings and all sufficiently large
+time bounds (at least polynomial in their total length \(L\) plus
+the condition length). The right-hand terms use time \(p(t)\) and
+the allowed loss is \(\ell O(\log t)+L/D\).
 It also gives unconditional characterizations involving other
 complexity assumptions. We neither remove the extra hypothesis nor
 identify their full-output conditional measure with local access.

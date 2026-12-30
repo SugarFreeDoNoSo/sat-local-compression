@@ -48,9 +48,11 @@ not labeled a coverage/packing certificate.
   the crossing graph alone is a matching, but the same-side edge 01 makes some
   prefixes dead. The true width is 7, not 8.
 - Unread-side endpoint edges also violate the stated whole-graph contract,
-  even when a numerical lower bound happens to survive.
+  although the singleton-suffix proof always survives that relaxation alone.
 
-These prevent an apparently harmless relaxation of the proof hypothesis.
+The first two examples obstruct dropping cross-edge or read-side checks.
+The third tests the particular schema. A one-sided certificate could allow
+unread-side endpoint edges, as in Bova and Slivovsky's Definition 16.
 
 ## Reproduce and scope
 

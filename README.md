@@ -54,6 +54,12 @@ program. Its finite data cover five named graphs with at most nine selector
 bits. See [the graph data guide](data/README.md) and
 [the W03 scope and verification note](docs/w03-restricted-model.md).
 
+The [grid update experiment](research/exploratory/grid_delta/README.md)
+uses a different model. After one initial scan, the evaluator receives
+the index to flip and checks at most four incident edges (L05).
+The three E03 workloads count examined edges, including cache setup.
+They supply no general latency comparison.
+
 ## Reproduce
 
 Requirements: Python 3.11 or later, Make, latexmk, pdfLaTeX, BibTeX, and the

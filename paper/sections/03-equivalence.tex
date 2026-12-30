@@ -18,7 +18,9 @@ Under the evaluator convention of Definition~\ref{def:local},
 \begin{proof}
 Suppose first that the right-hand side holds. For each \(n\geq n_0\),
 choose a witnessing description \(d_n\). Use \(d_n\) as advice and run
-the fixed evaluator \(U(d_n,x)\). Both advice length and time are
+the fixed evaluator \(U(d_n,x)\), enforcing a timeout after \(n^b\)
+simulated transitions even on incorrect advice. This clock has
+polynomial overhead. Both advice length and time are
 polynomial in \(n\). The finitely many smaller input lengths can be
 handled by a finite table in the deciding machine. Thus
 \(\SAT\in\Ppoly\).

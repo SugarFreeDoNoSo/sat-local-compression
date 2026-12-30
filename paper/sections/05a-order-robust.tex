@@ -3,8 +3,11 @@ Order robustness is possible in restricted representations without yielding
 general circuit lower bounds. Graph-CNF arguments of this kind are established
 in knowledge compilation; Bova and Slivovsky
 \cite{BovaSlivovsky2017}, Section~4, give substantially stronger
-exponential-size examples using expanders. We give an elementary grid example
-with a self-contained bound. No novelty is claimed.
+exponential-size examples using expanders. Hayase~\cite{Hayase1996},
+Figure~2 and Lemmas~3.1--3.4, analyzes the complement of this grid
+predicate at the middle layer for arbitrary orders. Complementing the
+answer preserves residual counts. Our proof gives a self-contained
+constant using an induced matching. No novelty is claimed.
 
 Let \(G=(V,E)\) be a fixed finite simple undirected graph with \(m=|V|\).
 For a selector string \(y\in\bits^V\), define
@@ -48,6 +51,10 @@ There are no edges between endpoints of different matching edges, so the
 resulting answer is 0 exactly when \(j\in A\), and likewise for \(A'\).
 The \(2^q\) read assignments therefore induce distinct residual functions.
 Lemma~\ref{lem:residual} gives the first assertion.
+Edges between unread endpoints would also be harmless for this
+singleton suffix. The one-sided condition is already present
+in Bova and Slivovsky~\cite{BovaSlivovsky2017}, Definition~16.
+Our certificates deliberately check the stronger whole-graph condition.
 
 For the second assertion, greedily select a remaining crossing edge
 \(\{u,v\}\) and delete every remaining crossing edge incident to
