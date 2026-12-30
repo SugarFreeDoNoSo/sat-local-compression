@@ -7,7 +7,7 @@ No reviewer has been selected or contacted by preparing it.
 
 ## Exact technical snapshot
 
-Source revision: [`cb9a8fa2ba593e8a802fe71e04c94fc3e5b11fc6`](https://github.com/SugarFreeDoNoSo/sat-local-compression/tree/cb9a8fa2ba593e8a802fe71e04c94fc3e5b11fc6).
+Source revision: [`856ac0297c3bcff4d5e060b52f6ac7de2392429a`](https://github.com/SugarFreeDoNoSo/sat-local-compression/tree/856ac0297c3bcff4d5e060b52f6ac7de2392429a).
 Use the source revision, not a moving branch or latest Release, when recording findings.
 Rebuild the PDF from this pinned source using the commands below. No existing
 Release or PDF identity is inferred from the commit SHA by this packet.
@@ -28,7 +28,8 @@ approval of the whole manuscript. Read the foundations before dependent claims.
 
 - Expository-proved means the repository supplies an expository argument, not
   independent review, a novelty claim, or a proof-assistant certificate.
-- Only **L02** and **P03** have separate Lean evidence. Their kernel-checked
+- A proof-in-review is a proposal awaiting independent human review.
+- The claims **L02**, **P03** and **D01** have separate Lean evidence. Their kernel-checked
   statements and manuscript correspondence must be assessed separately.
   P04, L03/P05, L04, L05, T01, and Q01 are not thereby formalized; neither is
   the surrounding formalization prose or the full SAT encoding infrastructure.
@@ -209,6 +210,24 @@ Questions:
 6. Does the W04 applicability audit preserve the YES <= s1 and strict NO > s2 promises, all parameter quantifiers and the eventual-YES obstruction, without treating a selector-width bound as a Gap-MCSP reduction?
 7. Does the revised R03 paragraph keep the quantifier order and time slack of Definition 3.2 and Theorem 7.6 of the cited revision?
 
+### 9. Persistent state after explicit flips (`xor-state`)
+
+- **D01** — `proof-in-review`; separate Lean evidence for D01; dependencies: none.
+
+Read:
+- [`paper/sections/05d-xor.tex`](../paper/sections/05d-xor.tex)
+- [`formal/ResidualWidths/Delta.lean`](../formal/ResidualWidths/Delta.lean)
+- [`formal/README.md`](../formal/README.md)
+- [`experiments/xor_periods.py`](../experiments/xor_periods.py)
+- [`tests/test_xor_periods.py`](../tests/test_xor_periods.py)
+- [`data/xor_periods.json`](../data/xor_periods.json)
+- [`docs/literature.md`](../docs/literature.md)
+
+Questions:
+1. Do the nonempty continuations separate exactly masks disagreeing on active coordinates, including all degenerate graphs?
+2. Is every input-dependent persistent bit charged, and is the time of decoding kept separate from the state count?
+3. Do the Lean list partition, all-prefix invariant and lower bound match these hypotheses? Check the one-way XOR and influence citations separately.
+
 ## Reproduce and return findings
 
 From a clean checkout of the revision containing this packet:
@@ -234,7 +253,7 @@ Use the [review checklist](review-checklist.md). A return record should include:
 - A scoped conclusion: sound under stated hypotheses, corrections required, or unresolved.
 
 Leave these fields unfilled until an actual review occurs. Agent audits, green
-CI, the Lean L02/P03 proofs, and a merged PR do not supply independent human review.
+CI, the Lean proofs, and a merged PR do not supply independent human review.
 A blocking foundation finding suspends the affected dependent assertions until
 resolved; retain unresolved findings rather than checking acceptance boxes.
 

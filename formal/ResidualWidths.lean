@@ -1,2 +1,3 @@
 import ResidualWidths.Diagram
 import ResidualWidths.Disjointness
+import ResidualWidths.Delta

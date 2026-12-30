@@ -12,7 +12,8 @@ register = json.loads((ROOT / "research/claims.json").read_text(encoding="utf-8"
 claims = register["claims"]
 ids = [c["id"] for c in claims]
 assert len(ids) == len(set(ids)), "Duplicate claim IDs."
-allowed = {"expository-proved", "conditional-literature", "open", "finite-experiment"}
+allowed = {"expository-proved", "conditional-literature", "open", "finite-experiment",
+           "proof-in-review"}
 tex = "\n".join(
     p.read_text(encoding="utf-8") for p in sorted((ROOT / "paper").rglob("*.tex"))
 )
@@ -53,7 +54,7 @@ for claim_id in ids:
     visit(claim_id, set())
 
 statements = re.findall(
-    r"\\begin\{(theorem|proposition|lemma|corollary|conjecture)\}"
+    r"\\begin\{(theorem|proposition|lemma|corollary|conjecture|proposal)\}"
     r"\[([\s\S]*?)\]\s*\\label\{([^}]+)\}",
     tex,
 )
@@ -64,12 +65,15 @@ for environment, title, label in statements:
     assert claim_id in by_id, f"Missing register entry: {claim_id}"
     assert by_id[claim_id]["label"] == label, f"Claim-label mismatch: {claim_id}"
     status = by_id[claim_id]["status"]
+    assert (environment == "proposal") == (status == "proof-in-review"), (
+        f"Proposal status mismatch: {claim_id}"
+    )
     assert (environment == "conjecture") == (status == "open"), (
         f"Conjecture status mismatch: {claim_id}"
     )
 
 statement_ids = {re.search(r"\\claimid\{([^}]+)\}", t).group(1) for _, t, _ in statements}
-expected = {c["id"] for c in claims if c["status"] in {"expository-proved", "open"}}
+expected = {c["id"] for c in claims if c["status"] in {"expository-proved", "open", "proof-in-review"}}
 assert statement_ids == expected, "Statement register and manuscript are out of sync."
 print(f"Research metadata verified: {len(claims)} claims, {len(bibkeys)} bibliography entries.")
 print("This is a consistency check, not mathematical proof verification.")

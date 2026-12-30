@@ -1,0 +1,65 @@
+{
+  "simple_graphs": [
+    {
+      "vertices": 0,
+      "graphs": 1,
+      "pairs": 1,
+      "periods": 1,
+      "distinct_rows": 1
+    },
+    {
+      "vertices": 1,
+      "graphs": 1,
+      "pairs": 2,
+      "periods": 2,
+      "distinct_rows": 1
+    },
+    {
+      "vertices": 2,
+      "graphs": 2,
+      "pairs": 8,
+      "periods": 5,
+      "distinct_rows": 5
+    },
+    {
+      "vertices": 3,
+      "graphs": 8,
+      "pairs": 64,
+      "periods": 18,
+      "distinct_rows": 45
+    },
+    {
+      "vertices": 4,
+      "graphs": 64,
+      "pairs": 1024,
+      "periods": 113,
+      "distinct_rows": 809
+    },
+    {
+      "vertices": 5,
+      "graphs": 1024,
+      "pairs": 32768,
+      "periods": 1450,
+      "distinct_rows": 28217
+    },
+    {
+      "vertices": 6,
+      "graphs": 32768,
+      "pairs": 2097152,
+      "periods": 40069,
+      "distinct_rows": 1914733
+    }
+  ],
+  "through_five": {
+    "graphs": 1100,
+    "pairs": 33867,
+    "periods": 1589,
+    "distinct_rows": 29078
+  },
+  "through_six": {
+    "graphs": 33868,
+    "pairs": 2131019,
+    "periods": 41658,
+    "distinct_rows": 1943811
+  }
+}

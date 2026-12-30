@@ -8,7 +8,7 @@ State the problem this change addresses and list affected claim IDs.
 - Hypotheses and quantifiers:
 - Proof dependencies or precise source locations:
 - Counterexamples and remaining limitations:
-- Status: expository proof / conditional literature / open / finite experiment
+- Status: expository proof / conditional literature / open / finite experiment / proof in review
 
 ## Validation
 

@@ -38,3 +38,14 @@ Check without rewriting: `python3 experiments/graph_order_widths.py --check`.
 Tests compare the minimax optimizer against an independent all-permutations
 oracle on selected functions of at most five bits, and compare graph semantics
 with exhaustive SAT witnesses for all simple graphs of at most four vertices.
+
+## D01 finite controls
+
+Run `python3 experiments/xor_periods.py --check` to compare
+[xor_periods.json](xor_periods.json) against a fresh enumeration. Without
+the flag the script regenerates the file. Each labelled simple graph on
+zero through six vertices has its complete truth table and XOR rows checked.
+Counts of periods and distinct rows sum over graphs. The totals through
+five vertices give a smaller cross-check. The test suite also executes
+common distinguishing lists for every pair of inputs through four vertices.
+These finite results do not establish the assertion for arbitrary graphs.

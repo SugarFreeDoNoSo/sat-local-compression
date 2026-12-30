@@ -199,7 +199,7 @@ class ReviewPacketTests(unittest.TestCase):
 
     def test_formal_evidence_is_labeled_by_claim(self):
         document = render(self.packet, self.register)
-        for claim_id in ("L02", "P03"):
+        for claim_id in ("L02", "P03", "D01"):
             line = next(line for line in document.splitlines() if line.startswith(f"- **{claim_id}**"))
             self.assertIn(f"separate Lean evidence for {claim_id}", line)
         line = next(line for line in document.splitlines() if line.startswith("- **L04**"))

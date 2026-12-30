@@ -7,6 +7,7 @@ check: test
 	$(PYTHON) experiments/obdd_residuals.py --check
 	$(PYTHON) experiments/graph_order_widths.py --check
 	$(PYTHON) experiments/matching_certificates.py --check
+	$(PYTHON) experiments/xor_periods.py --check
 test:
 	$(PYTHON) -m unittest discover -s tests -v
 	$(PYTHON) -m unittest discover -s research/exploratory/grid_delta -v
@@ -15,6 +16,7 @@ experiments:
 	$(PYTHON) experiments/graph_order_widths.py
 	$(PYTHON) experiments/matching_certificates.py
 	$(PYTHON) research/exploratory/grid_delta/grid_delta.py --write
+	$(PYTHON) experiments/xor_periods.py
 pdf:
 	$(PYTHON) scripts/build_paper.py
 formal:

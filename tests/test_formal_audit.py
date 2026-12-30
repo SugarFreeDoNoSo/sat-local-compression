@@ -27,6 +27,11 @@ class FormalAuditTests(unittest.TestCase):
         self.assertEqual(len(declarations), len(set(declarations)))
         self.assertEqual(set(declarations), THEOREMS)
         self.assertIn("ResidualWidths.grouped_width_characterization", THEOREMS)
+        self.assertIn("Delta.minimum_persistent_bits", THEOREMS)
+        module = Path(__file__).resolve().parents[1] / "formal/ResidualWidths/Delta.lean"
+        proofs = re.findall(r"^theorem (\w+)", module.read_text(), re.M)
+        self.assertEqual({"Delta." + name for name in proofs},
+                         {name for name in THEOREMS if name.startswith("Delta.")})
 
     def test_missing_or_duplicate_declaration_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "Missing declarations"):
