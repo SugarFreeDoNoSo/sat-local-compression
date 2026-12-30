@@ -26,7 +26,7 @@ def residual_widths(
 ) -> tuple[int, ...]:
     """Minimum layered widths, including the initial and terminal layers."""
     count = len(order)
-    if sorted(order) != list(range(count)):
+    if any(type(v) is not int for v in order) or sorted(order) != list(range(count)):
         raise ValueError("The order must be a permutation of the input positions.")
     truth = bytearray()
     for ordered_bits in product((0, 1), repeat=count):
@@ -34,7 +34,7 @@ def residual_widths(
         for position, bit in zip(order, ordered_bits):
             assignment[position] = bit
         output = function(tuple(assignment))
-        if output not in (0, 1):
+        if type(output) not in (int, bool) or output not in (0, 1):
             raise ValueError("The function must return a Boolean value.")
         truth.append(output)
     widths = []

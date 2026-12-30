@@ -73,6 +73,8 @@ class CachedGrid:
 
 
 def run(r, edits, seed, scenario):
+    if type(r) is not int or r < 1 or type(edits) is not int or edits < 0:
+        raise ValueError("expected a positive side and a nonnegative edit count")
     rng = random.Random(seed)
     if scenario == "random":
         bits = bytearray(rng.randrange(2) for _ in range(r * r))

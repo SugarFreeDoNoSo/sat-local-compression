@@ -106,6 +106,14 @@ class GridDeltaTests(unittest.TestCase):
                     checked += 1
         self.assertEqual(checked, 55296)
 
+    def test_run_arguments_and_degenerate_side(self):
+        for r, edits in ((0, 2), (-2, 2), (1, -1), (True, 2)):
+            with self.assertRaises(ValueError):
+                run(r, edits, 0, "random")
+        stats = run(1, 5, 123, "boundary")
+        self.assertEqual((stats["accepted"], stats["ties"], stats["cache_total_edges"]),
+                         (5, 5, 0))
+
     def test_workload_accounting(self):
         for name in ("independent", "boundary", "random"):
             stats = run(8, 40, 20261130, name)

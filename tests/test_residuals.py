@@ -52,6 +52,11 @@ class ResidualTests(unittest.TestCase):
             residual_widths(lambda bits: 0, (0, 0))
         with self.assertRaises(ValueError):
             residual_widths(lambda bits: 0, (1, 2))
+        for order in ((False,), (0.0,)):
+            with self.assertRaises(ValueError):
+                residual_widths(lambda bits: 0, order)
+        with self.assertRaises(ValueError):
+            residual_widths(lambda bits: 1.0, (0,))
 
 
 if __name__ == "__main__":
