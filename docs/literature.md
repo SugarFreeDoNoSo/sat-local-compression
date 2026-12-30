@@ -153,3 +153,19 @@ argument and the matching argument are supplied in the appendix.
 These comparisons do not establish novelty. Finite-horizon automata,
 induced random subgraphs, strip transfers, and bounds for stochastic
 matching quantities merit further literature review before submission.
+
+## One additional bit with recoding
+
+[Hagerup, An Optimal Choice Dictionary](https://arxiv.org/pdf/1711.00808#page=2),
+Theorem 1.2, gives an externally sized choice dictionary with one extra bit.
+Sections 3 and 4.1 explain matching across a barrier and storing its position.
+[Katoh and Goto, In-Place Initializable Arrays](https://arxiv.org/abs/1709.08900)
+develop related one-extra-bit representations for a different operation set.
+
+S01 adapts the barrier. A good segment can contain nonzero selectors and
+its prefix must be encoded and recovered. Several partners may change on
+one flip. Arbitrary-input initialization takes linear time. Neither source
+is cited as a theorem about this grid predicate. Review the packing, bounded
+set rewrite and RAM model independently. The lower bound here uses the
+number of accepting memories under one fixed flip and the D01 bijection.
+No priority claim is made.

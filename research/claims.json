@@ -228,6 +228,31 @@
         ],
         "scope": "Comparison of the cover increments given four optimum values. No formalization of the concentration, strip transfer, certificate checker or numerical interval."
       }
+    },
+    {
+      "id": "S01",
+      "label": "prop:packed",
+      "status": "proof-in-review",
+      "statement": "A proposed m + 1 logical-bit representation supports constant-time explicit square-grid flips and witnesses. Any fixed word-probe bound requires at least one extra bit for sufficiently large sides.",
+      "scope": "Square side r >= 2 externally known. Arbitrary initial mask, deterministic online answers after every flip. Word length 64 ceil(log2(m + 1)), stated word operations, constant disposable scratch words, inaccessible padding, unrestricted recoding and linear initialization. No Python time bound or fixed-position cache claim.",
+      "depends_on": [
+        "D01",
+        "D02"
+      ],
+      "sources": [
+        "Hagerup2017",
+        "KatohGoto2017"
+      ],
+      "partial_evidence": {
+        "assistant": "Lean 4.35.0",
+        "source": "formal/ResidualWidths/Probe.lean",
+        "theorems": [
+          "Probe.dyadic",
+          "Probe.volume_bound",
+          "Probe.odd_full"
+        ],
+        "scope": "Only the decision-tree arithmetic. The RAM argument, grid packing, proof of the invariant and simulator are outside the verified scope."
+      }
     }
   ]
 }
