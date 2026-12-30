@@ -7,7 +7,7 @@ No reviewer has been selected or contacted by preparing it.
 
 ## Exact technical snapshot
 
-Source revision: [`319f443481f17adbaa65d6da207526b79712a637`](https://github.com/SugarFreeDoNoSo/sat-local-compression/tree/319f443481f17adbaa65d6da207526b79712a637).
+Source revision: [`5f270a66ff1c01ebe439585fd9dc1496cdbe8cb8`](https://github.com/SugarFreeDoNoSo/sat-local-compression/tree/5f270a66ff1c01ebe439585fd9dc1496cdbe8cb8).
 Use the source revision, not a moving branch or latest Release, when recording findings.
 Rebuild the PDF from this pinned source using the commands below. No existing
 Release or PDF identity is inferred from the commit SHA by this packet.
