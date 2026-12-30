@@ -199,6 +199,74 @@ THEOREMS.update(
         "with_reject",
     )
 )
+THEOREMS.update(
+    "OrderedCut." + name
+    for name in (
+        "clause_iff",
+        "selector_semantics",
+        "read_assignment",
+        "left_full",
+        "right_full",
+        "join_left",
+        "join_right",
+        "interpretation",
+        "supported",
+        "residual_iff",
+        "count_congr",
+        "word_count",
+        "exact_ordered",
+        "rectangle_count",
+        "count_at",
+        "dominates",
+        "ordered_profile",
+        "attained",
+    )
+)
+THEOREMS.update(
+    "FirstLine." + name
+    for name in (
+        "first_step",
+        "started",
+        "many_mixed",
+        "all_mixed",
+        "line_edge",
+        "unique_col",
+        "step_bound",
+        "lower",
+        "nonsquare",
+    )
+)
+THEOREMS.update(
+    "GridSweep." + name
+    for name in (
+        "latest",
+        "later",
+        "shift",
+        "visible",
+        "transfers",
+        "spell_sparse",
+        "spell_agree",
+        "code_mem",
+        "code_sound",
+        "sizes",
+        "covered",
+        "sorted",
+        "once",
+        "sweep_at",
+        "upper",
+        "sharp",
+    )
+)
+THEOREMS.update(
+    "TwoSquare." + name
+    for name in (
+        "covers",
+        "closed",
+        "correct",
+        "size",
+        "sharp",
+    )
+)
 
 
 def parse_audit(output, expected=THEOREMS):
@@ -270,6 +338,8 @@ def main():
     report = {"claims": ["L02", "P03", "D01"],
               "partial_evidence": {"D02": "Horizon", "D03": "Marginal", "S01": "Probe",
                                    "L04": "CutReview", "G01": "Square", "G02": "GridCut"},
+              "ordered_evidence": {"L04": ["OrderedCut"], "G02": ["OrderedCut"],
+                                   "G01": ["FirstLine", "GridSweep", "TwoSquare"]},
               "lean": version, "theorem_axioms": found,
               "allowed_axioms": sorted(ALLOWED_AXIOMS)}
     (logs / "verification.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

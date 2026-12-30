@@ -38,8 +38,13 @@ class FormalAuditTests(unittest.TestCase):
         self.assertIn("CutProfile.from_anchor", THEOREMS)
         self.assertIn("GridCut.all_cuts", THEOREMS)
         self.assertIn("GridCut.with_reject", THEOREMS)
+        for name in ("OrderedCut.read_assignment", "OrderedCut.exact_ordered",
+                     "OrderedCut.ordered_profile", "OrderedCut.attained", "FirstLine.nonsquare",
+                     "GridSweep.upper", "GridSweep.sharp", "TwoSquare.sharp"):
+            self.assertIn(name, THEOREMS)
         for name in ("Delta", "Horizon", "Marginal", "Probe",
-                     "CutReview", "FibWidth", "Square", "CutProfile", "GridCut"):
+                     "CutReview", "FibWidth", "Square", "CutProfile", "GridCut",
+                     "OrderedCut", "FirstLine", "GridSweep", "TwoSquare"):
             module = Path(__file__).resolve().parents[1] / "formal" / "ResidualWidths" / f"{name}.lean"
             proofs = re.findall(r"^theorem (\w+)", module.read_text(), re.M)
             self.assertEqual({f"{name}.{theorem}" for theorem in proofs},

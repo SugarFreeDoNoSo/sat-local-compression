@@ -9,3 +9,7 @@ import ResidualWidths.FibWidth
 import ResidualWidths.Square
 import ResidualWidths.CutProfile
 import ResidualWidths.GridCut
+import ResidualWidths.OrderedCut
+import ResidualWidths.FirstLine
+import ResidualWidths.GridSweep
+import ResidualWidths.TwoSquare
