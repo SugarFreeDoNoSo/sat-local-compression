@@ -1,15 +1,16 @@
 {
   "schema_version": 1,
   "kind": "review-request",
-  "source_revision": "cb9a8fa2ba593e8a802fe71e04c94fc3e5b11fc6",
+  "source_revision": "856ac0297c3bcff4d5e060b52f6ac7de2392429a",
   "source_sha256": {
-    "Makefile": "f14f80315b17be8702caf159f4761be7052781bc91a6dae1d2a94daea4c2fa62",
+    "Makefile": "f4cb53875ffa0d8d94124fb9f58e90c10d28c182aa65f43b64367d1e24f2870b",
     "data/graph_order_widths.csv": "04556ff46692c128335a293bb6bc4dac7d383ec7337441840ad4f69e85ce8cd4",
     "data/graph_order_widths.tex": "2c2f023e2880bb2ed4ea3d38a2ba9e3ccfc11448562267c303b0cbb701866b51",
     "data/matching_certificates.json": "4b1e6a6b9f646eb281d4c56bf47c372bb10c6a5482a476d7fdbc4d4f0b754811",
     "data/obdd_widths.csv": "4fa7693bf923b5bd831d703f17835a54d942b9b2856d84c62314bc2d7cd00fb9",
     "data/obdd_widths.tex": "465e4a5a7d77b847817878ff6c17fcdea279e625e2cbecb07105c797114031a5",
-    "docs/literature.md": "536bec4a286481405a2fa04156d822b69fc8e0ff1fb451d1dceaae0df0d3a9a8",
+    "data/xor_periods.json": "0714b1c741e58daf7d6f4cdfdb5393cbbd961e7b8ee38aa2ee72fe2ea9bd7f92",
+    "docs/literature.md": "98194e1fd59b1654d60dc9578b5285c6863404e38d6543c8fc5f0124e99b04ff",
     "docs/w01-evaluator-audit.md": "75bb6c4093e5f0f75e5a5ed8b73a67ba398886a77cbd09d80c7bcf986c1f8fdb",
     "docs/w02-kt-comparison.md": "aea05c910715820f7490be862fa183d6bf3b87aa44e804ea6c2a551c7da0430d",
     "docs/w03-restricted-model.md": "2f76d3913e4e7c71d2d703abe996a150e33200332a7d525d9689c24f7b26ae34",
@@ -21,9 +22,11 @@
     "experiments/graph_signatures.py": "2dc14726ccbfd81df1910e63ba37bb6aa1d0788ad5adfe0d353603615efde163",
     "experiments/matching_certificates.py": "e4f359eeef02b3db3a0691d0fb46d52cc7ee57191b2651fa20b8319530973689",
     "experiments/obdd_residuals.py": "e95f3b4a081f40ca5e5e8cad650021122eebe82f3b3e27da4286490519bb38e6",
-    "formal/AxiomAudit.lean": "df69bbb0d01ebf1bdbea1df0a691d01546d9b2cd080ec33b0f91eb832b2a6821",
-    "formal/README.md": "be20585810bdaca0eb409d342d79e92121c2c6f7987cde529b9adc2b5889d0fe",
-    "formal/ResidualWidths.lean": "85b277e5dfbfd67d1f8eb1ffa4ef7972f4bb435c708b57d63c909074fc666e50",
+    "experiments/xor_periods.py": "e41be9a053740b0380314c1dba9467cbd92c8c9f76dee31110519eff0409d7e0",
+    "formal/AxiomAudit.lean": "18abf832be39907a1ec16149f7c3d67b486e599d829d8970043ae33a1540cb93",
+    "formal/README.md": "0ca7bc8e5fab8d29bfa2b911f148826bb9447fdb6f2da969be6b03e1b04a4837",
+    "formal/ResidualWidths.lean": "71e4383ccc17f935a4ff8cd7a6fe4f60980adb48697bd071086f06cfba0886c1",
+    "formal/ResidualWidths/Delta.lean": "dc5cec13d5cd4fce3efecc05a64ddd9430c850a678437990486c9c32b8c133da",
     "formal/ResidualWidths/Diagram.lean": "904ed2f0307f8474fb3ec315434b0a4357fc881086982f609c3318d79e676e1e",
     "formal/ResidualWidths/Disjointness.lean": "43a9fcd036fabd3a8f1d882454434d285c982f6278ab88d656369e82bff37462",
     "formal/ResidualWidths/FiniteImage.lean": "791ad487aed2834d94191216448be04b9f1f5a3c0c10cc8e9d7234c4427f77e5",
@@ -32,10 +35,10 @@
     "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "formal/toolchain.json": "e00e1cda2fdb236ef20f15df340e626d0187f86c7ebc04457ef67ffd56a18c75",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "paper/macros.tex": "0893d6385b00440902df927cfffd2435109c9b83017cfcfdde6210d5ef9232e9",
-    "paper/main.tex": "c03a10ff84944b9ebf760ee4e075a4a01034759199327041c9369b5f8a632093",
-    "paper/references.bib": "ef1ef911a2c958aecd1210880f338cd6147a0e4030be9880c79319698eb90623",
-    "paper/sections/01-scope.tex": "157dbb70a341c358e226b4e484c17f7d0ecca473532ddde7b34feae254f15780",
+    "paper/macros.tex": "154bc0904b5e7cbcc2576b678de48e88ae03918c1eb18d9f7b5bd0c6a0fb12ca",
+    "paper/main.tex": "21025b7bbd9c5de799cd0b17ab80dd227d234bbf27f8c7967bccd86e7c5893bb",
+    "paper/references.bib": "77ecfa196fd1c36b02fc5f854f3e8ec9be5c07a57b63acd6366de59d859e20ec",
+    "paper/sections/01-scope.tex": "6e060f228605e702eeaacb4539f61ee08ef225e248dfe80cb880ae22628c585d",
     "paper/sections/02-model.tex": "74c19bf977b2e6bd6cf2cf49480713eacaef58dcc2eb059bf8554044eec3a7f2",
     "paper/sections/03-equivalence.tex": "c67792e390ef9620e7763c9ab229bc5a487c6f2d2418462692194200a91a895e",
     "paper/sections/04-obstructions.tex": "ba2f0bc0826dc6edce4320112ddd2dc09e1cb298a5891cff562d7837a63b6262",
@@ -43,24 +46,26 @@
     "paper/sections/05a-order-robust.tex": "4e49d69efd38c3f01c9a638200b5f75d982e8c27ac764cad601fbdafaa53d273",
     "paper/sections/05b-graph-signatures.tex": "54475dca4f3c059141b618047b532eb87ee25a61f93b9f98a60983d11290a06f",
     "paper/sections/05c-grid-delta.tex": "7e9bd5c17c442cc6be540651d1ef6cfe8388a4a9c9b6247a11a0554ca9a6b829",
+    "paper/sections/05d-xor.tex": "9200d061368755cef5bc58a86846de00c505c423b3649d9081890fbe1ebf5e4a",
     "paper/sections/06-research.tex": "1cbc81455f832797dabebf29eb2c24a0336f928e8f0ed3ee478aaaa9eafe72ed",
-    "paper/sections/07-reproducibility.tex": "f657409e68e2f0c8bbd20daa214bf91455e4ad7209c21193099aa7df85e71271",
-    "research/claims.json": "e82892f8bad63bbffecb3b90462cca4ee5ba7ab135d17b0c3efa9935b720038d",
+    "paper/sections/07-reproducibility.tex": "22a8185e985dada082d1ec47d352c34d09b635ea96ef2da815aa7e7cd8e267c7",
+    "research/claims.json": "1e6ee56fb69521db6f4283d118e0492a63a3a3a04d98ff06dcfe734baab9e76b",
     "research/exploratory/grid_delta/README.md": "d5587e6202d0c0e26ec5e7194ed9bccd89b16111bc6e720d9acddfd16e92ebda",
     "research/exploratory/grid_delta/grid_delta.py": "26637ffc21b7982abf6b5fbd66ea1b1b66a901ab46ea91d485664032cc539662",
     "research/exploratory/grid_delta/results.csv": "36fd2e020ed12976aaaa368075524674a5a610e33cf907e622a36c0bed7a24c0",
     "research/exploratory/grid_delta/test_grid_delta.py": "482e2312f86ad03571c8555d79a9443d93b421ad9ccdcdac69447e84c7b08420",
     "scripts/build_paper.py": "fb5e95b79dfbd128deca0878b32a9055d1878c8278120189eed60c12be14dbac",
-    "scripts/check_formal.py": "c7af2974137278a168feb0472479e4d03398058e69d440b8a7ca85e9fdfd946a",
-    "scripts/check_research.py": "6137d6a57f8c0870e9bde28738cea8556fb4c6d24c7a5eee00d78fbbadd09430",
+    "scripts/check_formal.py": "4a55e0d2b3069d1e24acc9124c0a28bd4cbda192fd1e852291d5b8f0bbcd544c",
+    "scripts/check_research.py": "950dd45127e8af3d87c12327c53a69253148b2919676d671dc33d6ea40569eb7",
     "scripts/check_tex_log.py": "39cf23cc679cc8ab3113cfa798ae25b360b66991058f4e5bf023c67a9ee2210c",
     "scripts/setup_lean.py": "9d0b7f235e26dc3358ca60264e4b8221b0cd2f3bba5082f0cee74f80032904ac",
-    "tests/test_formal_audit.py": "5fb84b3ee9239bba890ba9f66cff463e33dff2c93ece16e6a4c3b6b7cc197b38",
+    "tests/test_formal_audit.py": "76c52a89ccb60f81fd767b7b4dc1d39c1df92213264ffe86ef3ecb60db0ff92e",
     "tests/test_graph_orders.py": "52aeed664cee29dc951e6494f64743c7198ca366579a9df7cbbfbda479818236",
     "tests/test_graph_signatures.py": "d19016140f8077f3429c24ecd995192c9d7aa583d2860fced7e588cb5cb30563",
     "tests/test_matching_certificates.py": "8bea238b22c6e1d7ee444ba6be7540f6abf0ab7eec2eddfd0a256b4af32c7b35",
-    "tests/test_metadata_mode.py": "6e00c8158b4d62c49c24b6efc73d9cbe30e74ce75c1668b743c566aa8b148190",
-    "tests/test_residuals.py": "30a31f3320004575aa435d8ab52e32ad93cf3c111bcd6f3941479f444798abf4"
+    "tests/test_metadata_mode.py": "76fc81109e6d2d7cf4859701ec36b2dcc3165969633ba3e558dd33b7ad9509ae",
+    "tests/test_residuals.py": "30a31f3320004575aa435d8ab52e32ad93cf3c111bcd6f3941479f444798abf4",
+    "tests/test_xor_periods.py": "d2a80640af1c5480cc8d0a2b4bcac0402ddf6391a2a4ca42865ddd7bfe80d090"
   },
   "review_units": [
     {
@@ -250,6 +255,27 @@
         "Which primary sources and versions were actually inspected in this review? Record unverified bibliography or novelty questions explicitly, not as endorsements.",
         "Does the W04 applicability audit preserve the YES <= s1 and strict NO > s2 promises, all parameter quantifiers and the eventual-YES obstruction, without treating a selector-width bound as a Gap-MCSP reduction?",
         "Does the revised R03 paragraph keep the quantifier order and time slack of Definition 3.2 and Theorem 7.6 of the cited revision?"
+      ]
+    },
+    {
+      "id": "xor-state",
+      "title": "Persistent state after explicit flips",
+      "claim_ids": [
+        "D01"
+      ],
+      "sources": [
+        "paper/sections/05d-xor.tex",
+        "formal/ResidualWidths/Delta.lean",
+        "formal/README.md",
+        "experiments/xor_periods.py",
+        "tests/test_xor_periods.py",
+        "data/xor_periods.json",
+        "docs/literature.md"
+      ],
+      "questions": [
+        "Do the nonempty continuations separate exactly masks disagreeing on active coordinates, including all degenerate graphs?",
+        "Is every input-dependent persistent bit charged, and is the time of decoding kept separate from the state count?",
+        "Do the Lean list partition, all-prefix invariant and lower bound match these hypotheses? Check the one-way XOR and influence citations separately."
       ]
     }
   ]
