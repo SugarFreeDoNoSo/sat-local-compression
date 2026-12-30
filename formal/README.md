@@ -1,9 +1,10 @@
-# L02 and P03: residual widths and grouped disjointness
+# Lean evidence for L02, P03 and D01
 
 This project formalizes both directions of manuscript Lemma L02
 (`lem:residual`) and the exact midpoint-width statement of Proposition P03
 (`prop:grouped`) in Lean **4.35.0**, using its bundled `Std` library.
-There are no external Lake packages or Mathlib dependency.
+D01 adds the information-theoretic state minimum for explicit flips, with
+the correspondence under review. The project uses no external Lake packages.
 
 ## Reproduce
 
@@ -154,10 +155,35 @@ Wave 09 local validation on October 23, 2026: the pinned compiler verified
 P03 and its L02 dependency with **27 audited theorem closures**. The nine new
 closures cover the P03 predicates, correspondence, injectivity, exact count, and
 width characterization. The earlier 18-closure report above is historical.
-`build/formal/verification.json` now lists `claims: ["L02", "P03"]` explicitly.
+That historical report covers L02 and P03.
 
-This is formal verification of **L02 and P03 only**. It does not formalize T01,
-P04, the graph/grid lower bounds, or any open SAT lower-bound target, and does
-not fulfill W01's independent human-review criterion. Claim statuses retain
-their existing research categories; separate evidence fields record these
-formalizations. The correspondence prose still requires mathematical review.
+## D01 and the exact scope of the stream model
+
+[Delta.lean](ResidualWidths/Delta.lean) adds 18 audited declarations to the
+previous 27. The report in `build/formal/verification.json` identifies L02,
+P03 and D01. D01 remains a proof under review. The agent-assisted Lean proof
+does not count as independent review of the manuscript.
+
+All the following names are in namespace `Delta`. The graph is symmetric
+and loopless. The lists A and I together enumerate the vertices once, with A
+exactly the vertices that have a neighbor. This permits an empty enumeration.
+Vertex equality is decidable. Truth is expressed by propositions.
+
+| Step | Declaration and contract |
+| --- | --- |
+| Periods | `period_iff` identifies the translations preserving every answer. |
+| Reachability | `reach` gives a nonempty list of length at most max(2,m) when a vertex exists. A double flip represents the zero shift. |
+| Lower bound | `Device` may answer the last query from the whole continuation. `equal_save`, `state_count` and `bit_bound` use exactness for all such lists up to max(2,m). A witness of disagreement provides the vertex needed by `reach`. |
+| Upper bound | `compact_step` and `online_invariant` show that a step operating on the saved word produces the new active word. `online_exact` proves correctness after every nonempty prefix. |
+| Minimum | `minimum_persistent_bits` realizes m − i and excludes every smaller fixed length, charging the initial and every later word. |
+
+No empty-list answer is assumed. The lower bound permits arbitrary state
+decoders, including a whole-list decoder. Any deterministic online machine
+induces one by folding its transition function. A finite state alphabet of at
+most 2^b elements can always be relabeled by words of length b.
+
+The graph, ordering of active coordinates and output rule are fixed. The
+formal definition uses mathematical functions and carries no RAM time bound.
+It does not cover input-dependent external storage, randomized answers, the
+L05 implementation, or a constant-time recoding. No T01, P04, grid width
+or general SAT lower bound follows. W01 still requires human review.
