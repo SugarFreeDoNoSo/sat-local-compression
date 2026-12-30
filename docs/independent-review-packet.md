@@ -7,7 +7,7 @@ No reviewer has been selected or contacted by preparing it.
 
 ## Exact technical snapshot
 
-Source revision: [`50aa30a441086ab07f8f3eaa508589727875a6e3`](https://github.com/SugarFreeDoNoSo/sat-local-compression/tree/50aa30a441086ab07f8f3eaa508589727875a6e3).
+Source revision: [`cb9a8fa2ba593e8a802fe71e04c94fc3e5b11fc6`](https://github.com/SugarFreeDoNoSo/sat-local-compression/tree/cb9a8fa2ba593e8a802fe71e04c94fc3e5b11fc6).
 Use the source revision, not a moving branch or latest Release, when recording findings.
 Rebuild the PDF from this pinned source using the commands below. No existing
 Release or PDF identity is inferred from the commit SHA by this packet.
@@ -63,6 +63,7 @@ Questions:
 2. Is one description/advice string used for all queries of a fixed length, and are headers, malformed inputs, constants, and the finite exceptional lengths handled?
 3. Does C01 retain every fixed pair of polynomial exponents and infinitely many failing lengths, rather than eventual failure? Is the absent converse from P != NP explicit?
 4. Does P01 use only decidability, without accidentally promising efficient decoding? Are the W02 indexed KT, sequential L, and full-output measures distinguished under their actual overheads?
+5. Does the W02 comparison state a single compiled oracle for all input queries as an explicit compiler convention?
 
 ### 2. Counting and self-reduction limitations (`obstructions`)
 
@@ -113,6 +114,8 @@ Read:
 - [`data/matching_certificates.json`](../data/matching_certificates.json)
 - [`tests/test_matching_certificates.py`](../tests/test_matching_certificates.py)
 - [`docs/wave-08-matching-certificates.md`](../docs/wave-08-matching-certificates.md)
+- [`docs/literature.md`](../docs/literature.md)
+- [`paper/references.bib`](../paper/references.bib)
 
 Questions:
 1. Does the induced matching live in the whole graph, excluding same-side as well as cross-side endpoint edges? Does each greedy selection delete at most 2 Delta^2 crossing edges?
@@ -121,6 +124,7 @@ Questions:
 4. Does the certificate checker validate distinct oriented crossing endpoints and inducedness in the whole graph, including both same-side endpoint edge sets?
 5. Are the certified 2^q distinct prefix residuals and distinguishing suffix witnesses confined to the supplied graph and cut? Does a true packing inequality remain distinct from an actual coverage certificate, including Delta = 0?
 6. Is the finite certificate cap of 256 vertices distinguished from the ten-selector exact signature cap, and from the unbounded manuscript theorem?
+7. Does Hayase's half-layer argument apply by complementing the grid predicate? Which constant and proof are supplied here?
 
 ### 5. Exact graph residual signatures in the fixed selector representation (`graph-signatures`)
 
@@ -138,6 +142,7 @@ Questions:
 2. For two different live signatures, does a singleton suffix separate them, with looplessness retained explicitly? Does a dead residual exist exactly when the read-induced graph contains an edge?
 3. Are the empty cut, full cut, edgeless graph and zero-vertex graph handled? Does the implementation distinguish live mask zero from None, reject invalid graphs, and avoid duplicate-neighborhood overcounting?
 4. Does the separate truth-table oracle validate all reported finite cases and optimal orders without substituting for the proof? Are O(3^m) subset visits, integer bit costs and the ten-selector cap stated without a polynomial-time SAT or general-circuit claim?
+5. Is the live portion correctly attributed to Razgon, Definition 4 and Lemma 6, with the dead residual accounted for separately?
 
 ### 6. Exact finite experiments, not asymptotic proofs (`finite-experiments`)
 
@@ -151,6 +156,9 @@ Read:
 - [`data/graph_order_widths.csv`](../data/graph_order_widths.csv)
 - [`tests/test_residuals.py`](../tests/test_residuals.py)
 - [`tests/test_graph_orders.py`](../tests/test_graph_orders.py)
+- [`Makefile`](../Makefile)
+- [`scripts/check_research.py`](../scripts/check_research.py)
+- [`tests/test_metadata_mode.py`](../tests/test_metadata_mode.py)
 
 Questions:
 1. Do the declared domains remain 1 <= m <= 7 for E01 and the five named graphs with at most nine selectors for E02, with boundary layers counted?
@@ -169,10 +177,15 @@ Read:
 - [`research/exploratory/grid_delta/grid_delta.py`](../research/exploratory/grid_delta/grid_delta.py)
 - [`research/exploratory/grid_delta/test_grid_delta.py`](../research/exploratory/grid_delta/test_grid_delta.py)
 - [`research/exploratory/grid_delta/results.csv`](../research/exploratory/grid_delta/results.csv)
+- [`docs/literature.md`](../docs/literature.md)
+- [`paper/references.bib`](../paper/references.bib)
 
 Questions:
 1. Does the counter invariant use the old bit and exactly the incident edges? Are initialization, persistent memory, word division, and the explicit edit separately accounted for?
 2. Do all three traces compare like-for-like edge checks, count cache setup, and avoid drawing a runtime or general SAT inference?
+3. Does the constructor snapshot logical elements, including multi-byte typed buffers, and does the CLI reproduce all 12 rows and the three displayed projections?
+4. Which clause-count maintenance costs are covered by the prior local-search implementation work? Is the cost of choosing an edit outside this model?
+5. Does the replay check all recorded fields and the printed table, refuse non-default writes and exercise all 55,296 three-by-three storage cases?
 
 ### 8. Conditional literature and missing transfer (`conditional-literature`)
 
@@ -194,6 +207,7 @@ Questions:
 4. Does R03 retain the exact NP-hardness hypothesis and chain-rule convention from the cited revision, without identifying its full-output measure with local access?
 5. Which primary sources and versions were actually inspected in this review? Record unverified bibliography or novelty questions explicitly, not as endorsements.
 6. Does the W04 applicability audit preserve the YES <= s1 and strict NO > s2 promises, all parameter quantifiers and the eventual-YES obstruction, without treating a selector-width bound as a Gap-MCSP reduction?
+7. Does the revised R03 paragraph keep the quantifier order and time slack of Definition 3.2 and Theorem 7.6 of the cited revision?
 
 ## Reproduce and return findings
 

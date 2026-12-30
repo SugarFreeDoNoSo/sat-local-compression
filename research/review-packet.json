@@ -1,25 +1,26 @@
 {
   "schema_version": 1,
   "kind": "review-request",
-  "source_revision": "50aa30a441086ab07f8f3eaa508589727875a6e3",
+  "source_revision": "cb9a8fa2ba593e8a802fe71e04c94fc3e5b11fc6",
   "source_sha256": {
+    "Makefile": "f14f80315b17be8702caf159f4761be7052781bc91a6dae1d2a94daea4c2fa62",
     "data/graph_order_widths.csv": "04556ff46692c128335a293bb6bc4dac7d383ec7337441840ad4f69e85ce8cd4",
     "data/graph_order_widths.tex": "2c2f023e2880bb2ed4ea3d38a2ba9e3ccfc11448562267c303b0cbb701866b51",
     "data/matching_certificates.json": "4b1e6a6b9f646eb281d4c56bf47c372bb10c6a5482a476d7fdbc4d4f0b754811",
     "data/obdd_widths.csv": "4fa7693bf923b5bd831d703f17835a54d942b9b2856d84c62314bc2d7cd00fb9",
     "data/obdd_widths.tex": "465e4a5a7d77b847817878ff6c17fcdea279e625e2cbecb07105c797114031a5",
-    "docs/literature.md": "c3ba70a81d5a7a84d2224ce55ea4221f4732ec74f3d41ffeb04c774c2cf6c6fa",
+    "docs/literature.md": "536bec4a286481405a2fa04156d822b69fc8e0ff1fb451d1dceaae0df0d3a9a8",
     "docs/w01-evaluator-audit.md": "75bb6c4093e5f0f75e5a5ed8b73a67ba398886a77cbd09d80c7bcf986c1f8fdb",
-    "docs/w02-kt-comparison.md": "2652d64c02e06942640347a07c28fa96caf3e7dca9f61c15267ec2595fa4bb7b",
+    "docs/w02-kt-comparison.md": "aea05c910715820f7490be862fa183d6bf3b87aa44e804ea6c2a551c7da0430d",
     "docs/w03-restricted-model.md": "2f76d3913e4e7c71d2d703abe996a150e33200332a7d525d9689c24f7b26ae34",
     "docs/w04-transfer-audit.md": "4ffbdd6b3073f7e57eca64e6743ba17f711ea1d1cd5b32b62f43ba1a2481c40e",
     "docs/wave-07-graph-signatures.md": "2af0a6280215b2d94a44bf05d4c9004da3d807b3477d59ce24f580bc8ad9cc5b",
-    "docs/wave-08-matching-certificates.md": "4535bc878ca40c58b93dac8360001c77ed6a8e668d83dbc28b8273d460c6c74f",
+    "docs/wave-08-matching-certificates.md": "b7e45a0eb3b4b201f54b4512fc25ddc2bbcc4aa8bb2b5050829c116aab1a5430",
     "experiments/__init__.py": "ca11b2c3b12df900b344f9ed5886b28407beae5f965d1a34ef8ed243939f4d97",
-    "experiments/graph_order_widths.py": "044fbc44a7a77e38fef38cc327b73b52700895d1adb8f3d29fe4768fca85c730",
+    "experiments/graph_order_widths.py": "af08b668931f2cc8bec572ea0cc579e5c964b0271845b038fbe680ae9badefd6",
     "experiments/graph_signatures.py": "2dc14726ccbfd81df1910e63ba37bb6aa1d0788ad5adfe0d353603615efde163",
     "experiments/matching_certificates.py": "e4f359eeef02b3db3a0691d0fb46d52cc7ee57191b2651fa20b8319530973689",
-    "experiments/obdd_residuals.py": "819408c28ae9c4b5a368acec79218148567f94636de44068131e64391205d52a",
+    "experiments/obdd_residuals.py": "e95f3b4a081f40ca5e5e8cad650021122eebe82f3b3e27da4286490519bb38e6",
     "formal/AxiomAudit.lean": "df69bbb0d01ebf1bdbea1df0a691d01546d9b2cd080ec33b0f91eb832b2a6821",
     "formal/README.md": "be20585810bdaca0eb409d342d79e92121c2c6f7987cde529b9adc2b5889d0fe",
     "formal/ResidualWidths.lean": "85b277e5dfbfd67d1f8eb1ffa4ef7972f4bb435c708b57d63c909074fc666e50",
@@ -33,29 +34,33 @@
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "paper/macros.tex": "0893d6385b00440902df927cfffd2435109c9b83017cfcfdde6210d5ef9232e9",
     "paper/main.tex": "c03a10ff84944b9ebf760ee4e075a4a01034759199327041c9369b5f8a632093",
-    "paper/references.bib": "d4a07333c72825860d89f021f64ebaa206aa8b81ce3f6931afd89daf535617f7",
+    "paper/references.bib": "ef1ef911a2c958aecd1210880f338cd6147a0e4030be9880c79319698eb90623",
     "paper/sections/01-scope.tex": "157dbb70a341c358e226b4e484c17f7d0ecca473532ddde7b34feae254f15780",
-    "paper/sections/02-model.tex": "adc33e985862a2667afb84f23e9e6abcd447ee91297444ae5a6d78e4caf32a95",
-    "paper/sections/03-equivalence.tex": "645b7164e0ae3d156d5cb9e56358a21a0d29470a219896c07c299fa1037558a1",
-    "paper/sections/04-obstructions.tex": "8c800310c2155e87e3c4f5e119856ab0e2012969a81f8269120ae9f18f5ffe7c",
+    "paper/sections/02-model.tex": "74c19bf977b2e6bd6cf2cf49480713eacaef58dcc2eb059bf8554044eec3a7f2",
+    "paper/sections/03-equivalence.tex": "c67792e390ef9620e7763c9ab229bc5a487c6f2d2418462692194200a91a895e",
+    "paper/sections/04-obstructions.tex": "ba2f0bc0826dc6edce4320112ddd2dc09e1cb298a5891cff562d7837a63b6262",
     "paper/sections/05-restricted.tex": "d3a186dd4b6eb84cd4d9790bd8afa13703563bfe96e72bd4a12987f6b7d9a2c0",
-    "paper/sections/05a-order-robust.tex": "73ec28493a204b2fe6006caaedab66db16cb9268e92bc4e7cc8d2cd9db5c181d",
-    "paper/sections/05b-graph-signatures.tex": "7825499906ae333b94bdd5f02709161cc48868e94047b98f7d45293938702919",
-    "paper/sections/05c-grid-delta.tex": "03cb20cc9f0c2bcca589c4211c0aa8b15aba8e1812f7765b66f6bc8ed0e254f4",
-    "paper/sections/06-research.tex": "52808837926adef58e94846e21ca5871419379d615b25f5560ece7a585c21caa",
-    "paper/sections/07-reproducibility.tex": "b5431a85459e714249ff78b005d4268cee3c3dec5a47868ccc4e1701a1741238",
-    "research/claims.json": "94be41c487423f629d61940b07e66d54ef40262cb595b6fc059427a9d400ff7f",
-    "research/exploratory/grid_delta/README.md": "f448fd9a4bd0492cdb8a56e4f6b3d1c7eb048a77c05ab0f794e330cb484975e1",
-    "research/exploratory/grid_delta/grid_delta.py": "828c23eb51f737e0fd71fbc3485aa1f775e168f8e413dd4d841792d1ce37c41b",
+    "paper/sections/05a-order-robust.tex": "4e49d69efd38c3f01c9a638200b5f75d982e8c27ac764cad601fbdafaa53d273",
+    "paper/sections/05b-graph-signatures.tex": "54475dca4f3c059141b618047b532eb87ee25a61f93b9f98a60983d11290a06f",
+    "paper/sections/05c-grid-delta.tex": "7e9bd5c17c442cc6be540651d1ef6cfe8388a4a9c9b6247a11a0554ca9a6b829",
+    "paper/sections/06-research.tex": "1cbc81455f832797dabebf29eb2c24a0336f928e8f0ed3ee478aaaa9eafe72ed",
+    "paper/sections/07-reproducibility.tex": "f657409e68e2f0c8bbd20daa214bf91455e4ad7209c21193099aa7df85e71271",
+    "research/claims.json": "e82892f8bad63bbffecb3b90462cca4ee5ba7ab135d17b0c3efa9935b720038d",
+    "research/exploratory/grid_delta/README.md": "d5587e6202d0c0e26ec5e7194ed9bccd89b16111bc6e720d9acddfd16e92ebda",
+    "research/exploratory/grid_delta/grid_delta.py": "26637ffc21b7982abf6b5fbd66ea1b1b66a901ab46ea91d485664032cc539662",
     "research/exploratory/grid_delta/results.csv": "36fd2e020ed12976aaaa368075524674a5a610e33cf907e622a36c0bed7a24c0",
-    "research/exploratory/grid_delta/test_grid_delta.py": "2f70b4b9280ad24b1a57918b3c8f6bdf84efe3e9122e6b462ed05eab50c20700",
+    "research/exploratory/grid_delta/test_grid_delta.py": "482e2312f86ad03571c8555d79a9443d93b421ad9ccdcdac69447e84c7b08420",
+    "scripts/build_paper.py": "fb5e95b79dfbd128deca0878b32a9055d1878c8278120189eed60c12be14dbac",
     "scripts/check_formal.py": "c7af2974137278a168feb0472479e4d03398058e69d440b8a7ca85e9fdfd946a",
+    "scripts/check_research.py": "6137d6a57f8c0870e9bde28738cea8556fb4c6d24c7a5eee00d78fbbadd09430",
+    "scripts/check_tex_log.py": "39cf23cc679cc8ab3113cfa798ae25b360b66991058f4e5bf023c67a9ee2210c",
     "scripts/setup_lean.py": "9d0b7f235e26dc3358ca60264e4b8221b0cd2f3bba5082f0cee74f80032904ac",
     "tests/test_formal_audit.py": "5fb84b3ee9239bba890ba9f66cff463e33dff2c93ece16e6a4c3b6b7cc197b38",
-    "tests/test_graph_orders.py": "84b684b54793f9ec17882646deda0b18c6d0878c0324d1864b89d4a724f32c90",
+    "tests/test_graph_orders.py": "52aeed664cee29dc951e6494f64743c7198ca366579a9df7cbbfbda479818236",
     "tests/test_graph_signatures.py": "d19016140f8077f3429c24ecd995192c9d7aa583d2860fced7e588cb5cb30563",
     "tests/test_matching_certificates.py": "8bea238b22c6e1d7ee444ba6be7540f6abf0ab7eec2eddfd0a256b4af32c7b35",
-    "tests/test_residuals.py": "cf2499c5dfdc222c0f27ecad3b61d066e791bd378e058c084494b98c0431f8c8"
+    "tests/test_metadata_mode.py": "6e00c8158b4d62c49c24b6efc73d9cbe30e74ce75c1668b743c566aa8b148190",
+    "tests/test_residuals.py": "30a31f3320004575aa435d8ab52e32ad93cf3c111bcd6f3941479f444798abf4"
   },
   "review_units": [
     {
@@ -78,7 +83,8 @@
         "Does the charged deterministic multitape model admit the exact efficient simulation needed for both T01 directions, without free description access?",
         "Is one description/advice string used for all queries of a fixed length, and are headers, malformed inputs, constants, and the finite exceptional lengths handled?",
         "Does C01 retain every fixed pair of polynomial exponents and infinitely many failing lengths, rather than eventual failure? Is the absent converse from P != NP explicit?",
-        "Does P01 use only decidability, without accidentally promising efficient decoding? Are the W02 indexed KT, sequential L, and full-output measures distinguished under their actual overheads?"
+        "Does P01 use only decidability, without accidentally promising efficient decoding? Are the W02 indexed KT, sequential L, and full-output measures distinguished under their actual overheads?",
+        "Does the W02 comparison state a single compiled oracle for all input queries as an explicit compiler convention?"
       ]
     },
     {
@@ -137,7 +143,9 @@
         "experiments/matching_certificates.py",
         "data/matching_certificates.json",
         "tests/test_matching_certificates.py",
-        "docs/wave-08-matching-certificates.md"
+        "docs/wave-08-matching-certificates.md",
+        "docs/literature.md",
+        "paper/references.bib"
       ],
       "questions": [
         "Does the induced matching live in the whole graph, excluding same-side as well as cross-side endpoint edges? Does each greedy selection delete at most 2 Delta^2 crossing edges?",
@@ -145,7 +153,8 @@
         "Are selector length m = r^2, conventional formula length n, and full-table length N = 2^n kept separate? Is the linear general-circuit upper bound preserved, with no width-preserving encoding transfer claimed?",
         "Does the certificate checker validate distinct oriented crossing endpoints and inducedness in the whole graph, including both same-side endpoint edge sets?",
         "Are the certified 2^q distinct prefix residuals and distinguishing suffix witnesses confined to the supplied graph and cut? Does a true packing inequality remain distinct from an actual coverage certificate, including Delta = 0?",
-        "Is the finite certificate cap of 256 vertices distinguished from the ten-selector exact signature cap, and from the unbounded manuscript theorem?"
+        "Is the finite certificate cap of 256 vertices distinguished from the ten-selector exact signature cap, and from the unbounded manuscript theorem?",
+        "Does Hayase's half-layer argument apply by complementing the grid predicate? Which constant and proof are supplied here?"
       ]
     },
     {
@@ -165,7 +174,8 @@
         "Do independent read prefixes produce exactly their unread-neighborhood unions, and does the empty unread assignment separate every live residual from the single dead residual?",
         "For two different live signatures, does a singleton suffix separate them, with looplessness retained explicitly? Does a dead residual exist exactly when the read-induced graph contains an edge?",
         "Are the empty cut, full cut, edgeless graph and zero-vertex graph handled? Does the implementation distinguish live mask zero from None, reject invalid graphs, and avoid duplicate-neighborhood overcounting?",
-        "Does the separate truth-table oracle validate all reported finite cases and optimal orders without substituting for the proof? Are O(3^m) subset visits, integer bit costs and the ten-selector cap stated without a polynomial-time SAT or general-circuit claim?"
+        "Does the separate truth-table oracle validate all reported finite cases and optimal orders without substituting for the proof? Are O(3^m) subset visits, integer bit costs and the ten-selector cap stated without a polynomial-time SAT or general-circuit claim?",
+        "Is the live portion correctly attributed to Razgon, Definition 4 and Lemma 6, with the dead residual accounted for separately?"
       ]
     },
     {
@@ -181,7 +191,10 @@
         "data/obdd_widths.csv",
         "data/graph_order_widths.csv",
         "tests/test_residuals.py",
-        "tests/test_graph_orders.py"
+        "tests/test_graph_orders.py",
+        "Makefile",
+        "scripts/check_research.py",
+        "tests/test_metadata_mode.py"
       ],
       "questions": [
         "Do the declared domains remain 1 <= m <= 7 for E01 and the five named graphs with at most nine selectors for E02, with boundary layers counted?",
@@ -202,11 +215,16 @@
         "research/exploratory/grid_delta/README.md",
         "research/exploratory/grid_delta/grid_delta.py",
         "research/exploratory/grid_delta/test_grid_delta.py",
-        "research/exploratory/grid_delta/results.csv"
+        "research/exploratory/grid_delta/results.csv",
+        "docs/literature.md",
+        "paper/references.bib"
       ],
       "questions": [
         "Does the counter invariant use the old bit and exactly the incident edges? Are initialization, persistent memory, word division, and the explicit edit separately accounted for?",
-        "Do all three traces compare like-for-like edge checks, count cache setup, and avoid drawing a runtime or general SAT inference?"
+        "Do all three traces compare like-for-like edge checks, count cache setup, and avoid drawing a runtime or general SAT inference?",
+        "Does the constructor snapshot logical elements, including multi-byte typed buffers, and does the CLI reproduce all 12 rows and the three displayed projections?",
+        "Which clause-count maintenance costs are covered by the prior local-search implementation work? Is the cost of choosing an edit outside this model?",
+        "Does the replay check all recorded fields and the printed table, refuse non-default writes and exercise all 55,296 three-by-three storage cases?"
       ]
     },
     {
@@ -230,7 +248,8 @@
         "What concrete reduction, source/target promises and resource transformations would connect a proved source result to R02? None is currently supplied; do not treat the grid bound as that missing step.",
         "Does R03 retain the exact NP-hardness hypothesis and chain-rule convention from the cited revision, without identifying its full-output measure with local access?",
         "Which primary sources and versions were actually inspected in this review? Record unverified bibliography or novelty questions explicitly, not as endorsements.",
-        "Does the W04 applicability audit preserve the YES <= s1 and strict NO > s2 promises, all parameter quantifiers and the eventual-YES obstruction, without treating a selector-width bound as a Gap-MCSP reduction?"
+        "Does the W04 applicability audit preserve the YES <= s1 and strict NO > s2 promises, all parameter quantifiers and the eventual-YES obstruction, without treating a selector-width bound as a Gap-MCSP reduction?",
+        "Does the revised R03 paragraph keep the quantifier order and time slack of Definition 3.2 and Theorem 7.6 of the cited revision?"
       ]
     }
   ]
