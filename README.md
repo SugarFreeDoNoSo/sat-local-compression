@@ -3,7 +3,8 @@
 An English-language mathematical research workspace for studying the trade-off
 between description length and exact local evaluation time for SAT truth tables.
 
-**Status: working draft v0.1.1.** The manuscript is expository.
+**Unreleased research draft based on v0.1.1.** The main exposition is
+accompanied by proposals under review.
 It does not prove P != NP or a new general circuit lower bound.
 Independent mathematical review is pending.
 
@@ -22,7 +23,7 @@ Independent mathematical review is pending.
   the minimum logical memory for explicit flips.
 - [Contribution rules](CONTRIBUTING.md) and [review checklist](docs/review-checklist.md).
 - [Independent-review request](docs/independent-review-packet.md): pinned source
-  snapshot, all 20 claims, scope-specific questions, and a findings-return guide.
+  snapshot, all 22 claims, scope-specific questions, and a findings-return guide.
   Preparation is not independent human review.
 - [Publication plan](PUBLICATION.md) and [citation metadata](CITATION.cff).
 - [Publication preparation](docs/w06-publication-preparation.md): contribution
@@ -67,9 +68,16 @@ require one logical bit per nonisolated vertex when all state is charged.
 The upper bound may rescan. See the [formal contract](formal/README.md)
 and [antecedents](docs/literature.md). No priority claim is intended.
 
+The [bounded-flip appendix](paper/sections/08-horizons.tex) contains D02
+and D03, both **proofs under review**. It distinguishes full logical
+memory from separation of every pair and presents proposed numerical
+bounds. See [the certificate protocol](research/exploratory/grid_horizons/README.md)
+and [partial formal coverage](formal/README.md).
+
 ## Reproduce
 
-Requirements: Python 3.11 or later, Make, latexmk, pdfLaTeX, BibTeX, and the
+Requirements include Python 3.11 or later, Make, GNU C++17 on Linux,
+latexmk, pdfLaTeX, BibTeX and the
 LaTeX packages listed in [toolchain notes](docs/toolchain.md).
 No third-party Python packages are required.
 The full verification also requires pinned Lean 4.35.0 (bundled `Std`, no
@@ -79,14 +87,15 @@ On Ubuntu/Debian:
 
 ```sh
 sudo apt-get install latexmk texlive-latex-extra texlive-fonts-recommended lmodern
-sudo apt-get install zstd
+sudo apt-get install zstd g++
 python3 scripts/setup_lean.py
 ```
 
 From the repository root:
 
 ```sh
-make check       # experiments, tests, claim/reference integrity
+make check       # tests, metadata and experiments including full strip checks
+make horizons    # just the D02/D03 replay, about 1 GiB RAM recommended
 python3 scripts/check_review_packet.py --verify-git  # requires the source commit in Git
 make pdf         # build/paper/main.pdf
 make formal LAKE="$PWD/build/lean/lean-4.35.0-linux/bin/lake"
@@ -95,7 +104,7 @@ make experiments # regenerate the committed finite tables
 ```
 
 GitHub Actions runs the research checks, checks the pinned Git source, verifies
-L02, P03 and D01 in Lean, and compiles the manuscript on every pull request and on
+L02, P03, D01 and selected D02/D03 lemmas in Lean, and compiles the manuscript on every pull request and on
 pushes to `main` or `work/grid-delta-exploration`. Only a push or manual run on
 `main` can upload the PDF. After all three jobs succeed on `main`, it also publishes
 `main.pdf` in a [GitHub Release](https://github.com/SugarFreeDoNoSo/sat-local-compression/releases)

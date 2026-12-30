@@ -182,6 +182,52 @@
         "command": "make formal LAKE=/path/to/pinned/lake",
         "scope": "Minimum fixed-length Boolean words after all prefixes. The decoder lower bound covers whole continuations. No RAM cost, general SAT transfer or human review."
       }
+    },
+    {
+      "id": "D02",
+      "label": "prop:horizons",
+      "status": "proof-in-review",
+      "statement": "The h-row count is the exact clockless state minimum. On isolate-free graphs the median cover size bounds the first full-bit horizon B within max(2, maximum degree). Rectangular grids have pair-separation threshold ceil(m/2).",
+      "scope": "Fixed finite simple graph, arbitrary masks, deterministic exact outputs after every explicit flip up to a fixed cap. No table-size or time limit. Thresholds assume m >= 2 without isolates. Both grid sides are at least two. Review pending.",
+      "depends_on": [
+        "D01"
+      ],
+      "sources": [
+        "Moore1956"
+      ],
+      "partial_evidence": {
+        "assistant": "Lean 4.35.0",
+        "source": "formal/ResidualWidths/Horizon.lean",
+        "theorems": [
+          "Horizon.clockless_exact",
+          "Horizon.row_lower",
+          "Horizon.median_window",
+          "Horizon.cover_iff"
+        ],
+        "scope": "Row construction, distance and median lemmas given enumerations. No rectangle tiling, or inference to a RAM implementation."
+      }
+    },
+    {
+      "id": "D03",
+      "label": "prop:strip-density",
+      "status": "proof-in-review",
+      "statement": "Proposed bounds for the common limiting density of B and mean occupied cover size are [1793586917,1794557874] / 8589934592. A separate finite-height calculation gives 820 <= B_64 <= 884.",
+      "scope": "Square grids with free boundaries and independent fair bits for counting. All-input exactness remains mandatory. The numerical statements depend on the strip reduction and integer programs under review. No novelty claim.",
+      "depends_on": [
+        "D02"
+      ],
+      "sources": [
+        "Steele1986",
+        "Bhola2022"
+      ],
+      "partial_evidence": {
+        "assistant": "Lean 4.35.0",
+        "source": "formal/ResidualWidths/Marginal.lean",
+        "theorems": [
+          "Marginal.marginal"
+        ],
+        "scope": "Comparison of the cover increments given four optimum values. No formalization of the concentration, strip transfer, certificate checker or numerical interval."
+      }
     }
   ]
 }

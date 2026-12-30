@@ -66,3 +66,40 @@ and eight, including the boundary columns. The infinite-strip limit cannot
 be substituted for that finite calculation. The two mean bounds in
 `expected/finite-strips.json` are rational strings. The square root is rounded
 up to one millionth before converting the median bounds to integers.
+
+## Additional diagnostics and their derivations
+
+The weaker line `two_group_lower` checks an alternative exposure. Add
+each column in two groups, color zero first and color one second. With k
+previous interior columns, the first group's lower and upper increments
+per row are P_k − U_k and Q_k − U_k. The second group's are
+U_(k+1) − Q_k and U_(k+1) − P_k. Apply the same marginal comparison as
+in D03, dropping the opposite color for a lower bound and the same color
+for an upper bound. Add endpoints with outward rounding. The sharper
+comparison in D03 avoids this intermediate two-group subtraction.
+
+For the additional coarse finite bounds in `columns.json`, write m = r².
+Tiling a larger square by r×r blocks leaves at most two crossing edges
+per unit of side per block. Each crossing edge is occupied with probability
+1/4 and one endpoint suffices. Take multiples of r and pass to the limit.
+Thus αm − r/2 ≤ Eτ ≤ αm. The mean increments in D03 have conditional
+exponential moment at most cosh(t/2) ≤ exp(t²/8), by the power series.
+Iteration and Markov with t = 4z/m bound either tail at distance z by
+exp(−2z²/m). With z = 3r/5 this is strictly below 1/2, since the first
+four terms of exp(18/25) already exceed 2. Therefore the lower median
+falls between αm − 11r/10 and αm + 3r/5. D02 gives the reported
+integers. The main finite interval uses the stronger height-specific
+calculation.
+
+Two finite checks in `horizons.py` have additional elementary explanations.
+A level-i mask admits at least i deletions to level i−1, by deleting any
+member of a minimum cover. A level-(i−1) mask has at most m−i+1 zero
+positions. Counting these pairs explains the histogram inequality. For
+a grid with both sides at least two, an independent mask S has one-step
+accepting set V minus its open neighborhood N(S). It contains S, has
+at least two elements and cannot equal an edge. For a singleton S this
+uses the absence of universal vertices. A conflicting mask accepts
+precisely on vertices common to all its occupied edges. Those sets are
+the empty set, any singleton, or both endpoints of an edge, realized
+by disjoint edges, an induced three-vertex path and one edge respectively.
+This explains the one-step distinct-row check.

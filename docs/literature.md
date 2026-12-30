@@ -130,3 +130,26 @@ supplies an online realization and a concrete distinguishing continuation.
 The dimension argument requires monotonicity for the inference from
 relevance. Parity on two or more bits depends on every coordinate but has
 only two distinct rows. D01 is presented as a consequence under review.
+
+## Bounded flip sequences and diluted lattices
+
+D02 concerns a single transducer correct up to a fixed horizon from every
+initial mask. [Moore (1956), p. 136](https://www.cs.cmu.edu/~cdm/resources/Moore1956-gedanken-experiments.pdf#page=9)
+describes distinguishability by experiments. Here the first observable
+output follows the first input. A different continuation may be used for
+each pair. Reset access, one preset word identifying all states and adaptive
+identification of an unknown initial state are different tasks. The appendix
+proves the time-independent representative construction directly.
+
+For D03, [Bhola et al. (2022)](https://arxiv.org/abs/2007.04974)
+analyze maximum matchings of site-diluted bipartite lattices, with emphasis
+on the Dulmage–Mendelsohn decomposition. We use the matching size on the
+whole occupied subgraph, independent fair occupancy and free boundaries.
+The comparison is background. No numerical interval is imported from them.
+[Steele (1986)](https://doi.org/10.1214/aos/1176349952) is a reference
+for the nonsymmetric Efron–Stein variance bound. The binary variance
+argument and the matching argument are supplied in the appendix.
+
+These comparisons do not establish novelty. Finite-horizon automata,
+induced random subgraphs, strip transfers, and bounds for stochastic
+matching quantities merit further literature review before submission.
