@@ -131,7 +131,21 @@ def output(h, k, lo, hi):
     )
 
 
+def check_one_column():
+    """At width one both exterior leaves may face the same interior site."""
+    # Phase one has two such permitted positions for like-colored boundaries.
+    # Only one of the eight equally likely three-bit rows is available.
+    available = sum(x and not left and not right for left, x, right in product(range(2), repeat=3))
+    assert F(available, 8) == F(1, 8)
+    table, _ = strips(1)
+    assert table[2, 1, 0] == F(7, 16)
+    for h in (2, 4, 6):
+        for color in (-1, 0, 1):
+            assert direct(h, 1, color) == table[h, 1, color]
+
+
 def main():
+    check_one_column()
     data = {}
     states = []
     for width in range(2, 9):
