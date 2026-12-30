@@ -1,8 +1,8 @@
 """Compare D02/D03 printed numbers with the replayed small files."""
 
 import json
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from scripts.check_formal import THEOREMS
 
@@ -37,6 +37,9 @@ class HorizonPrintTests(unittest.TestCase):
             self.assertLessEqual(set(evidence["theorems"]), THEOREMS)
 
     def test_strip_rows_and_subtraction(self):
+        self.assertIn(r"\(k\ge2\)interiorcolumns", self.tex)
+        self.assertIn(r"\(2^{-(1+j)}\)", self.tex)
+        self.assertIn(r"\(1/8\)inthatphase", self.tex)
         data = {}
         for line in read("sandwich.txt").splitlines():
             rec = fields(line)

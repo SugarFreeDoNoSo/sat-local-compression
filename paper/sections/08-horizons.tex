@@ -185,7 +185,7 @@ Adding \(v\) to the first side costs weakly less in cover size
 after adding other first-side sites or removing second-side sites.
 The same holds for a group by adding it in a fixed order.
 
-Use strips of even height \(n\), with \(k\) full interior columns
+Use strips of positive even height \(n\), with \(k\ge2\) interior columns
 and a single exterior column at each end. A specified exterior
 color allows just the sites of that checkerboard color. A star
 allows none. All allowed sites are independently occupied with
@@ -224,9 +224,11 @@ along even squares gives
 Each occupied exterior site is a leaf or is isolated. Some maximum
 independent set contains every such site, by replacing an interior
 neighbor with its exterior leaves. An interior site is now available
-when occupied and unblocked. These events are independent, with
-probability \(1/4\) at sites facing a permitted exterior leaf and
-\(1/2\) elsewhere. The cover value equals the original interior
+when occupied and unblocked. Different sites depend on disjoint
+occupancy bits. A site facing \(j\) permitted exterior positions has
+availability \(2^{-(1+j)}\). Here \(j=0,1\) because the two boundary
+columns are distinct. With \(k=1\) both leaves can face the same site,
+giving \(1/8\) in that phase. The cover value equals the original interior
 occupancy minus the maximum available interior independent count.
 
 A state \(s\) stores, for each horizontally independent row mask \(p\),
