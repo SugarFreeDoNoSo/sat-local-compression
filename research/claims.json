@@ -158,7 +158,21 @@
           "CutReview.signature_iff",
           "CutReview.graph_count"
         ],
-        "scope": "Exact count on disjoint graph carriers, given all prefix masks. The conversion to a fixed-order selector input and to its incidence encoding remains a manuscript step."
+        "scope": "The exact count includes a reachable dead predicate. The ordered extension covers fixed graph clauses and ordered selector words. No parser for conventional SAT encodings is assumed.",
+        "ordered_sources": [
+          {
+            "source": "formal/ResidualWidths/OrderedCut.lean",
+            "theorems": [
+              "OrderedCut.clause_iff",
+              "OrderedCut.selector_semantics",
+              "OrderedCut.read_assignment",
+              "OrderedCut.interpretation",
+              "OrderedCut.residual_iff",
+              "OrderedCut.word_count",
+              "OrderedCut.exact_ordered"
+            ]
+          }
+        ]
       }
     },
     {
@@ -292,7 +306,36 @@
           "Square.compatibility_bound",
           "Square.core_bound"
         ],
-        "scope": "Adjacent interactions with no reversal and the numerical inequality given the diagonal recurrence. No proof of the sweep, forced diagonal, extensions or the minimax equality in Lean."
+        "scope": "Lean checks the numerical core inequality, column sweep, the exact peak for 2 <= a < b and the two-by-two exception. For larger squares the simultaneous-completion lower bound and the forced diagonal with its geometric extensions remain manuscript arguments.",
+        "ordered_sources": [
+          {
+            "source": "formal/ResidualWidths/FirstLine.lean",
+            "theorems": [
+              "FirstLine.step_bound",
+              "FirstLine.lower",
+              "FirstLine.nonsquare"
+            ]
+          },
+          {
+            "source": "formal/ResidualWidths/GridSweep.lean",
+            "theorems": [
+              "GridSweep.visible",
+              "GridSweep.code_sound",
+              "GridSweep.sizes",
+              "GridSweep.upper",
+              "GridSweep.sharp"
+            ]
+          },
+          {
+            "source": "formal/ResidualWidths/TwoSquare.lean",
+            "theorems": [
+              "TwoSquare.closed",
+              "TwoSquare.correct",
+              "TwoSquare.size",
+              "TwoSquare.sharp"
+            ]
+          }
+        ]
       }
     },
     {
@@ -302,6 +345,7 @@
       "statement": "On every cut of an open a by b grid with 2 <= a <= b, let t be the smaller color count and k = min(a,ceil(sqrt(t))). The proposed lower bound on live signatures is min(F_(k+2),2^ceil(b/2)).",
       "scope": "Black sites are read and white sites are unread, independently of the input values. This is a per-cut lower bound, including empty and full cuts, with the L04 dead-state term additional. No minimax conclusion or general SAT transfer.",
       "depends_on": [
+        "L02",
         "L04"
       ],
       "sources": [
@@ -316,7 +360,18 @@
           "GridCut.all_cuts",
           "GridCut.with_reject"
         ],
-        "scope": "Every coloring of the concrete open grid in the graph model, including the cell and assignment enumerations. Identifying these predicates with layers of the ordered selector device and its SAT representation is a manuscript step."
+        "scope": "Every coloring of the concrete open grid, including cell and assignment enumerations, and the bound for every reachable layer on ordered selector words. This concerns a fixed graph and selector encoding. It gives no lower bound on arbitrary SAT evaluation.",
+        "ordered_sources": [
+          {
+            "source": "formal/ResidualWidths/OrderedCut.lean",
+            "theorems": [
+              "OrderedCut.count_at",
+              "OrderedCut.dominates",
+              "OrderedCut.ordered_profile",
+              "OrderedCut.attained"
+            ]
+          }
+        ]
       }
     }
   ]

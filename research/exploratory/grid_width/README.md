@@ -79,5 +79,9 @@ For side two the C++ decision gives only an upper bound of three.
 The full Python optimization supplies the lower bound. For sides three
 through seven the obstruction one below the sweep and the sweep itself
 bracket the exact integer optimum. This evidence stops at side seven.
-The formulas for all rectangles require proof, and the layered count
-does not transfer to reduced OBDD size or unrestricted circuits.
+Separately, [the Lean modules](../../../formal/README.md) prove the
+ordered cut bound and the exact peak at 2 by 2 and for 2 ≤ a < b.
+On larger squares the simultaneous-completion lower bound is still a
+manuscript argument. All statements require independent review.
+The layered count does not transfer to reduced OBDD size or unrestricted
+circuits.

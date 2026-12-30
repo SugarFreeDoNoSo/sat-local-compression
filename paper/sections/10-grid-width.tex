@@ -275,8 +275,12 @@ First empty layer & -- & 4 & 7 & 11 & 15 & 21 \\
 \end{center}
 The finite checks cover \(190288\) cuts on eleven rectangles in the
 full subset search. They cannot establish the formula for unbounded
-sides. Lean checks the abstract signature count, the crossing
-argument, the numerical extension inequality and the concrete G02
-signature bound. The ordered-word correspondence, sweep, paired
-obstruction and geometric extension arguments for G01 still require
-review. No statement here bounds unrestricted SAT evaluation.
+sides. Lean connects the fixed graph clauses to ordered words and
+checks G02 at every cut. It verifies the sweep and both bounds for
+\(2\le a<b\), and a three-state diagram with a matching lower bound
+for \(a=b=2\). For \(r\ge3\) the formal lower bound on squares is
+\(F_{r+1}+1\), improved to \(F_{r+2}+1\) at a single-line first
+completion. The numerical extension inequality is checked, but the
+simultaneous-completion obstruction and its geometric realization
+remain outside Lean. Human review is pending throughout. No statement
+here bounds unrestricted SAT evaluation.

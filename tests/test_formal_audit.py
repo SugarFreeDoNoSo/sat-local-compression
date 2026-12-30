@@ -69,6 +69,49 @@ class FormalAuditTests(unittest.TestCase):
                 self.assertIn(f"namespace {namespace}\n", source)
                 self.assertIn(f"theorem {name} ", source)
 
+    def test_ordered_graph_evidence_is_audited_and_scoped(self):
+        root = Path(__file__).resolve().parents[1]
+        register = json.loads((root / "research/claims.json").read_text(encoding="utf-8"))
+        expected = {
+            "L04": {"OrderedCut"},
+            "G01": {"FirstLine", "GridSweep", "TwoSquare"},
+            "G02": {"OrderedCut"},
+        }
+        observed = {}
+        for claim in register["claims"]:
+            additions = claim.get("partial_evidence", {}).get("ordered_sources", [])
+            if not additions:
+                continue
+            case = claim["id"]
+            self.assertIn("L02", claim["depends_on"])
+            observed[case] = set()
+            for entry in additions:
+                path = root / entry["source"]
+                self.assertEqual(path.parent, root / "formal" / "ResidualWidths")
+                self.assertEqual(path.suffix, ".lean")
+                namespace = path.stem
+                self.assertNotIn(namespace, observed[case])
+                observed[case].add(namespace)
+                source = path.read_text(encoding="utf-8")
+                self.assertIn(f"namespace {namespace}\n", source)
+                self.assertTrue(entry["theorems"])
+                for theorem in entry["theorems"]:
+                    self.assertIn(theorem, THEOREMS)
+                    module, name = theorem.split(".")
+                    self.assertEqual(module, namespace)
+                    self.assertRegex(source, rf"(?m)^theorem {name}\b")
+        self.assertEqual(observed, expected)
+
+    def test_ordered_theorems_cannot_be_missing_or_untrusted(self):
+        names = {"OrderedCut.ordered_profile", "GridSweep.sharp", "TwoSquare.sharp"}
+        for name in names:
+            rest = [report(n) for n in names - {name}]
+            with self.subTest(name=name):
+                with self.assertRaisesRegex(ValueError, "Missing declarations"):
+                    parse_audit("\n".join(rest), names)
+                with self.assertRaisesRegex(ValueError, "forbidden axioms"):
+                    parse_audit("\n".join(rest + [report(name, ["sorryAx"])]), names)
+
     def test_missing_or_duplicate_declaration_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "Missing declarations"):
             parse_audit("")

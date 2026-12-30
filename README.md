@@ -84,9 +84,11 @@ Only its decision-tree ingredient has Lean evidence.
 on fixed-order layered width for open grids. The proposed minimum
 peak is F_(a+2) + 1 for shorter side a ≥ 2, except at 2 by 2 where
 it is three. The [finite checks](research/exploratory/grid_width/README.md)
-reach square side seven. Lean checks the cut bound for graph signatures
-and selected ingredients of the peak argument. Independent review of
-the full geometric proof and model correspondence is pending.
+reach square side seven. Lean connects the fixed graph clauses to ordered
+selector words, proves the profile bound at all cuts, and checks the peak
+for non-square rectangles and the 2-by-2 exception. The remaining lower
+bound for simultaneous first completion in larger squares is a manuscript
+argument. See the [formal scope](formal/README.md). Human review is pending.
 
 ## Reproduce
 
